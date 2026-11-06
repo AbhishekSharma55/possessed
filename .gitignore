@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.vercel/
+.turbo/
+
+# Environment and secrets — never commit API keys
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large raw media (keep final assets only, see docs/03-design/visual-language.md)
+*.blend1
+/raw-assets/
+/demo-recordings/
