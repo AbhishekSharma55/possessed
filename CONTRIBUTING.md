@@ -5,9 +5,11 @@ This is a two-person hackathon project. These rules keep us fast without steppin
 ## Branches
 
 - `main` is always deployable. Nobody pushes directly to `main`.
-- Work on a short-lived branch named `<area>/<short-description>`:
-  - `world/possession-transition`
-  - `mind/belief-engine`
+- Work on a short-lived branch named `<feature>/<short-description>`:
+  - `possession/dive-transition`
+  - `grimoire/drag-to-expose`
+  - `ui-kit/button-variants` (shared area, both approve)
+  - `contract/add-evidence-icon` (scene schema, both approve)
   - `docs/demo-script`
   - `fix/camera-jitter`
 
@@ -16,8 +18,9 @@ This is a two-person hackathon project. These rules keep us fast without steppin
 Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
-feat(world): add possession dissolve shader
-fix(mind): stop evidence unlocking twice
+feat(possession): add dissolve shader
+fix(inspect): stop evidence unlocking twice
+feat(ui-kit): add danger button variant
 docs: update roadmap for week 2
 chore: bump three to latest patch
 ```
@@ -27,7 +30,11 @@ chore: bump three to latest patch
 - Keep PRs small: one feature or fix each.
 - Fill in the PR template, including a screenshot or GIF for any visual change.
 - The other person reviews within 12 hours. If they are blocked, the author may merge after 24 hours with a note.
-- **Any change to the scene schema needs approval from both people.** It is the contract between our workstreams.
+- **Any change to a shared area needs approval from both people:** the scene schema (`contract`), the design system, `world/core` and the store (`ui-kit`), and `AGENTS.md`.
+
+## Code rules
+
+All code rules (folder layout, design tokens, component style, 3D, state, accessibility) are in [AGENTS.md](AGENTS.md). Point your coding agent at it. Kiro loads it through `.kiro/steering/agents.md`; Claude Code loads it through `CLAUDE.md`.
 
 ## Kiro
 

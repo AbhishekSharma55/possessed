@@ -59,7 +59,7 @@ Identical to Flow 1, except:
 | Title | Mood, "Begin", mode selection | A |
 | Ghost view HUD | Character hover cards, Grimoire button, mute, help | A |
 | Possessed HUD | Character name, emotion, "Leave body", inspect prompt | A |
-| Grimoire | Evidence list, assumptions, drag-to-expose | A (UI), B (logic) |
-| Curse lifted | Cinematic replay | A |
-| Reflection | Assumptions, how they formed, what exposed them | A (UI), B (content) |
-| Your Story input | Text form, people names, disclaimer | A (UI), B (service) |
+| Grimoire | Evidence list, assumptions, drag-to-expose | B |
+| Curse lifted | Cinematic replay | B |
+| Reflection | Assumptions, how they formed, what exposed them | B |
+| Your Story input | Text form, people names, disclaimer | B |

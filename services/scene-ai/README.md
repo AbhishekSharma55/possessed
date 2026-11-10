@@ -2,7 +2,7 @@
 
 The serverless endpoint that powers **Your Story mode**. It turns a user's description of a real misunderstanding into a validated scene.
 
-> **Status:** Not started. Planned for week 3 (deliverables B11–B13).
+> **Status:** Not started. Planned for week 3 (deliverable B4).
 
 - **Endpoint:** `POST /api/generate-scene`
 - **Model:** Claude API (`claude-sonnet-5-5`)

@@ -12,22 +12,23 @@ gantt
     section Planning
     Research, docs, repo setup        :done,    p1, 2026-11-06, 3d
 
-    section Week 1 · Foundations
-    Scaffold + deploy (A)             :         a1, 2026-11-09, 2d
-    Art direction test (A)            :         a2, 2026-11-10, 4d
-    Schema v1 + mock scene (B)        :         b1, 2026-11-09, 2d
-    Engine core (B)                   :         b2, 2026-11-11, 5d
+    section Week 1 · Shared foundations
+    Scaffold + deploy (A)                   :         a1, 2026-11-09, 2d
+    Design system + 3D core (A)             :         a2, 2026-11-10, 4d
+    Schema v1 + mock scene (B)              :         b1, 2026-11-09, 2d
+    Engine core + store skeleton + CI (B)   :         b2, 2026-11-11, 3d
 
     section Week 2 · Core loop
-    Possession transition (A)         :crit,    a3, 2026-11-16, 4d
-    Perception effects (A)            :         a4, 2026-11-18, 5d
-    Scene 1 JSON + tests + hooks (B)  :         b3, 2026-11-16, 6d
+    Ghost view + possession transition (A)  :crit,    a3, 2026-11-16, 4d
+    Perception layers end-to-end (A)        :         a4, 2026-11-18, 5d
+    Evidence & inspect end-to-end (B)       :         b3, 2026-11-16, 3d
+    Grimoire end-to-end + hooks (B)         :         b4, 2026-11-19, 5d
 
     section Week 3 · Complete experience
-    Grimoire, shatter, curse lift (A) :         a5, 2026-11-23, 5d
-    Audio + Your Story UI (A)         :         a6, 2026-11-26, 3d
-    AI scene service + safety (B)     :         b4, 2026-11-23, 5d
-    Scene 2 content (B)               :         b5, 2026-11-27, 3d
+    Title + onboarding + audio (A)          :         a5, 2026-11-23, 4d
+    Scene 2 (A)                             :         a6, 2026-11-26, 4d
+    Curse lifted + reflection (B)           :         b5, 2026-11-23, 3d
+    Your Story mode end-to-end (B)          :         b6, 2026-11-25, 5d
 
     section Week 4 · Polish & ship
     Feature freeze                    :milestone, m1, 2026-11-30, 0d

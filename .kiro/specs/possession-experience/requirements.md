@@ -1,6 +1,6 @@
 # Requirements: Possession Experience
 
-**Owner:** Person A (rendering), Person B (perception resolver) · **Priority:** P0
+**Owner:** Person A (end-to-end: resolver, state, rendering, audio) · **Priority:** P0
 **Covers:** PRD F1, F2, F3, F8
 
 ## Requirements

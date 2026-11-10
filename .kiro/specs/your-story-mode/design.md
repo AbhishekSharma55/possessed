@@ -35,5 +35,5 @@ Response (one of):
 ## Test set
 `services/scene-ai/test-prompts.json`: 20 situations (friends, family, school, work, roommates), including 3 that must trigger `support`. A script reports the valid rate, retry rate and latency.
 
-## Generic room template (Person A)
+## Generic room template (Person B, built on `world/core`)
 One flexible room (`generic-room`) with prop slots: table, door, window, sofa, phone, note, gift, laptop, bag. The AI assigns objects to slots via `assetKey`.

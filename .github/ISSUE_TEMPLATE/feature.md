@@ -6,7 +6,7 @@ labels: ''
 
 ## Deliverable
 
-<!-- e.g. A5: Possession transition. Link to docs/05-team/work-split.md -->
+<!-- e.g. A3: F2 Possession transition. Link to docs/05-team/work-split.md -->
 
 ## Spec
 

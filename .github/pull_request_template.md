@@ -4,11 +4,16 @@
 
 Closes #
 
-## Workstream
+## Feature
 
-- [ ] World (rendering / UI / audio)
-- [ ] Mind (engine / content / AI)
-- [ ] Contract (scene schema, so **both must approve**)
+<!-- e.g. grimoire, possession, your-story -->
+
+## Touches a shared area? (both must approve)
+
+- [ ] No, only my feature folder
+- [ ] `ui-kit`: design system, `world/core` or `store.ts`
+- [ ] `contract`: scene schema
+- [ ] `AGENTS.md`
 - [ ] Docs / Kiro
 
 ## Screenshots or GIF
@@ -19,6 +24,7 @@ Closes #
 
 - [ ] Works on the Vercel preview, not only locally
 - [ ] Tests added or updated (engine / schema)
+- [ ] Follows [AGENTS.md](../AGENTS.md): tokens + design-system primitives only, no private copies
 - [ ] Reduced-motion alternative for any new animation
 - [ ] Related `.kiro/specs/*/tasks.md` items ticked
 - [ ] No secrets or API keys committed

@@ -43,17 +43,30 @@ flowchart TB
 
 ## Modules
 
-| Module | Location | Owner | Responsibility |
-|---|---|---|---|
-| Scene schema | `packages/scene-schema` | **Both** (B maintains) | Types and validation for a scene. The contract. |
-| Scene engine | `apps/web/src/engine` | B | Loads scenes, resolves perception, applies exposure rules, tracks progress. Pure TypeScript, no React. |
-| Game state store | `apps/web/src/state` | B | Current mode, possessed character, collected evidence, exposed assumptions |
-| 3D world | `apps/web/src/world` | A | Scene set, characters, cameras, possession transitions |
-| Perception effects | `apps/web/src/world/effects` | A | Fog, focus blur, colour grade, ghost text, shatter |
-| UI | `apps/web/src/ui` | A | Title, HUD, Grimoire, reflection, Your Story form |
-| Audio | `apps/web/src/audio` | A | Ambient, hearing mix, effects |
-| Story content | `apps/web/public/scenes` | B writes JSON, A provides 3D assets | Scene 1 and Scene 2 data and models |
-| Scene AI service | `services/scene-ai` | B | Safety check, prompt, LLM call, validation |
+Work is split **by feature** (see [work-split.md](../05-team/work-split.md)). Layers still exist, but each layer has one file or folder per feature, so each owner builds their feature through every layer. Coding rules for every layer are in [AGENTS.md](../../AGENTS.md).
+
+**Shared layers** (built in week 1, both approve changes):
+
+| Module | Location | Responsibility |
+|---|---|---|
+| Scene schema | `packages/scene-schema` | Types and validation for a scene. The contract. (B maintains) |
+| Design system | `apps/web/src/design-system` | Tokens, fonts, DOM primitives, `Hud` slots, motion. (A builds) |
+| 3D core | `apps/web/src/world/core` | Single `SceneCanvas`, asset registry, `RoomLoader`, `CharacterFigure`, `EffectsBudget`. (A builds) |
+| Store + loader | `apps/web/src/state/store.ts`, `engine/scene-loader.ts` | One Zustand store from slices, `mode` state machine, scene loading. (B builds) |
+
+**Feature modules:**
+
+| Feature | Owner | Engine (pure TS) | State slice | UI / 3D | Server |
+|---|---|---|---|---|---|
+| Title + onboarding | A | — | `settings-slice` | `features/title` | — |
+| Ghost view | A | — | `possession-slice` | `features/ghost-view` | — |
+| Possession transition | A | — | `possession-slice` | `features/possession` | — |
+| Perception layers | A | `perception.ts` | `possession-slice` | `features/perception` | — |
+| Audio | A | — | `settings-slice` | `features/audio` | — |
+| Evidence & inspect | B | `evidence.ts` | `evidence-slice` | `features/inspect` | — |
+| Grimoire | B | `exposure.ts` | `evidence-slice` | `features/grimoire` | — |
+| Curse lifted + reflection | B | `curse.ts` | `scene-slice` | `features/curse-lifted` | — |
+| Your Story mode | B | — | `scene-slice` | `features/your-story` | `services/scene-ai` |
 
 ## Key design choices
 
@@ -68,9 +81,9 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     participant P as Player
-    participant UI as World (A)
+    participant UI as Possession feature (A)
     participant S as Store
-    participant E as Engine (B)
+    participant E as engine/perception.ts (A)
     P->>UI: click character "maya"
     UI->>S: requestPossession("maya")
     S->>E: resolvePerception(scene, "maya")

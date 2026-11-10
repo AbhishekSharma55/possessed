@@ -14,7 +14,8 @@ TypeScript everywhere · Vite · React 18 · React Three Fiber + drei · pmndrs 
 - Never commit secrets. `ANTHROPIC_API_KEY` lives only in Vercel environment variables.
 - Respect the performance budget: < 400 KB initial JS gzipped, < 150 draw calls, ≥ 50 fps on integrated GPUs.
 - Every animation has a reduced-motion alternative (check `settings.calmMode` or `prefers-reduced-motion`).
-- Use Conventional Commits. Branches are named `world/…`, `mind/…`, `docs/…`, `fix/…`.
+- Use Conventional Commits. Branches are named `<feature>/<thing>` (e.g. `grimoire/drag-to-expose`), `ui-kit/…`, `contract/…`, `docs/…`, `fix/…`.
+- All code must follow `AGENTS.md` at the repository root (single shared rule file for every agent).
 
 ## Testing
 - Engine and schema: Vitest unit tests are required for every rule in `docs/04-architecture/data-model.md`.
