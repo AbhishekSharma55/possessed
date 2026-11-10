@@ -118,7 +118,7 @@ The validator enforces these. Person B maintains the rules and the Kiro hook run
 
 | Field | Type |
 |---|---|
-| `mode` | `"title"` \| `"ghost"` \| `"possessed"` \| `"grimoire"` \| `"curse-lifted"` \| `"reflection"` |
+| `mode` | `"title"` \| `"ghost"` \| `"possessed"` \| `"grimoire"` \| `"curse-lifted"` \| `"reflection"` \| `"your-story-input"` |
 | `sceneId` | string |
 | `possessedId` | string \| null |
 | `collectedEvidenceIds` | Set&lt;string&gt; |

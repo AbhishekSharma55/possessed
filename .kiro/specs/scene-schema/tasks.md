@@ -1,6 +1,6 @@
 # Tasks: Scene Schema
 
-- [ ] 1. Create the `packages/scene-schema` workspace package with Vitest
+- [x] 1. Create the `packages/scene-schema` workspace package with Vitest
 - [ ] 2. Implement the Zod schemas for all entities (Req 1.1, 1.2)
 - [ ] 3. Implement the `schemaVersion` check (Req 1.3)
 - [ ] 4. Implement the referential integrity rules with tests (Req 2.1, 2.2)
