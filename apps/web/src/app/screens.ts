@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { TitleScreen } from "@/features/title";
 
 // TODO(S8): import `Mode` from the store (scene-slice) once Person B lands it.
 export const MODES = [
@@ -18,7 +19,7 @@ export type Mode = (typeof MODES)[number];
  * Modes without a screen render nothing on top of the canvas.
  */
 export const screens: Record<Mode, ComponentType | undefined> = {
-  title: undefined,
+  title: TitleScreen,
   ghost: undefined,
   possessed: undefined,
   grimoire: undefined,
