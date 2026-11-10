@@ -3,8 +3,7 @@
 | | |
 |---|---|
 | **Status** | Outline only (priority P1) |
-| **Writer** | Person B |
-| **Builder** | Person A |
+| **Owner** | Person B (content and build on `world/core` + `generic-room`). Person A reviews the art. |
 | **Target play time** | 3–5 minutes |
 | **Setting** | A school classroom after a Halloween-week presentation, 3:15 PM |
 
