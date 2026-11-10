@@ -107,6 +107,7 @@ erDiagram
 
 The validator enforces these. Person B maintains the rules and the Kiro hook runs them on save.
 
+0. IDs are unique within each collection: characters, objects, evidence and assumptions (rule ID `duplicate-id`).
 1. Every referenced ID (`objectId`, `heldBy`, `visibleTo`, `exposedBy`, `anchorObjectId`) exists.
 2. Every evidence item is visible to **at least one** character.
 3. Every assumption is exposable. The evidence it needs is collectable from some combination of characters **other than or including** the holder.

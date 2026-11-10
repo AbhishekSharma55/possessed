@@ -7,6 +7,10 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-07 | B | Steering | Created `product.md`, `tech.md`, `structure.md`, `visual-language.md` | Shared context for both members and for Kiro | — |
 | 2026-11-07 | B | Specs | Drafted requirements, design and tasks for 4 features | Build plan in Kiro's spec format | — |
 | 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 1: workspace root files and `@possessed/scene-schema` package with Vitest | 1 test passing, typecheck green, 3 fix rounds (pnpm 12 build-script approval) | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 2: strict Zod schemas for all entities, inferred types, `makeScene()` test helper | 16 new tests (17 total) passing, typecheck green, 0 fix rounds | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on scene-schema tasks 3 and 7: `validateScene` (version, structure, semantic stages), `duplicate-id` rule, `formatErrors`, `PerceptionLayers` type | 13 new tests (30 total) passing, typecheck green, 2 fix rounds (`structuredClone` missing from lib) | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on scene-schema tasks 4 and 5: referential integrity, evidence visibility, exposability, multi-perspective key and curse-key rules | 29 new tests (59 total) passing, typecheck green, 2 fix rounds (earlier test conflicted with new ref rules) | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 6: asset registry seeded from scenes 01 and 02, generated-scene limits (character count, key count, text length, unknown asset) | 39 new tests (98 total) passing, typecheck green, 0 fix rounds | — |
 | | | | | | |
 
 ## Feature checklist for the write-up

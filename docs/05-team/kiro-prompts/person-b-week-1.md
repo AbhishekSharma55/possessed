@@ -308,6 +308,12 @@ Write src/fixtures.test.ts as a table-driven test: for every file in invalid/,
 validateScene must return ok: false, and the errors must include the rule ID from the
 file name. Also assert that no OTHER semantic rule fires, which proves each fixture
 breaks exactly one thing. Fail the test if a rule ID has no fixture (coverage guard).
+
+Known overlap: assumption-not-exposable can only be triggered by an evidence item with an
+empty visibleTo, which always fires evidence-not-visible too (and maybe
+no-multi-perspective-key). Keep an explicit ALSO_EXPECTED map in the test, e.g.
+{ "assumption-not-exposable": ["evidence-not-visible", "no-multi-perspective-key"] },
+and allow only those extra rules for that fixture. Do not change the rules for this.
 ```
 
 ---
