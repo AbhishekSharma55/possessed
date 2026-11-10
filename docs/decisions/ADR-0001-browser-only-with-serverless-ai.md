@@ -9,7 +9,7 @@ We have two people and four weeks. Judges must be able to open a link and play i
 
 ## Decision
 - Story mode runs entirely in the browser from static files.
-- Your Story mode uses one serverless function (`POST /api/generate-scene`) on Vercel, which calls the Claude API.
+- Your Story mode uses one serverless function (`POST /api/generate-scene`), which calls the Claude API. The hosting provider is not decided yet.
 - There is no database and no user accounts. Completion flags live in `localStorage`.
 
 ## Consequences

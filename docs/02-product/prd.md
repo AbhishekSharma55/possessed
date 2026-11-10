@@ -4,7 +4,7 @@
 |---|---|
 | **Product** | POSSESSED |
 | **Version** | 1.0 (hackathon release) |
-| **Owners** | Person A (World), Person B (Mind) |
+| **Owners** | Person A (Possession features), Person B (Curse features). See [work-split.md](../05-team/work-split.md) |
 | **Status** | Draft for team review |
 
 ## 1. Goal
@@ -27,18 +27,18 @@ Ship a polished, browser-based experience where a player possesses characters in
 
 ## 4. Features
 
-### F1. Ghost view and scene entry (P0) · *World*
+### F1. Ghost view and scene entry (P0) · *Owner: A*
 - Scene loads in a desaturated, foggy, frozen state. Particles hang in the air and the clock hands are still.
 - The player floats freely with mouse/touch drag and scroll to zoom.
 - Possessable characters glow faintly. Hovering shows their name and one line ("Maya, leaving the party").
 - A first-time hint: "Click a person to possess them."
 
-### F2. Possession transition (P0) · *World*
+### F2. Possession transition (P0) · *Owner: A*
 - Clicking a character starts a 1.5–2.5 second transition: the camera dives into the character, the screen distorts, then the world snaps into their perception.
 - Pressing `Esc` or the "Leave body" button returns to Ghost view with a reverse transition.
 - **This is the hero moment. It gets the most polish time.**
 
-### F3. Perception layers (P0) · *World renders, Mind defines*
+### F3. Perception layers (P0) · *Owner: A*
 While possessing a character, the world reflects their belief state:
 - **Focus:** objects they paid attention to are sharp and lit.
 - **Blind spots:** areas they did not see are covered by fog.
@@ -46,41 +46,41 @@ While possessing a character, the world reflects their belief state:
 - **Assumptions:** shown as handwritten, ghostly text floating near the related object ("They don't want me here").
 - **Emotion tint:** a subtle colour grade tied to their feeling (for example, cold blue for hurt). It must stay subtle, never at the cost of readability.
 
-### F4. Evidence fragments (P0) · *Mind logic, World UI*
+### F4. Evidence fragments (P0) · *Owner: B*
 - Some objects are inspectable *only from a specific perspective*.
 - Inspecting one adds an evidence fragment to the **Grimoire** (the evidence journal).
 - Each fragment has a short text and a small image or icon.
 
-### F5. Exposing assumptions (P0) · *Mind logic, World UI*
+### F5. Exposing assumptions (P0) · *Owner: B*
 - In the Grimoire the player drags evidence onto an assumption to challenge it.
 - If the evidence set is correct, the assumption **shatters** (glass-break effect and sound) and is marked exposed.
 - If it is wrong, the evidence gently bounces back with a hint. There is no penalty and no fail state.
 
-### F6. Curse lifted and reflection (P0) · *both*
+### F6. Curse lifted and reflection (P0) · *Owner: B*
 - When all key assumptions are exposed, time unfreezes. Colour returns and the true timeline replays as a short cinematic (15–25 seconds).
 - The reflection screen shows each assumption, which evidence exposed it and a one-line, neutral explanation of how it formed ("Maya heard half a sentence from a phone call she didn't know was happening").
 
-### F7. Story mode Scene 1, "The Empty Chair" (P0) · *Mind writes, World builds*
+### F7. Story mode Scene 1, "The Empty Chair" (P0) · *A: set + belief states, B: evidence, assumptions, timeline, reflection*
 - Full art, audio and all four characters. See [scene-01-the-empty-chair.md](scenes/scene-01-the-empty-chair.md).
 
-### F8. Title screen and onboarding (P0) · *World*
+### F8. Title screen and onboarding (P0) · *Owner: A*
 - An atmospheric title, a "Begin" button and a 3-step overlay tutorial during the first possession.
 
-### F9. Your Story mode (P1) · *Mind*
+### F9. Your Story mode (P1) · *Owner: B*
 - The user types a situation of 2–6 sentences and names 2–4 people.
 - The AI service returns a scene in the shared schema: a generic room template, characters, belief states, assumptions and evidence.
 - The output is validated against the schema. If validation fails, the service retries once, then shows a friendly error.
 - Safety: refuse or redirect inputs involving self-harm, abuse or violence, and show support resources. See [ADR-0004](../decisions/ADR-0004-ai-output-schema-validated.md).
 - The UI clearly labels these as *"possible perspectives, imagined by AI"*.
 
-### F10. Story mode Scene 2, "The Group Project" (P1) · *both*
+### F10. Story mode Scene 2, "The Group Project" (P1) · *Owner: A*
 - A second handcrafted scene, which proves the engine is reusable. See [scene-02-the-group-project.md](scenes/scene-02-the-group-project.md).
 
-### F11. Accessibility (P0 for the basics, P1 for the rest) · *World*
+### F11. Accessibility (P0 for the basics, P1 for the rest) · *Each owner for their features, joint final pass*
 - P0: keyboard navigation, readable text sizes, `prefers-reduced-motion` support (replaces camera dives with a crossfade) and captions for all speech.
 - P1: high-contrast mode and a full screen-reader description of each perspective.
 
-### F12. Audio (P1) · *World*
+### F12. Audio (P1) · *Owner: A*
 - Ambient bed per scene, a possession whoosh, heartbeat for strong emotions, shatter sound and a music swell when the curse lifts.
 - Mute toggle always visible.
 
