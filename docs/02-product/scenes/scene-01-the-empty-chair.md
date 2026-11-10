@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Status** | Story locked, art not started |
-| **Writer** | Person B |
-| **Builder** | Person A |
+| **Writer** | Person B (evidence, assumptions, timeline, reflection), Person A (belief states) |
+| **Builder** | Person A (set, characters), Person B (Grimoire, curse-lifted sequence) |
 | **Target play time** | 3–6 minutes |
 | **Setting** | Riya's Halloween birthday dinner in a small apartment, 11:47 PM, October 31 |
 

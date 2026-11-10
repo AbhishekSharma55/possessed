@@ -1,6 +1,6 @@
 # Data Model: The Scene Schema
 
-The scene schema is the **contract between the World and Mind workstreams**. It is implemented as Zod schemas in `packages/scene-schema`. This document is the human-readable specification. **The code must match this document.** Any change requires approval from both people and a version bump.
+The scene schema is the **shared contract every feature builds on**. It is implemented as Zod schemas in `packages/scene-schema`. This document is the human-readable specification. **The code must match this document.** Any change requires approval from both people and a version bump.
 
 **Schema version:** `1.0.0` (draft)
 
@@ -105,7 +105,7 @@ erDiagram
 
 ## Validation rules (beyond types)
 
-The validator enforces these. Person B owns the rules and the Kiro hook runs them on save.
+The validator enforces these. Person B maintains the rules and the Kiro hook runs them on save.
 
 1. Every referenced ID (`objectId`, `heldBy`, `visibleTo`, `exposedBy`, `anchorObjectId`) exists.
 2. Every evidence item is visible to **at least one** character.

@@ -1,6 +1,6 @@
 # Requirements: Evidence and Curse
 
-**Owner:** Person B (logic), Person A (UI) · **Priority:** P0
+**Owner:** Person B (end-to-end: logic, state, Grimoire UI, effects, reflection) · **Priority:** P0
 **Covers:** PRD F4, F5, F6
 
 ## Requirements
