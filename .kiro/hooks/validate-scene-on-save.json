@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate scene on save",
+      "trigger": "PostFileSave",
+      "description": "Validates saved scene JSON with validateScene and reports errors with suggested fixes.",
+      "matcher": "(apps[\\\\/]web[\\\\/]public[\\\\/]scenes[\\\\/].*\\.json|packages[\\\\/]scene-schema[\\\\/]src[\\\\/]__fixtures__[\\\\/][^\\\\/]+\\.json)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A scene JSON file was just saved. Validate it: run `pnpm --filter @possessed/scene-schema validate <saved-file-path>` from the repo root (use the saved file's path; it is relative to the root or absolute). This runs validateScene from @possessed/scene-schema. Report \"✓ <file> is a valid scene\" when it passes. Otherwise list every error with its rule ID, path and message, and suggest a concrete fix for each (see docs/04-architecture/data-model.md for the rules). Do not edit the file unless the user asks."
+      }
+    }
+  ]
+}

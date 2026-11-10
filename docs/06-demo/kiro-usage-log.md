@@ -11,6 +11,9 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Steering | Task loop on scene-schema tasks 3 and 7: `validateScene` (version, structure, semantic stages), `duplicate-id` rule, `formatErrors`, `PerceptionLayers` type | 13 new tests (30 total) passing, typecheck green, 2 fix rounds (`structuredClone` missing from lib) | — |
 | 2026-11-11 | B | Specs + Steering | Task loop on scene-schema tasks 4 and 5: referential integrity, evidence visibility, exposability, multi-perspective key and curse-key rules | 29 new tests (59 total) passing, typecheck green, 2 fix rounds (earlier test conflicted with new ref rules) | — |
 | 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 6: asset registry seeded from scenes 01 and 02, generated-scene limits (character count, key count, text length, unknown asset) | 39 new tests (98 total) passing, typecheck green, 0 fix rounds | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 8: `mock-scene.json` (neha and dev, borrowed umbrella) copied to `apps/web/public/scenes/` for Person A | 6 new tests (104 total) passing, typecheck green, 1 fix round (noUncheckedIndexedAccess on JSON tuple) | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 9: 12 invalid fixtures (one per rule ID) and a table-driven `fixtures.test.ts` with an exhaustive coverage guard | 37 new tests (141 total) passing, typecheck green, 0 fix rounds | — |
+| 2026-11-11 | B | Hooks | Created "Validate scene on save" hook (`.kiro/hooks/validate-scene-on-save.json`) plus `validate-file.ts` CLI; checked the CLI on the valid mock and on a broken fixture | Valid file reports ✓, broken file reports rule, path and fix; 141 tests still passing, 1 fix round (relative paths under pnpm, fixed with INIT_CWD) | — |
 | | | | | | |
 
 ## Feature checklist for the write-up

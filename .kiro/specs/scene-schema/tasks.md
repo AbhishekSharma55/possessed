@@ -7,6 +7,6 @@
 - [x] 5. Implement the solvability rules with tests (Req 3.1–3.3)
 - [x] 6. Implement the asset registry and generated-scene limits (Req 4.1, 4.2)
 - [x] 7. Define and export the `PerceptionLayers` type
-- [ ] 8. Write `mock-scene.json` (2 characters, 2 assumptions) and hand it to Person A **by Nov 10**
-- [ ] 9. Add invalid fixtures, one per rule, and confirm each produces the expected error
-- [ ] 10. Create the Kiro hook "Validate scene on save"
+- [x] 8. Write `mock-scene.json` (2 characters, 2 assumptions) and hand it to Person A **by Nov 10**
+- [x] 9. Add invalid fixtures, one per rule, and confirm each produces the expected error
+- [x] 10. Create the Kiro hook "Validate scene on save"

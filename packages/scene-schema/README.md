@@ -16,6 +16,7 @@ Run from the repo root with `pnpm --filter @possessed/scene-schema <script>`, or
 |---|---|
 | `test` | `vitest run`, single run of all unit tests |
 | `typecheck` | `tsc --noEmit` |
+| `validate <file>` | `tsx scripts/validate-file.ts`, validates one scene JSON and prints errors with fixes (used by the "Validate scene on save" hook) |
 
 ## Change rules
 
