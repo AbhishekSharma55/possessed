@@ -22,11 +22,11 @@ Demo clip: <yes/no: did I record anything cool for the video?>
 ## Git workflow
 
 1. Pick an issue and assign yourself.
-2. Branch from `main`: `<feature>/<thing>` (e.g. `grimoire/shatter`), or `ui-kit/<thing>` / `contract/<thing>` for shared areas.
+2. Branch from `main`: `world/<thing>` or `mind/<thing>`.
 3. Commit using Conventional Commits (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
 4. Open a PR and link the issue (`Closes #12`). Add a screenshot or GIF for visual changes.
 5. The other person reviews within 12 hours.
-6. Squash-merge to `main`.
+6. Squash-merge to `main`. Vercel deploys automatically.
 
 ## Branch protection on `main`
 
@@ -38,9 +38,8 @@ Demo clip: <yes/no: did I record anything cool for the video?>
 
 | Label | Meaning |
 |---|---|
-| `owner:A` | A Possession feature (title, ghost view, possession, perception, audio, Scene 2) |
-| `owner:B` | A Curse feature (inspect, Grimoire, curse lifted, Your Story) |
-| `ui-kit` | Touches the design system, `world/core` or `store.ts`. Both must approve. |
+| `world` | Person A's area |
+| `mind` | Person B's area |
 | `contract` | Touches the scene schema. Both must approve. |
 | `P0` / `P1` / `P2` | Priority from the PRD |
 | `demo` | Matters for the demo video |
@@ -50,16 +49,14 @@ Demo clip: <yes/no: did I record anything cool for the video?>
 ## Definition of done
 
 A task is done when:
-- [ ] It works in a production build (`pnpm build && pnpm preview`), not only in dev
+- [ ] It works on the deployed preview, not only locally
 - [ ] Tests pass (for engine and schema work)
-- [ ] It follows [AGENTS.md](../../AGENTS.md) (tokens, primitives, folder layout)
 - [ ] It meets the accessibility rules that apply to it
 - [ ] The related Kiro spec tasks are ticked
 - [ ] The other person has seen it
 
 ## Conflict resolution
 
-- **Questions inside a feature:** the feature owner decides.
-- **Design-system questions** (tokens, primitives, motion): Person A decides, because A builds the design system. The answer is written into `AGENTS.md` so it applies to both.
-- **Schema and content-truth questions** (what is true, what a character knows): Person B decides, because B maintains the schema.
+- **Design questions** (how it looks): Person A decides.
+- **Logic and content questions** (what is true, what a character knows): Person B decides.
 - **Scope questions:** the PRD priority decides. If both disagree, cut the item to the next lower priority.

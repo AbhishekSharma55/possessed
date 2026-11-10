@@ -32,10 +32,9 @@ If you are new to this repository, read these in order:
 
 1. [Vision](docs/00-overview/vision.md): what we are building and why, in two minutes.
 2. [Product requirements](docs/02-product/prd.md): features, scope and what is out of scope.
-3. [Work split](docs/05-team/work-split.md): which features each team member owns.
-4. [AGENTS.md](AGENTS.md): the coding rules every person and agent follows.
-5. [Architecture](docs/04-architecture/architecture.md): how the system fits together.
-6. [Demo script](docs/06-demo/demo-script.md): the three-minute video we are building towards.
+3. [Work split](docs/05-team/work-split.md): who owns what between the two team members.
+4. [Architecture](docs/04-architecture/architecture.md): how the system fits together.
+5. [Demo script](docs/06-demo/demo-script.md): the three-minute video we are building towards.
 
 ---
 
@@ -52,7 +51,7 @@ If you are new to this repository, read these in order:
 ├── services/
 │   └── scene-ai/               AI scene-generation service (to be built)
 ├── packages/
-│   └── scene-schema/           Shared scene contract used by every feature
+│   └── scene-schema/           Shared scene contract between both workstreams
 ├── docs/
 │   ├── 00-overview/            Vision and glossary
 │   ├── 01-research/            Hackathon rules, prior winners, competitors
@@ -63,8 +62,6 @@ If you are new to this repository, read these in order:
 │   ├── 06-demo/                Demo video script and submission checklist
 │   └── decisions/              Architecture Decision Records (ADRs)
 ├── .github/                    Issue and pull request templates
-├── AGENTS.md                   Shared rules for every coding agent (Kiro, Claude, Cursor…)
-├── CLAUDE.md                   Points Claude Code at AGENTS.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
@@ -76,14 +73,12 @@ A full explanation of every folder is in [docs/04-architecture/repository-struct
 
 ## Team
 
-Work is split **by feature**. Each person builds their features end-to-end: engine logic, state, UI, 3D and server code.
-
-| Role | Features | Owns end-to-end |
+| Role | Workstream | Owns |
 |---|---|---|
-| **Person A** | 🕯️ *Possession* | Title + onboarding, ghost view, possession transition, perception layers, audio, Scene 1 set, Scene 2, performance, demo video |
-| **Person B** | 🧠 *The Curse* | Evidence & inspect, Grimoire, curse lifted + reflection, Your Story mode (AI service + UI), Kiro hooks, submission |
+| **Person A** | 🕯️ *The World*: experience & rendering | 3D scene, possession transitions, perspective shaders, UI, audio, accessibility |
+| **Person B** | 🧠 *The Mind*: logic, story & AI | Scene schema, belief-state engine, evidence & curse logic, AI scene generator, content, Kiro setup, submission |
 
-Both build on the same **shared areas** (design system, 3D core, store, [scene schema](packages/scene-schema/README.md)). Every coding agent follows one rule file, [AGENTS.md](AGENTS.md), so the frontend stays consistent. Details: [docs/05-team/work-split.md](docs/05-team/work-split.md).
+The two workstreams meet at one contract: the **scene schema** in [packages/scene-schema](packages/scene-schema/README.md).
 
 ---
 
@@ -96,7 +91,7 @@ Both build on the same **shared areas** (design system, 3D core, store, [scene s
 | State | Zustand |
 | Schema & validation | Zod (shared package) |
 | AI scene generation | Claude API via a serverless function |
-| Hosting | Not decided yet |
+| Hosting | Vercel |
 
 The reasoning is in [docs/04-architecture/tech-stack.md](docs/04-architecture/tech-stack.md) and [docs/decisions](docs/decisions/).
 

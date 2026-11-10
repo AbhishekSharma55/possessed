@@ -1,8 +1,6 @@
 # Tasks: Possession Experience
 
-All tasks: **Person A**. UI uses `@/design-system`, 3D uses `@/world/core` (see `AGENTS.md`).
-
-## Rendering and audio
+## Person A (World)
 - [ ] 1. Art direction test room: lighting, frozen particles, ghost-view grade (Req 1.1)
 - [ ] 2. `CharacterFigure` with hover glow and hover card (Req 1.2)
 - [ ] 3. `GhostCamera` and the first-time hint (Req 1.3)
@@ -13,11 +11,11 @@ All tasks: **Person A**. UI uses `@/design-system`, 3D uses `@/world/core` (see 
 - [ ] 8. `FocusPass` (Req 3.1)
 - [ ] 9. Hearing mix and captions (Req 3.2)
 - [ ] 10. `GhostText`, including exposed/cracked state and HUD fallback (Req 3.3, 3.4)
-- [ ] 11. `InspectOutline` (Req 3.5): **moved to Person B**, built in `features/inspect` (evidence-and-curse task 7). A only exposes `PerceptionLayers.inspectables`.
+- [ ] 11. `InspectOutline` (Req 3.5)
 - [ ] 12. Performance profiling on an integrated-GPU laptop (Req 2.4)
 
-## Logic and state
+## Person B (Mind)
 - [ ] 13. Implement `resolvePerception` (Req 4.1, 4.2, 4.3)
 - [ ] 14. Unit tests: blind spots, hearing fragments, inspectable filtering by `visibleTo`
 - [ ] 15. Store actions: `requestPossession`, `leaveBody`
-- [ ] 16. Reduced-motion guard hook (Kiro)
+- [ ] 16. Kiro hook "Evidence leak check"

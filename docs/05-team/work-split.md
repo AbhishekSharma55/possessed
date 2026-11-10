@@ -1,109 +1,93 @@
-# Work Split (feature-wise)
+# Work Split
 
-POSSESSED is split **by feature, not by layer**. Each person owns complete vertical slices: the engine logic, the store slice, the UI, the 3D/effects and (where it exists) the server code for their features. Nobody waits for "the other half" of their own feature.
-
-To stop two people building two different-looking frontends, all shared building blocks live in a few **shared areas** that both must use, and every coding agent (Kiro, Claude Code, Cursor, Copilot…) reads the same rule file: [`AGENTS.md`](../../AGENTS.md).
+POSSESSED is split into **two workstreams with one clear boundary**, so both people can work in parallel from day 1 with minimal blocking.
 
 ```
-        PERSON A: POSSESSION                       PERSON B: THE CURSE
-  "Enter a mind and see what they saw"     "Find the truth and break the curse"
+        PERSON A: THE WORLD                     PERSON B: THE MIND
+   "How it looks, sounds and feels"     "What is true, what is believed, what is known"
 
-  F8  Title + onboarding                   F4  Evidence & inspect
-  F1  Ghost view                           F5  Grimoire & exposing assumptions
-  F2  Possession transition                F6  Curse lifted + reflection
-  F3  Perception layers                    F9  Your Story mode (AI service + UI)
-  F12 Audio + hearing mix                  Kiro hooks, CI, submission
-  F10 Scene 2 (content + art)
-  Scene 1 3D set + characters
-  Performance pass, demo video
-                     \                       /
-                      \                     /
-              ┌───────────────────────────────────┐
-              │  SHARED AREAS (both must approve)  │
-              │  packages/scene-schema   contract  │
-              │  src/design-system       UI kit    │
-              │  src/world/core          3D core   │
-              │  src/state/store.ts      store     │
-              │  AGENTS.md               rules     │
-              └───────────────────────────────────┘
+   3D scene · characters · cameras       scene schema · belief states · engine
+   possession transition                 perception resolver · exposure rules
+   fog · focus · ghost text · shatter    game state store
+   HUD · Grimoire UI · screens           story writing (Scene 1 & 2 content)
+   audio · accessibility · performance   AI scene service · safety
+   deployment · demo video editing       Kiro setup · README · Devpost submission
+                      \                  /
+                       \                /
+                    ┌──────────────────────┐
+                    │   SCENE SCHEMA       │  ← the contract
+                    │ + PerceptionLayers   │    both must approve changes
+                    └──────────────────────┘
 ```
 
-## Rules of the split
+## The boundary
 
-1. **You own your feature end-to-end.** Engine file, store slice, feature folder, tests, accessibility, Kiro spec tasks.
-2. **Shared areas are built once, in week 1, and then only extended.** If your feature needs a new button variant, panel, colour, motion curve or 3D helper, add it to the shared area in a small separate PR labelled `ui-kit` (or `contract` for the schema). Never build a private copy inside your feature folder.
-3. **You do not edit the other person's feature folder.** If you need something from it, import it from that feature's `index.ts`. If it is not exported, ask.
-4. **Same rules for both people.** Folder layout, component style, tokens, naming and the definition of done are in [`AGENTS.md`](../../AGENTS.md). Point your coding agent at it.
+Person A **never** decides what a character knows. Person B **never** decides how something looks.
 
-## Week 1: Foundations (shared areas)
+- Person B delivers **data**: scene JSON plus `resolvePerception()` returning `PerceptionLayers`.
+- Person A delivers **experience**: the renderer that turns `PerceptionLayers` into pixels and sound.
+- Both work against the schema from day 1. Person A uses `mock-scene.json`, which Person B writes on day 1. Person B uses unit tests and has no need to wait for rendering.
 
-Both people build the shared base in parallel. These are owned for week 1 and then become shared (both approve changes).
+## Person A: The World (experience and rendering)
 
-| # | Deliverable | Builds it | Due |
+| # | Deliverable | Priority | Week |
 |---|---|---|---|
-| S1 | pnpm monorepo, Vite + React + TS strict, ESLint, Prettier (hosting decided later) | A | Nov 10 |
-| S2 | **Design system** `src/design-system`: tokens, fonts, primitives (`Button`, `IconButton`, `Panel`, `Card`, `Overlay`, `Heading`, `Text`, `Kbd`, `Toggle`, `Toast`), motion tokens, `ScreenShell`, `Hud` slots | A | Nov 12 |
-| S3 | **3D core** `src/world/core`: `SceneCanvas`, asset registry, `RoomLoader`, `CharacterFigure`, `EffectsBudget`, `useCalmMode` | A | Nov 13 |
-| S4 | Art direction test room (lighting, frozen particles, ghost-view grade) | A | Nov 14 |
-| S5 | Verify hackathon rules, `.kiro/` steering, GitHub repo, labels, templates | B | Nov 9 |
-| S6 | **Scene schema v1** (Zod) + validator rules + `PerceptionLayers` type | B | Nov 10 |
-| S7 | `mock-scene.json` (2 characters, 2 assumptions) | B | Nov 10 |
-| S8 | Engine core `src/engine/scene-loader.ts` + **store skeleton** with empty slices and the `mode` state machine | B | Nov 12 |
-| S9 | CI: lint, typecheck, Vitest, schema validation on every PR | B | Nov 13 |
+| A1 | Project scaffold: Vite, React, R3F, Vercel deploy | P0 | 1 |
+| A2 | Art direction test: one room, lighting, frozen particles, ghost-view grade | P0 | 1 |
+| A3 | Character mannequins and poses (4 for Scene 1) | P0 | 1–2 |
+| A4 | Ghost-view camera, hover cards, character glow | P0 | 2 |
+| A5 | **Possession transition** (dive, distortion, settle, reverse) | P0 | 2 |
+| A6 | Perception effects: fog, focus blur, emotion grade | P0 | 2 |
+| A7 | 3D ghost text for assumptions | P0 | 2 |
+| A8 | Inspect interaction and evidence outlines | P0 | 2 |
+| A9 | Grimoire UI with drag-to-expose and a non-drag alternative | P0 | 3 |
+| A10 | Shatter effect, curse-lifted colour flood, timeline cinematic | P0 | 3 |
+| A11 | Title, onboarding and reflection screens | P0 | 3 |
+| A12 | Audio engine and hearing mix | P1 | 3 |
+| A13 | Your Story input screen and generic room template | P1 | 3 |
+| A14 | Scene 2 art (classroom) | P1 | 3–4 |
+| A15 | Accessibility pass (calm mode, keyboard, captions) | P0 | 4 |
+| A16 | Performance pass (budget in tech-stack.md) | P0 | 4 |
+| A17 | Demo video capture and editing | P0 | 4 |
 
-**Rule for week 1:** until S2 and S3 are merged, B does not build UI. B's week 1 is schema, engine core, store and CI, which is exactly what A needs to build against.
+## Person B: The Mind (logic, story, AI, submission)
 
-## Person A: Possession
-
-Specs: [`possession-experience`](../../.kiro/specs/possession-experience/tasks.md) (all tasks).
-
-| # | Feature | Includes (engine → state → UI/3D) | Priority | Week |
-|---|---|---|---|---|
-| A1 | **F8 Title + onboarding** | `features/title/`, 3-step first-possession tutorial, mode select | P0 | 2 |
-| A2 | **F1 Ghost view** | `GhostCamera`, character hover glow and hover card, first-time hint | P0 | 2 |
-| A3 | **F2 Possession transition** | `possessionSlice` (`requestPossession`, `leaveBody`), dive / distortion / settle / reverse, calm-mode crossfade | P0 | 2 |
-| A4 | **F3 Perception layers** | `engine/perception.ts` (`resolvePerception`) + tests, `FogVolume`, `FocusPass`, emotion grade, `GhostText` (incl. exposed/cracked state), HUD inner thought, captions | P0 | 2 |
-| A5 | **Scene 1 set** | Room, 4 mannequins and poses, asset keys, belief states (`characters[].belief`) in Scene 1 JSON | P0 | 1–2 |
-| A6 | **F12 Audio** | `features/audio/`: ambient, possession whoosh, heartbeat, hearing mix (clear vs low-pass), mute | P1 | 3 |
-| A7 | **F10 Scene 2** | "The Group Project": classroom art + full JSON (content written with B's review) | P1 | 3–4 |
-| A8 | Performance pass | Budget in `tech-stack.md` | P0 | 4 |
-| A9 | Demo video capture and editing | | P0 | 4 |
-
-## Person B: The Curse
-
-Specs: [`scene-schema`](../../.kiro/specs/scene-schema/tasks.md), [`evidence-and-curse`](../../.kiro/specs/evidence-and-curse/tasks.md), [`your-story-mode`](../../.kiro/specs/your-story-mode/tasks.md) (all tasks).
-
-| # | Feature | Includes (engine → state → UI/3D → server) | Priority | Week |
-|---|---|---|---|---|
-| B1 | **F4 Evidence & inspect** | `engine/evidence.ts` (`canInspect`, `collectEvidence`) + leak-rule tests, `evidenceSlice`, `InspectOutline`, collect effect, evidence card | P0 | 2 |
-| B2 | **F5 Grimoire** | `engine/exposure.ts` (`challenge`, `nextHint`) + tests, Grimoire screen, drag-to-expose, non-drag flow, shatter effect, gentle bounce + hint, 90 s idle hint | P0 | 2–3 |
-| B3 | **F6 Curse lifted + reflection** | `engine/curse.ts` (`isCurseLifted`), colour flood, timeline camera rail, reflection screen, Scene 1 evidence / assumptions / timeline / reflection content | P0 | 3 |
-| B4 | **F9 Your Story mode** | `services/scene-ai` (safety, prompt, Claude call, validation + retry, rate limit), 20-prompt eval, `features/your-story/` input screen, loading state, support screen, "Imagined by AI" label, `generic-room` template | P1 | 3 |
-| B5 | Kiro hooks | Validate scene on save, evidence leak check, schema/doc sync | P0 | 2 |
-| B6 | Kiro usage log with screenshots | Throughout | P0 | 1–4 |
-| B7 | README final, Devpost write-up, submission | | P0 | 4 |
-| B8 | Weekly check of the 2026 gallery for overlapping ideas | | P1 | 1–4 |
+| # | Deliverable | Priority | Week |
+|---|---|---|---|
+| B1 | Verify hackathon rules and fill in the verified column | P0 | 1 |
+| B2 | Set up `.kiro/` steering and specs, plus the GitHub repo and templates | P0 | 1 |
+| B3 | Scene schema v1 (Zod) and validator rules | P0 | 1 |
+| B4 | `mock-scene.json` for Person A (**by day 2 of week 1**) | P0 | 1 |
+| B5 | Scene engine: load, `resolvePerception`, exposure rules, curse check | P0 | 1–2 |
+| B6 | Game state store (Zustand) and its actions | P0 | 2 |
+| B7 | Scene 1 full JSON ("The Empty Chair") | P0 | 2 |
+| B8 | Unit tests: engine and schema, including the leak rule | P0 | 2 |
+| B9 | Kiro hooks: schema validation on save, leak check | P0 | 2 |
+| B10 | Reflection text and timeline content | P0 | 3 |
+| B11 | Scene AI service: prompt, Claude call, validation, retry, rate limit | P1 | 3 |
+| B12 | Safety screening and support message | P1 | 3 |
+| B13 | 20-prompt test set and measured valid-scene rate | P1 | 3 |
+| B14 | Scene 2 JSON ("The Group Project") | P1 | 3–4 |
+| B15 | Kiro usage log with screenshots throughout | P0 | 1–4 |
+| B16 | README final, Devpost write-up, submission | P0 | 4 |
+| B17 | Weekly check of the 2026 gallery for overlapping ideas | P1 | 1–4 |
 
 ## Shared responsibilities
 
 | Task | How |
 |---|---|
-| Shared-area changes | PR labelled `ui-kit` (design system, 3D core, store) or `contract` (schema). Both approve. |
-| Accessibility | Each person ships keyboard, captions and calm mode for **their own** features. Final checklist run is joint (week 4). |
-| Scene 1 JSON | One file, two sections: A owns `characters[].belief` + asset keys, B owns `evidence`, `assumptions`, `curse`, `trueTimeline`, `reflection`. |
+| Schema changes | Proposed in a PR labelled `contract`. Both approve. |
 | Demo video script | B drafts, A storyboards, both rehearse |
+| Voice-over | Whoever sounds most natural. Decide in week 4. |
 | Playtesting | Each person plays the other's latest build at least twice a week |
 | Integration day | Every Saturday: merge, play end-to-end, fix the top 3 issues |
-| Visual consistency review | Every Saturday: open both people's screens side by side and check them against `AGENTS.md` §4 |
 
-## Handoff points
-
-Much fewer than a layer split, because each feature is self-contained.
+## Handoff points (where one person waits on the other)
 
 | When | From → To | What | If late |
 |---|---|---|---|
-| Week 1, Nov 10 | B → A | `mock-scene.json`, `PerceptionLayers` type | A hardcodes temporary data |
-| Week 1, Nov 12 | A → B | Design system primitives + `Hud` slots | B builds logic + tests only, no UI yet |
-| Week 1, Nov 13 | A → B | 3D core (`SceneCanvas`, asset registry, `EffectsBudget`) | B draws outlines with a temporary drei `<Outlines>` behind a TODO |
-| Week 2, mid | A → B | `possessionSlice.possessedId` + `PerceptionLayers.inspectables` live | B tests inspect from the store with a fixed character |
+| Week 1, day 2 | B → A | `mock-scene.json` and the `PerceptionLayers` type | A hardcodes temporary data |
+| Week 1, end | A → B | Asset keys list (room templates, models, poses) | B uses placeholder keys |
+| Week 2, end | B → A | Full Scene 1 JSON | A keeps the mock scene |
+| Week 3, mid | A → B | Generic room template with prop slots | AI mode uses the Scene 1 room |
 | Week 4, start | Both | Feature freeze, then only polish and fixes | — |

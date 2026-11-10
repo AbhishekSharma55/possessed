@@ -12,23 +12,22 @@ gantt
     section Planning
     Research, docs, repo setup        :done,    p1, 2026-11-06, 3d
 
-    section Week 1 · Shared foundations
-    Scaffold + local build (A)              :         a1, 2026-11-09, 2d
-    Design system + 3D core (A)             :         a2, 2026-11-10, 4d
-    Schema v1 + mock scene (B)              :         b1, 2026-11-09, 2d
-    Engine core + store skeleton + CI (B)   :         b2, 2026-11-11, 3d
+    section Week 1 · Foundations
+    Scaffold + deploy (A)             :         a1, 2026-11-09, 2d
+    Art direction test (A)            :         a2, 2026-11-10, 4d
+    Schema v1 + mock scene (B)        :         b1, 2026-11-09, 2d
+    Engine core (B)                   :         b2, 2026-11-11, 5d
 
     section Week 2 · Core loop
-    Ghost view + possession transition (A)  :crit,    a3, 2026-11-16, 4d
-    Perception layers end-to-end (A)        :         a4, 2026-11-18, 5d
-    Evidence & inspect end-to-end (B)       :         b3, 2026-11-16, 3d
-    Grimoire end-to-end + hooks (B)         :         b4, 2026-11-19, 5d
+    Possession transition (A)         :crit,    a3, 2026-11-16, 4d
+    Perception effects (A)            :         a4, 2026-11-18, 5d
+    Scene 1 JSON + tests + hooks (B)  :         b3, 2026-11-16, 6d
 
     section Week 3 · Complete experience
-    Title + onboarding + audio (A)          :         a5, 2026-11-23, 4d
-    Scene 2 (A)                             :         a6, 2026-11-26, 4d
-    Curse lifted + reflection (B)           :         b5, 2026-11-23, 3d
-    Your Story mode end-to-end (B)          :         b6, 2026-11-25, 5d
+    Grimoire, shatter, curse lift (A) :         a5, 2026-11-23, 5d
+    Audio + Your Story UI (A)         :         a6, 2026-11-26, 3d
+    AI scene service + safety (B)     :         b4, 2026-11-23, 5d
+    Scene 2 content (B)               :         b5, 2026-11-27, 3d
 
     section Week 4 · Polish & ship
     Feature freeze                    :milestone, m1, 2026-11-30, 0d
@@ -42,7 +41,7 @@ gantt
 | Date | Milestone | Definition of done |
 |---|---|---|
 | **Sun Nov 8** | Planning complete | All docs reviewed by both. Rules verified. Repo public on GitHub. |
-| **Sat Nov 14** | M1: "It's alive" | Local build shows the art-direction room. Engine passes tests with the mock scene. |
+| **Sat Nov 14** | M1: "It's alive" | Deployed URL shows the art-direction room. Engine passes tests with the mock scene. |
 | **Sat Nov 21** | M2: "First possession" | You can possess all 4 characters in Scene 1 with fog, focus and ghost text working. **This is the most important milestone.** |
 | **Sat Nov 28** | M3: "Curse lifted" | Scene 1 is playable start to finish. Your Story mode returns valid scenes. |
 | **Sun Nov 30** | Feature freeze | No new features. Only polish, fixes and the demo. |

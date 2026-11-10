@@ -6,19 +6,17 @@ The POSSESSED frontend: Vite + React + TypeScript + React Three Fiber.
 
 ## Planned layout
 
-Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before writing code here.
-
 | Folder | Owner | Contents |
 |---|---|---|
-| `src/app/` | Shared | `App.tsx`, mode → screen map |
-| `src/design-system/` | Shared (`ui-kit`) | Tokens, fonts, primitives, `Hud` slots |
-| `src/world/core/` | Shared (`ui-kit`) | `SceneCanvas`, asset registry, `EffectsBudget` |
-| `src/engine/` | Per file | Pure TS game logic. `perception.ts` (A), `evidence.ts` / `exposure.ts` / `curse.ts` (B) |
-| `src/state/` | Shared store, per-feature slices | One Zustand store |
-| `src/features/` title, ghost-view, possession, perception, audio | A | Possession features |
-| `src/features/` inspect, grimoire, curse-lifted, your-story | B | Curse features |
-| `public/scenes/` | A + B | Scene JSON files |
-| `public/models/`, `public/audio/` | Feature owner | `.glb` (Draco) and sound files |
+| `src/engine/` | Mind (B) | Pure TS game logic. No React or Three.js imports. |
+| `src/state/` | Mind (B) | Zustand store |
+| `src/world/` | World (A) | 3D scene, characters, cameras, possession transition |
+| `src/world/effects/` | World (A) | Fog, focus, emotion grade, ghost text, shatter |
+| `src/ui/` | World (A) | Title, HUD, Grimoire, reflection, Your Story form |
+| `src/audio/` | World (A) | Audio engine |
+| `public/scenes/` | Mind (B) | Scene JSON files |
+| `public/models/` | World (A) | `.glb` assets (Draco-compressed) |
+| `public/audio/` | World (A) | Sound files |
 
 ## Planned scripts
 

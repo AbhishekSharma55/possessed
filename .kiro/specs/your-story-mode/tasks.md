@@ -1,8 +1,6 @@
 # Tasks: Your Story Mode
 
-All tasks: **Person B**. UI uses `@/design-system`, the room uses `@/world/core` (see `AGENTS.md`).
-
-## Service
+## Person B (Mind)
 - [ ] 1. Serverless function scaffold with request validation (Req 1.2)
 - [ ] 2. IP rate limiting (Req 3.4)
 - [ ] 3. Safety screen and support response (Req 2.1, 2.2)
@@ -11,7 +9,7 @@ All tasks: **Person B**. UI uses `@/design-system`, the room uses `@/world/core`
 - [ ] 6. 20-prompt test set and evaluation script, then record the results (Req 3.3, 3.5)
 - [ ] 7. Question-style reflection generation (Req 4.3)
 
-## UI and room
+## Person A (World)
 - [ ] 8. Input screen with disclaimer and error state (Req 1.1, 1.3)
 - [ ] 9. Themed loading state ("the ghost gathers memories")
 - [ ] 10. `generic-room` template with prop slots (Req 4.1)

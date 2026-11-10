@@ -1,8 +1,6 @@
 # Tasks: Evidence and Curse
 
-All tasks: **Person B**. UI uses `@/design-system`, 3D uses `@/world/core` (see `AGENTS.md`).
-
-## Logic and state
+## Person B (Mind)
 - [ ] 1. `canInspect`, `collectEvidence` with tests (Req 1.1, 1.2)
 - [ ] 2. `challenge` with all three outcomes and tests (Req 2.1, 2.2)
 - [ ] 3. Assumption visibility by visited characters (Req 2.3)
@@ -10,7 +8,7 @@ All tasks: **Person B**. UI uses `@/design-system`, 3D uses `@/world/core` (see 
 - [ ] 5. `nextHint` and the 90 s idle timer in the store (Req 4.1)
 - [ ] 6. Write Scene 1 reflection and timeline content
 
-## UI and effects
+## Person A (World)
 - [ ] 7. Inspect interaction and collect effect (Req 1.1)
 - [ ] 8. Grimoire layout and evidence cards (Req 2.3)
 - [ ] 9. Drag-to-challenge and the non-drag flow (Req 2.1, 2.4)
