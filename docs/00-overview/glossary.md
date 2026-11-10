@@ -21,6 +21,6 @@ Shared vocabulary for the team, code and docs. Use these exact terms in code nam
 | **Story mode** | Handcrafted scenes with full art. |
 | **Your Story mode** | AI-generated scenes from the user's own description. |
 | **Scene schema** | The typed contract (`packages/scene-schema`) describing a scene. Every feature reads it. |
-| **Possession features** | Person A's features: title, ghost view, possession, perception, audio, Scene 2. |
-| **Curse features** | Person B's features: inspect, Grimoire, curse lifted, reflection, Your Story mode. |
+| **Possession features** | Person A's features: title, ghost view, possession, perception, audio, Scene 1 set. |
+| **Curse features** | Person B's features: inspect, Grimoire, curse lifted, reflection, Your Story mode, Scene 2. |
 | **Shared area** | Code both people build on and both must approve changes to: design system, `world/core`, the store, the scene schema, `AGENTS.md`. |

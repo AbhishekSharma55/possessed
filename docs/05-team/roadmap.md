@@ -26,9 +26,10 @@ gantt
 
     section Week 3 · Complete experience
     Title + onboarding + audio (A)          :         a5, 2026-11-23, 4d
-    Scene 2 (A)                             :         a6, 2026-11-26, 4d
+    Possession polish + buffer (A)          :         a6, 2026-11-27, 3d
     Curse lifted + reflection (B)           :         b5, 2026-11-23, 3d
-    Your Story mode end-to-end (B)          :         b6, 2026-11-25, 5d
+    Your Story mode end-to-end (B)          :         b6, 2026-11-25, 4d
+    Scene 2 (B)                             :         b7, 2026-11-28, 3d
 
     section Week 4 · Polish & ship
     Feature freeze                    :milestone, m1, 2026-11-30, 0d

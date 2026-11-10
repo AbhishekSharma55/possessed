@@ -80,8 +80,8 @@ Work is split **by feature**. Each person builds their features end-to-end: engi
 
 | Role | Features | Owns end-to-end |
 |---|---|---|
-| **Person A** | 🕯️ *Possession* | Title + onboarding, ghost view, possession transition, perception layers, audio, Scene 1 set, Scene 2, performance, demo video |
-| **Person B** | 🧠 *The Curse* | Evidence & inspect, Grimoire, curse lifted + reflection, Your Story mode (AI service + UI), Kiro hooks, submission |
+| **Person A** | 🕯️ *Possession* | Title + onboarding, ghost view, possession transition, perception layers, audio, Scene 1 set, performance, demo video |
+| **Person B** | 🧠 *The Curse* | Evidence & inspect, Grimoire, curse lifted + reflection, Your Story mode (AI service + UI), Scene 2, Kiro hooks, submission |
 
 Both build on the same **shared areas** (design system, 3D core, store, [scene schema](packages/scene-schema/README.md)). Every coding agent follows one rule file, [AGENTS.md](AGENTS.md), so the frontend stays consistent. Details: [docs/05-team/work-split.md](docs/05-team/work-split.md).
 

@@ -41,6 +41,8 @@ The work is split **by feature**. Each feature folder has one owner. Shared area
 | `apps/web/src/state/slices/possession-slice.ts`, `settings-slice.ts` | A | |
 | `apps/web/src/state/slices/scene-slice.ts`, `evidence-slice.ts` | B | |
 | `services/scene-ai/` | B | |
+| `apps/web/public/scenes/scene-01-*.json` | A + B | A: `characters[].belief` + asset keys. B: evidence, assumptions, curse, timeline, reflection |
+| `apps/web/public/scenes/scene-02-*.json` | B | F10 Scene 2 |
 | **`apps/web/src/design-system/`** | **Shared** | label `ui-kit`, both approve |
 | **`apps/web/src/world/core/`** | **Shared** | label `ui-kit`, both approve |
 | **`apps/web/src/state/store.ts`**, `engine/scene-loader.ts` | **Shared** | label `ui-kit`, both approve |

@@ -38,8 +38,8 @@ Demo clip: <yes/no: did I record anything cool for the video?>
 
 | Label | Meaning |
 |---|---|
-| `owner:A` | A Possession feature (title, ghost view, possession, perception, audio, Scene 2) |
-| `owner:B` | A Curse feature (inspect, Grimoire, curse lifted, Your Story) |
+| `owner:A` | A Possession feature (title, ghost view, possession, perception, audio, Scene 1 set) |
+| `owner:B` | A Curse feature (inspect, Grimoire, curse lifted, Your Story, Scene 2) |
 | `ui-kit` | Touches the design system, `world/core` or `store.ts`. Both must approve. |
 | `contract` | Touches the scene schema. Both must approve. |
 | `P0` / `P1` / `P2` | Priority from the PRD |
