@@ -20,7 +20,6 @@ Shared vocabulary for the team, code and docs. Use these exact terms in code nam
 | **Reflection** | The closing screen. It explains how each assumption formed, in neutral language. |
 | **Story mode** | Handcrafted scenes with full art. |
 | **Your Story mode** | AI-generated scenes from the user's own description. |
-| **Scene schema** | The typed contract (`packages/scene-schema`) describing a scene. Every feature reads it. |
-| **Possession features** | Person A's features: title, ghost view, possession, perception, audio, Scene 2. |
-| **Curse features** | Person B's features: inspect, Grimoire, curse lifted, reflection, Your Story mode. |
-| **Shared area** | Code both people build on and both must approve changes to: design system, `world/core`, the store, the scene schema, `AGENTS.md`. |
+| **Scene schema** | The typed contract (`packages/scene-schema`) describing a scene. It is the boundary between the World and Mind workstreams. |
+| **World workstream** | Person A's area: rendering, transitions, UI, audio. |
+| **Mind workstream** | Person B's area: logic, content, AI, submission. |

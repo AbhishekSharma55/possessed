@@ -1,17 +1,17 @@
 # Perspective System
 
-How a character's **belief state** (data) becomes a **perception** (pixels and sound). Both halves belong to the Perception feature (Person A); Person B's inspect feature consumes `PerceptionLayers.inspectables`. This document is the bridge between the two workstreams.
+How a character's **belief state** (data, owned by the Mind workstream) becomes a **perception** (pixels and sound, owned by the World workstream). This document is the bridge between the two workstreams.
 
 ## Pipeline
 
 ```mermaid
 flowchart LR
     S[Scene JSON] --> BS[Belief state<br/>of possessed character]
-    BS --> R[Perception resolver<br/>engine/perception.ts]
+    BS --> R[Perception resolver<br/>Mind workstream]
     R --> PL[Perception layers<br/>plain data]
-    PL --> V[Visual layers<br/>features/perception]
-    PL --> AU[Audio mix<br/>features/audio]
-    PL --> UI[HUD and ghost text<br/>features/perception]
+    PL --> V[Visual layers<br/>World workstream]
+    PL --> AU[Audio mix<br/>World workstream]
+    PL --> UI[HUD and ghost text<br/>World workstream]
 ```
 
 The **perception resolver** is a pure function:

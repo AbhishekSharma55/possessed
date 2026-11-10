@@ -3,7 +3,8 @@
 | | |
 |---|---|
 | **Status** | Outline only (priority P1) |
-| **Owner** | Person A (content and build, Person B reviews the content) |
+| **Writer** | Person B |
+| **Builder** | Person A |
 | **Target play time** | 3–5 minutes |
 | **Setting** | A school classroom after a Halloween-week presentation, 3:15 PM |
 

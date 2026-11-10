@@ -13,8 +13,8 @@
 | Audio | **Howler.js** + Web Audio low-pass filter | Simple playback with filtering for the "muffled" effect | Tone.js |
 | Animation | **GSAP** or drei/three easing (decide in week 1) | Precise control of the possession timeline | Framer Motion (DOM only) |
 | AI | **Claude API** (`claude-sonnet-5-5`) with structured JSON output | Strong instruction following and reliable structured output. Fast enough for interactive use. | Other LLM providers |
-| Server | **One serverless function** (provider decided with hosting) | Small, zero ops | — |
-| Hosting | **Not decided yet** | Must serve a static site + one serverless function | Vercel, Netlify, Cloudflare Pages |
+| Server | **Vercel serverless function** | Same host as the frontend, zero ops | Cloudflare Workers |
+| Hosting | **Vercel** | Free tier, preview deployments per pull request | Netlify, GitHub Pages (no functions) |
 | Monorepo | **pnpm workspaces** | Shares `scene-schema` between web and service | Turborepo (overkill) |
 | Testing | **Vitest** (engine, schema), **Playwright** (one smoke test) | Fast unit tests for logic. One end-to-end test that the scene loads. | Jest |
 | Lint / format | ESLint + Prettier | Consistent code across two people | — |

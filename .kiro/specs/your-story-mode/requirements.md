@@ -1,6 +1,6 @@
 # Requirements: Your Story Mode
 
-**Owner:** Person B (end-to-end: service, UI, room template) · **Priority:** P1
+**Owner:** Person B (service), Person A (UI and room template) · **Priority:** P1
 **Covers:** PRD F9 · See ADR-0004
 
 ## Requirements

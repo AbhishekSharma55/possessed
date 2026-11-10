@@ -1,6 +1,6 @@
 # Requirements: Scene Schema
 
-**Owner:** Shared contract. Person B maintains, both approve changes · **Priority:** P0
+**Owner:** Person B (both approve changes) · **Priority:** P0
 
 ## Introduction
 A typed, validated data format for scenes, shared by the engine, the renderer and the AI service. See `docs/04-architecture/data-model.md`.

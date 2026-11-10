@@ -14,11 +14,11 @@
 - **incomplete:** the provided set ∩ `exposedBy` ≠ ∅, but not all present. Hint: "Someone else saw more of this…"
 - **wrong:** no overlap. Hint: "This doesn't touch that belief."
 
-## Grimoire UI (Person B)
+## Grimoire UI (Person A)
 - Left: evidence cards (Plex Mono, found-document style)
 - Right: assumptions grouped by character, cracked when exposed
 - Drag a card onto an assumption, or use the keyboard/select flow
 - On exposure: the shatter effect plays in the 3D world behind a translucent Grimoire, then the reflection line appears
 
-## Curse-lifted sequence (Person B)
+## Curse-lifted sequence (Person A)
 Colour flood (3 s) → clock tick → camera rail through `trueTimeline` events (15–25 s) → reflection screen.
