@@ -14,6 +14,9 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 8: `mock-scene.json` (neha and dev, borrowed umbrella) copied to `apps/web/public/scenes/` for Person A | 6 new tests (104 total) passing, typecheck green, 1 fix round (noUncheckedIndexedAccess on JSON tuple) | — |
 | 2026-11-11 | B | Specs + Steering | Task loop on scene-schema task 9: 12 invalid fixtures (one per rule ID) and a table-driven `fixtures.test.ts` with an exhaustive coverage guard | 37 new tests (141 total) passing, typecheck green, 0 fix rounds | — |
 | 2026-11-11 | B | Hooks | Created "Validate scene on save" hook (`.kiro/hooks/validate-scene-on-save.json`) plus `validate-file.ts` CLI; checked the CLI on the valid mock and on a broken fixture | Valid file reports ✓, broken file reports rule, path and fix; 141 tests still passing, 1 fix round (relative paths under pnpm, fixed with INIT_CWD) | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on S8: `apps/web` package skeleton, `engine/scene-loader.ts`, single Zustand store with scene, evidence, possession and settings slices, `mode` state machine | 27 new tests (168 total) passing, typecheck green, 1 fix round (zustand needs `react` installed) | — |
+| 2026-11-11 | B | Specs + Steering | Task loop on S9: `.github/workflows/ci.yml` (install, typecheck, test, validate every scene) and CI badge in README | Same commands run locally: typecheck green, 168 tests passing, mock scene valid, 0 fix rounds | — |
+| 2026-11-11 | B | Specs + Steering | End-of-week audit: requirement-to-test table, field-by-field check against `data-model.md`, AGENTS.md §11 review | 168 tests passing, typecheck green, 1 doc gap fixed (rule 7 `generated-unknown-asset` added to `data-model.md`) | — |
 | | | | | | |
 
 ## Feature checklist for the write-up

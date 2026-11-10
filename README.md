@@ -1,3 +1,5 @@
+![CI](https://github.com/MuskanVerma24/possessed/actions/workflows/ci.yml/badge.svg)
+
 # POSSESSED
 
 > **You can only understand someone by becoming them.**

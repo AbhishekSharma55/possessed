@@ -113,7 +113,8 @@ The validator enforces these. Person B maintains the rules and the Kiro hook run
 3. Every assumption is exposable. The evidence it needs is collectable from some combination of characters **other than or including** the holder.
 4. At least one key assumption needs evidence from **two or more different** characters. This guarantees the "combine perspectives" core.
 5. `curse.requiredAssumptionIds` contains only `key` assumptions.
-6. Generated scenes: 2–4 characters, 2–4 key assumptions, and every text field under 200 characters.
+6. Generated scenes: 2–4 characters, 2–4 key assumptions, and every text field under 200 characters (rule IDs `generated-character-count`, `generated-key-count`, `generated-text-length`).
+7. Generated scenes: `roomTemplate`, `modelKey`, `pose`, `assetKey` and `iconKey` must be keys in the asset registry (rule ID `generated-unknown-asset`).
 
 ## Game state (runtime, not persisted)
 
