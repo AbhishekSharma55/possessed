@@ -41,7 +41,7 @@ Both people build the shared base in parallel. These are owned for week 1 and th
 
 | # | Deliverable | Builds it | Due |
 |---|---|---|---|
-| S1 | pnpm monorepo, Vite + React + TS strict, ESLint, Prettier, Vercel deploy | A | Nov 10 |
+| S1 | pnpm monorepo, Vite + React + TS strict, ESLint, Prettier (hosting decided later) | A | Nov 10 |
 | S2 | **Design system** `src/design-system`: tokens, fonts, primitives (`Button`, `IconButton`, `Panel`, `Card`, `Overlay`, `Heading`, `Text`, `Kbd`, `Toggle`, `Toast`), motion tokens, `ScreenShell`, `Hud` slots | A | Nov 12 |
 | S3 | **3D core** `src/world/core`: `SceneCanvas`, asset registry, `RoomLoader`, `CharacterFigure`, `EffectsBudget`, `useCalmMode` | A | Nov 13 |
 | S4 | Art direction test room (lighting, frozen particles, ghost-view grade) | A | Nov 14 |

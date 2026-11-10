@@ -22,7 +22,7 @@ Closes #
 
 ## Checklist
 
-- [ ] Works on the Vercel preview, not only locally
+- [ ] Works in a production build (`pnpm build && pnpm preview`), not only in dev
 - [ ] Tests added or updated (engine / schema)
 - [ ] Follows [AGENTS.md](../AGENTS.md): tokens + design-system primitives only, no private copies
 - [ ] Reduced-motion alternative for any new animation

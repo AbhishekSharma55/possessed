@@ -13,7 +13,7 @@ gantt
     Research, docs, repo setup        :done,    p1, 2026-11-06, 3d
 
     section Week 1 · Shared foundations
-    Scaffold + deploy (A)                   :         a1, 2026-11-09, 2d
+    Scaffold + local build (A)              :         a1, 2026-11-09, 2d
     Design system + 3D core (A)             :         a2, 2026-11-10, 4d
     Schema v1 + mock scene (B)              :         b1, 2026-11-09, 2d
     Engine core + store skeleton + CI (B)   :         b2, 2026-11-11, 3d
@@ -42,7 +42,7 @@ gantt
 | Date | Milestone | Definition of done |
 |---|---|---|
 | **Sun Nov 8** | Planning complete | All docs reviewed by both. Rules verified. Repo public on GitHub. |
-| **Sat Nov 14** | M1: "It's alive" | Deployed URL shows the art-direction room. Engine passes tests with the mock scene. |
+| **Sat Nov 14** | M1: "It's alive" | Local build shows the art-direction room. Engine passes tests with the mock scene. |
 | **Sat Nov 21** | M2: "First possession" | You can possess all 4 characters in Scene 1 with fog, focus and ghost text working. **This is the most important milestone.** |
 | **Sat Nov 28** | M3: "Curse lifted" | Scene 1 is playable start to finish. Your Story mode returns valid scenes. |
 | **Sun Nov 30** | Feature freeze | No new features. Only polish, fixes and the demo. |

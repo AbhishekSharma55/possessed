@@ -13,5 +13,5 @@ The serverless endpoint that powers **Your Story mode**. It turns a user's descr
 
 | Name | Where | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Vercel env only, **never committed** | Claude API access |
-| `RATE_LIMIT_PER_HOUR` | Vercel env | Default `10` |
+| `ANTHROPIC_API_KEY` | Local `.env` or hosting env vars, **never committed** | Claude API access |
+| `RATE_LIMIT_PER_HOUR` | Local `.env` or hosting env vars | Default `10` |

@@ -96,7 +96,7 @@ Both build on the same **shared areas** (design system, 3D core, store, [scene s
 | State | Zustand |
 | Schema & validation | Zod (shared package) |
 | AI scene generation | Claude API via a serverless function |
-| Hosting | Vercel |
+| Hosting | Not decided yet |
 
 The reasoning is in [docs/04-architecture/tech-stack.md](docs/04-architecture/tech-stack.md) and [docs/decisions](docs/decisions/).
 

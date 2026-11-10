@@ -26,7 +26,7 @@ Demo clip: <yes/no: did I record anything cool for the video?>
 3. Commit using Conventional Commits (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
 4. Open a PR and link the issue (`Closes #12`). Add a screenshot or GIF for visual changes.
 5. The other person reviews within 12 hours.
-6. Squash-merge to `main`. Vercel deploys automatically.
+6. Squash-merge to `main`.
 
 ## Branch protection on `main`
 
@@ -50,7 +50,7 @@ Demo clip: <yes/no: did I record anything cool for the video?>
 ## Definition of done
 
 A task is done when:
-- [ ] It works on the deployed preview, not only locally
+- [ ] It works in a production build (`pnpm build && pnpm preview`), not only in dev
 - [ ] Tests pass (for engine and schema work)
 - [ ] It follows [AGENTS.md](../../AGENTS.md) (tokens, primitives, folder layout)
 - [ ] It meets the accessibility rules that apply to it

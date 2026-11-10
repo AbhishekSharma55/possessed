@@ -15,7 +15,7 @@ POSSESSED is a browser-based Halloween perspective-taking experience. The player
 - Data model / scene schema: [docs/04-architecture/data-model.md](docs/04-architecture/data-model.md)
 - Who owns what: [docs/05-team/work-split.md](docs/05-team/work-split.md)
 
-Stack: TypeScript (strict) · pnpm workspaces · Vite · React 18 · React Three Fiber + drei · pmndrs postprocessing · Zustand · Zod · Howler.js · GSAP · Vitest · Playwright · Vercel (static + one serverless function) · Claude API (`claude-sonnet-5-5`).
+Stack: TypeScript (strict) · pnpm workspaces · Vite · React 18 · React Three Fiber + drei · pmndrs postprocessing · Zustand · Zod · Howler.js · GSAP · Vitest · Playwright · static site + one serverless function (hosting not decided yet) · Claude API (`claude-sonnet-5-5`).
 
 **Do not add any other library** (no Tailwind, no MUI/Chakra/shadcn, no styled-components, no Framer Motion, no Redux, no axios) without an ADR in `docs/decisions/`.
 

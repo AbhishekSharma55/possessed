@@ -100,10 +100,10 @@ sequenceDiagram
 | Environment | URL | Purpose |
 |---|---|---|
 | Local | `localhost:5173` | Development |
-| Preview | Vercel preview per pull request | Review visual changes |
-| Production | Vercel production (public link in README) | Judges, demo |
+| Preview | `pnpm build && pnpm preview` locally (hosted previews once hosting is chosen) | Review visual changes |
+| Production | Hosting not decided yet (public link goes in README) | Judges, demo |
 
 ## Secrets
 
-- `ANTHROPIC_API_KEY` is stored only in Vercel environment variables and never in the repository. `.env` is git-ignored and `.env.example` documents the variable names.
+- `ANTHROPIC_API_KEY` is stored only in a local `.env` or the hosting provider's environment variables, never in the repository. `.env` is git-ignored and `.env.example` documents the variable names.
 - The scene AI endpoint is rate-limited per IP (for example, 10 requests per hour) to protect the API budget.
