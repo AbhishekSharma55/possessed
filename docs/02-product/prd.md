@@ -73,7 +73,7 @@ While possessing a character, the world reflects their belief state:
 - Safety: refuse or redirect inputs involving self-harm, abuse or violence, and show support resources. See [ADR-0004](../decisions/ADR-0004-ai-output-schema-validated.md).
 - The UI clearly labels these as *"possible perspectives, imagined by AI"*.
 
-### F10. Story mode Scene 2, "The Group Project" (P1) · *Owner: A*
+### F10. Story mode Scene 2, "The Group Project" (P1) · *Owner: B*
 - A second handcrafted scene, which proves the engine is reusable. See [scene-02-the-group-project.md](scenes/scene-02-the-group-project.md).
 
 ### F11. Accessibility (P0 for the basics, P1 for the rest) · *Each owner for their features, joint final pass*
