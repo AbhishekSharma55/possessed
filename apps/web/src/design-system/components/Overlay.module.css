@@ -1,0 +1,78 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--void) 70%, transparent);
+  animation: fade-in var(--dur-ui) var(--ease-out) both;
+}
+
+.backdrop[data-state="closed"] {
+  animation: fade-out var(--dur-ui) var(--ease-out) both;
+}
+
+.dialog {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-4);
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 2 * var(--space-4));
+  padding: var(--space-6);
+  overflow: auto;
+  border: var(--border-faint);
+  border-radius: var(--radius-lg);
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  animation: rise-in var(--dur-ui) var(--ease-out) both;
+}
+
+.backdrop[data-state="closed"] .dialog {
+  animation: sink-out var(--dur-ui) var(--ease-out) both;
+}
+
+.fullscreen {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.body {
+  min-height: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* --motion-distance is 0 in calm mode, so these become pure fades. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+}
+
+@keyframes sink-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+}

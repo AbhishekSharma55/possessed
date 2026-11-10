@@ -73,3 +73,14 @@
   gap: var(--space-3);
   margin-bottom: var(--space-4);
 }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.panelDemo {
+  margin-bottom: var(--space-4);
+}

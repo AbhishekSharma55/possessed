@@ -1,0 +1,105 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4);
+  border: var(--border-faint);
+  border-radius: var(--radius-md);
+  background: var(--void-raised);
+  color: var(--bone);
+  text-align: left;
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
+    opacity var(--dur-ui) var(--ease-out);
+}
+
+.title,
+.body {
+  display: block;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.clickable:hover {
+  border-color: var(--candle);
+  box-shadow: var(--glow-candle);
+}
+
+/* evidence: found-document feel */
+.evidence {
+  font-family: var(--font-evidence);
+  font-size: var(--text-md);
+  background: color-mix(in srgb, var(--truth) 6%, var(--void-raised));
+  border-radius: var(--radius-sm);
+}
+
+.evidence .title {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: var(--text-sm);
+  color: var(--mist);
+}
+
+/* assumption: handwritten, curse border */
+.assumption {
+  border-color: var(--curse);
+  font-family: var(--font-ghost);
+  font-size: var(--text-lg);
+}
+
+.assumption .title {
+  font-weight: 700;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.assumption.exposed {
+  border-color: var(--truth);
+  color: var(--truth);
+  opacity: 0.75;
+}
+
+/* the crack: a thin jagged line across the card */
+.assumption.exposed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--truth);
+  clip-path: polygon(
+    0% 38%,
+    22% 52%,
+    38% 34%,
+    57% 60%,
+    76% 41%,
+    100% 55%,
+    100% 58%,
+    76% 44%,
+    57% 63%,
+    38% 37%,
+    22% 55%,
+    0% 41%
+  );
+  pointer-events: none;
+}
+
+/* character: hover card */
+.character {
+  border-color: color-mix(in srgb, var(--ecto) 45%, transparent);
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  box-shadow: var(--glow-ecto);
+}
+
+.character .title {
+  font-size: var(--text-lg);
+}
+
+.character .body {
+  color: var(--mist);
+}

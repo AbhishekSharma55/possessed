@@ -1,11 +1,12 @@
 // TODO(A1): placeholder. Replace with the real title + onboarding screen.
 // Until then it shows the design-system specimen so Person B can see every token
 // and primitive.
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   BookIcon,
   Button,
   CalmIcon,
+  Card,
   CloseIcon,
   EyeIcon,
   Heading,
@@ -13,7 +14,12 @@ import {
   IconButton,
   Kbd,
   MuteIcon,
+  Overlay,
+  Panel,
   Text,
+  Toast,
+  Toggle,
+  Tooltip,
   UnmuteIcon,
 } from "@/design-system";
 import { copy } from "./copy";
@@ -70,6 +76,11 @@ function tokenVar(name: string, token: string): CSSProperties {
 }
 
 export function TitleScreen() {
+  // Local UI-only demo state for the specimen (not game state).
+  const [overlayOpen, setOverlayOpen] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toggleOn, setToggleOn] = useState(false);
+
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
@@ -151,6 +162,47 @@ export function TitleScreen() {
           {copy.kbdHintBefore} <Kbd>Esc</Kbd> {copy.kbdHintMiddle} <Kbd>G</Kbd> {copy.kbdHintAfter}
         </Text>
       </section>
+
+      <section aria-labelledby="specimen-surfaces">
+        <Heading level={2} id="specimen-surfaces" className={styles.sectionHeading}>
+          {copy.surfacesHeading}
+        </Heading>
+        <div className={styles.cards}>
+          <Card variant="evidence" title={copy.evidenceTitle}>
+            {copy.evidenceText}
+          </Card>
+          <Card variant="assumption" title={copy.assumptionText} />
+          <Card variant="assumption" title={copy.assumptionText} exposed />
+          <Card variant="character" title={copy.characterName}>
+            {copy.characterTagline}
+          </Card>
+        </div>
+        <Panel className={styles.panelDemo}>
+          <Text>{copy.panelText}</Text>
+        </Panel>
+        <div className={styles.row}>
+          <Button variant="primary" onClick={() => setOverlayOpen(true)}>
+            {copy.overlayOpen}
+          </Button>
+          <Button onClick={() => setToastVisible((visible) => !visible)}>
+            {toastVisible ? copy.toastHide : copy.toastShow}
+          </Button>
+          <Tooltip content={copy.tooltipContent}>
+            <IconButton label={copy.iconHelp} icon={<HelpIcon />} variant="secondary" />
+          </Tooltip>
+        </div>
+        <Toggle
+          label={copy.toggleLabel}
+          description={copy.toggleDescription}
+          checked={toggleOn}
+          onChange={setToggleOn}
+        />
+      </section>
+
+      <Overlay open={overlayOpen} onClose={() => setOverlayOpen(false)} title={copy.overlayTitle}>
+        <Text>{copy.overlayBody}</Text>
+      </Overlay>
+      {toastVisible ? <Toast>{copy.toastMessage}</Toast> : null}
     </main>
   );
 }
