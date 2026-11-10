@@ -1,6 +1,21 @@
 // TODO(A1): placeholder. Replace with the real title + onboarding screen.
-// Until then it shows the design-system specimen so Person B can see every token.
+// Until then it shows the design-system specimen so Person B can see every token
+// and primitive.
 import type { CSSProperties } from "react";
+import {
+  BookIcon,
+  Button,
+  CalmIcon,
+  CloseIcon,
+  EyeIcon,
+  Heading,
+  HelpIcon,
+  IconButton,
+  Kbd,
+  MuteIcon,
+  Text,
+  UnmuteIcon,
+} from "@/design-system";
 import { copy } from "./copy";
 import styles from "./TitleScreen.module.css";
 
@@ -39,6 +54,16 @@ const SPACE_TOKENS = [
   "--space-16",
 ] as const;
 
+const ICONS = [
+  { label: copy.iconMute, icon: <MuteIcon /> },
+  { label: copy.iconUnmute, icon: <UnmuteIcon /> },
+  { label: copy.iconCalm, icon: <CalmIcon /> },
+  { label: copy.iconHelp, icon: <HelpIcon /> },
+  { label: copy.iconBook, icon: <BookIcon /> },
+  { label: copy.iconClose, icon: <CloseIcon /> },
+  { label: copy.iconEye, icon: <EyeIcon /> },
+] as const;
+
 /** Inline custom property pointing at a token. Data-driven, never a raw value. */
 function tokenVar(name: string, token: string): CSSProperties {
   return { [name]: `var(${token})` } as CSSProperties;
@@ -47,13 +72,17 @@ function tokenVar(name: string, token: string): CSSProperties {
 export function TitleScreen() {
   return (
     <main className={styles.screen}>
-      <h1 className={styles.hero}>{copy.specimenHeading}</h1>
-      <p className={styles.intro}>{copy.specimenIntro}</p>
+      <header className={styles.header}>
+        <Heading level={1} variant="title">
+          {copy.specimenHeading}
+        </Heading>
+        <Text tone="muted">{copy.specimenIntro}</Text>
+      </header>
 
       <section aria-labelledby="specimen-colour">
-        <h2 id="specimen-colour" className={styles.sectionHeading}>
+        <Heading level={2} id="specimen-colour" className={styles.sectionHeading}>
           {copy.coloursHeading}
-        </h2>
+        </Heading>
         <ul className={styles.swatches}>
           {COLOUR_TOKENS.map((token) => (
             <li key={token} className={styles.swatch} style={tokenVar("--swatch", token)}>
@@ -64,13 +93,15 @@ export function TitleScreen() {
       </section>
 
       <section aria-labelledby="specimen-type">
-        <h2 id="specimen-type" className={styles.sectionHeading}>
+        <Heading level={2} id="specimen-type" className={styles.sectionHeading}>
           {copy.typeHeading}
-        </h2>
-        <ul className={styles.fonts}>
+        </Heading>
+        <ul className={styles.list}>
           {FONT_SAMPLES.map(({ token, sample }) => (
             <li key={token}>
-              <code>{token}</code>
+              <Text as="span" tone="muted" size="sm">
+                <code>{token}</code>
+              </Text>
               <p className={styles.fontSample} style={tokenVar("--sample-font", token)}>
                 {sample}
               </p>
@@ -80,17 +111,45 @@ export function TitleScreen() {
       </section>
 
       <section aria-labelledby="specimen-space">
-        <h2 id="specimen-space" className={styles.sectionHeading}>
+        <Heading level={2} id="specimen-space" className={styles.sectionHeading}>
           {copy.spaceHeading}
-        </h2>
-        <ul className={styles.spaces}>
+        </Heading>
+        <ul className={styles.list}>
           {SPACE_TOKENS.map((token) => (
             <li key={token} className={styles.space}>
               <span className={styles.spaceBar} style={tokenVar("--bar", token)} />
-              <code>{token}</code>
+              <Text as="span" size="sm" tone="muted">
+                <code>{token}</code>
+              </Text>
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="specimen-buttons">
+        <Heading level={2} id="specimen-buttons" className={styles.sectionHeading}>
+          {copy.buttonsHeading}
+        </Heading>
+        <div className={styles.row}>
+          <Button variant="primary" size="lg">
+            {copy.buttonPrimaryLg}
+          </Button>
+          <Button variant="primary">{copy.buttonPrimary}</Button>
+          <Button variant="secondary">{copy.buttonSecondary}</Button>
+          <Button variant="ghost">{copy.buttonGhost}</Button>
+          <Button variant="danger">{copy.buttonDanger}</Button>
+          <Button disabled>{copy.buttonDisabled}</Button>
+        </div>
+        <div className={styles.row}>
+          {ICONS.map(({ label, icon }) => (
+            <IconButton key={label} label={label} icon={icon} />
+          ))}
+          <IconButton label={copy.iconMutePressed} icon={<MuteIcon />} pressed />
+          <IconButton label={copy.iconHelpSecondary} icon={<HelpIcon />} variant="secondary" />
+        </div>
+        <Text>
+          {copy.kbdHintBefore} <Kbd>Esc</Kbd> {copy.kbdHintMiddle} <Kbd>G</Kbd> {copy.kbdHintAfter}
+        </Text>
       </section>
     </main>
   );

@@ -1,0 +1,78 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+
+.md {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-md);
+}
+
+.lg {
+  min-height: 52px;
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--text-lg);
+}
+
+/* primary: candle glow, one per screen */
+.primary {
+  background: var(--candle);
+  color: var(--void);
+  box-shadow: var(--glow-candle);
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--candle) 85%, var(--truth));
+}
+
+/* secondary: bone outline */
+.secondary {
+  background: transparent;
+  border-color: var(--bone);
+  color: var(--bone);
+}
+
+.secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bone) 10%, transparent);
+}
+
+/* ghost: text only, ecto on hover */
+.ghost {
+  background: transparent;
+  color: var(--bone);
+}
+
+.ghost:hover:not(:disabled) {
+  color: var(--ecto);
+}
+
+/* danger: curse */
+.danger {
+  background: var(--curse);
+  color: var(--bone);
+}
+
+.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--curse) 85%, var(--bone));
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}

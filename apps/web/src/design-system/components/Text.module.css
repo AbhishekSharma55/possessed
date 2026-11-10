@@ -1,0 +1,24 @@
+.text {
+  font-family: var(--font-ui);
+  line-height: 1.5;
+}
+
+.default {
+  color: var(--bone);
+}
+
+.muted {
+  color: var(--mist);
+}
+
+.sm {
+  font-size: var(--text-sm);
+}
+
+.md {
+  font-size: var(--text-md);
+}
+
+.lg {
+  font-size: var(--text-lg);
+}
