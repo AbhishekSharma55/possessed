@@ -1,5 +1,6 @@
 // TODO(A1): replace the specimen copy with the real title + onboarding copy.
 export const copy = {
+  screenLabel: "Title",
   specimenHeading: "POSSESSED",
   specimenIntro: "Design-system specimen. This placeholder is replaced by the title screen in A1.",
   coloursHeading: "Colour",

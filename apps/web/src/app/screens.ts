@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { GhostViewScreen } from "@/features/ghost-view";
 import { TitleScreen } from "@/features/title";
 
 // TODO(S8): import `Mode` from the store (scene-slice) once Person B lands it.
@@ -20,7 +21,7 @@ export type Mode = (typeof MODES)[number];
  */
 export const screens: Record<Mode, ComponentType | undefined> = {
   title: TitleScreen,
-  ghost: undefined,
+  ghost: GhostViewScreen,
   possessed: undefined,
   grimoire: undefined,
   "curse-lifted": undefined,

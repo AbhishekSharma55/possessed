@@ -1,3 +1,4 @@
+import { Hud, HudProvider } from "@/design-system";
 import { isMode, screens, type Mode } from "./screens";
 
 // TODO(S8): read mode from store. Until Person B's scene-slice lands, dev builds
@@ -12,5 +13,10 @@ export function App() {
   const mode = readStubMode();
   const Screen = screens[mode];
 
-  return <div data-mode={mode}>{Screen ? <Screen /> : null}</div>;
+  return (
+    <HudProvider>
+      <div data-mode={mode}>{Screen ? <Screen /> : null}</div>
+      <Hud />
+    </HudProvider>
+  );
 }

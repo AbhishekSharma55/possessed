@@ -16,6 +16,7 @@ import {
   MuteIcon,
   Overlay,
   Panel,
+  ScreenShell,
   Text,
   Toast,
   Toggle,
@@ -82,127 +83,130 @@ export function TitleScreen() {
   const [toggleOn, setToggleOn] = useState(false);
 
   return (
-    <main className={styles.screen}>
-      <header className={styles.header}>
-        <Heading level={1} variant="title">
-          {copy.specimenHeading}
-        </Heading>
-        <Text tone="muted">{copy.specimenIntro}</Text>
-      </header>
+    <ScreenShell label={copy.screenLabel}>
+      <div className={styles.screen}>
+        <header className={styles.header}>
+          <Heading level={1} variant="title">
+            {copy.specimenHeading}
+          </Heading>
+          <Text tone="muted">{copy.specimenIntro}</Text>
+        </header>
 
-      <section aria-labelledby="specimen-colour">
-        <Heading level={2} id="specimen-colour" className={styles.sectionHeading}>
-          {copy.coloursHeading}
-        </Heading>
-        <ul className={styles.swatches}>
-          {COLOUR_TOKENS.map((token) => (
-            <li key={token} className={styles.swatch} style={tokenVar("--swatch", token)}>
-              <code>{token}</code>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="specimen-type">
-        <Heading level={2} id="specimen-type" className={styles.sectionHeading}>
-          {copy.typeHeading}
-        </Heading>
-        <ul className={styles.list}>
-          {FONT_SAMPLES.map(({ token, sample }) => (
-            <li key={token}>
-              <Text as="span" tone="muted" size="sm">
+        <section aria-labelledby="specimen-colour">
+          <Heading level={2} id="specimen-colour" className={styles.sectionHeading}>
+            {copy.coloursHeading}
+          </Heading>
+          <ul className={styles.swatches}>
+            {COLOUR_TOKENS.map((token) => (
+              <li key={token} className={styles.swatch} style={tokenVar("--swatch", token)}>
                 <code>{token}</code>
-              </Text>
-              <p className={styles.fontSample} style={tokenVar("--sample-font", token)}>
-                {sample}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section aria-labelledby="specimen-space">
-        <Heading level={2} id="specimen-space" className={styles.sectionHeading}>
-          {copy.spaceHeading}
-        </Heading>
-        <ul className={styles.list}>
-          {SPACE_TOKENS.map((token) => (
-            <li key={token} className={styles.space}>
-              <span className={styles.spaceBar} style={tokenVar("--bar", token)} />
-              <Text as="span" size="sm" tone="muted">
-                <code>{token}</code>
-              </Text>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section aria-labelledby="specimen-type">
+          <Heading level={2} id="specimen-type" className={styles.sectionHeading}>
+            {copy.typeHeading}
+          </Heading>
+          <ul className={styles.list}>
+            {FONT_SAMPLES.map(({ token, sample }) => (
+              <li key={token}>
+                <Text as="span" tone="muted" size="sm">
+                  <code>{token}</code>
+                </Text>
+                <p className={styles.fontSample} style={tokenVar("--sample-font", token)}>
+                  {sample}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section aria-labelledby="specimen-buttons">
-        <Heading level={2} id="specimen-buttons" className={styles.sectionHeading}>
-          {copy.buttonsHeading}
-        </Heading>
-        <div className={styles.row}>
-          <Button variant="primary" size="lg">
-            {copy.buttonPrimaryLg}
-          </Button>
-          <Button variant="primary">{copy.buttonPrimary}</Button>
-          <Button variant="secondary">{copy.buttonSecondary}</Button>
-          <Button variant="ghost">{copy.buttonGhost}</Button>
-          <Button variant="danger">{copy.buttonDanger}</Button>
-          <Button disabled>{copy.buttonDisabled}</Button>
-        </div>
-        <div className={styles.row}>
-          {ICONS.map(({ label, icon }) => (
-            <IconButton key={label} label={label} icon={icon} />
-          ))}
-          <IconButton label={copy.iconMutePressed} icon={<MuteIcon />} pressed />
-          <IconButton label={copy.iconHelpSecondary} icon={<HelpIcon />} variant="secondary" />
-        </div>
-        <Text>
-          {copy.kbdHintBefore} <Kbd>Esc</Kbd> {copy.kbdHintMiddle} <Kbd>G</Kbd> {copy.kbdHintAfter}
-        </Text>
-      </section>
+        <section aria-labelledby="specimen-space">
+          <Heading level={2} id="specimen-space" className={styles.sectionHeading}>
+            {copy.spaceHeading}
+          </Heading>
+          <ul className={styles.list}>
+            {SPACE_TOKENS.map((token) => (
+              <li key={token} className={styles.space}>
+                <span className={styles.spaceBar} style={tokenVar("--bar", token)} />
+                <Text as="span" size="sm" tone="muted">
+                  <code>{token}</code>
+                </Text>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section aria-labelledby="specimen-surfaces">
-        <Heading level={2} id="specimen-surfaces" className={styles.sectionHeading}>
-          {copy.surfacesHeading}
-        </Heading>
-        <div className={styles.cards}>
-          <Card variant="evidence" title={copy.evidenceTitle}>
-            {copy.evidenceText}
-          </Card>
-          <Card variant="assumption" title={copy.assumptionText} />
-          <Card variant="assumption" title={copy.assumptionText} exposed />
-          <Card variant="character" title={copy.characterName}>
-            {copy.characterTagline}
-          </Card>
-        </div>
-        <Panel className={styles.panelDemo}>
-          <Text>{copy.panelText}</Text>
-        </Panel>
-        <div className={styles.row}>
-          <Button variant="primary" onClick={() => setOverlayOpen(true)}>
-            {copy.overlayOpen}
-          </Button>
-          <Button onClick={() => setToastVisible((visible) => !visible)}>
-            {toastVisible ? copy.toastHide : copy.toastShow}
-          </Button>
-          <Tooltip content={copy.tooltipContent}>
-            <IconButton label={copy.iconHelp} icon={<HelpIcon />} variant="secondary" />
-          </Tooltip>
-        </div>
-        <Toggle
-          label={copy.toggleLabel}
-          description={copy.toggleDescription}
-          checked={toggleOn}
-          onChange={setToggleOn}
-        />
-      </section>
+        <section aria-labelledby="specimen-buttons">
+          <Heading level={2} id="specimen-buttons" className={styles.sectionHeading}>
+            {copy.buttonsHeading}
+          </Heading>
+          <div className={styles.row}>
+            <Button variant="primary" size="lg">
+              {copy.buttonPrimaryLg}
+            </Button>
+            <Button variant="primary">{copy.buttonPrimary}</Button>
+            <Button variant="secondary">{copy.buttonSecondary}</Button>
+            <Button variant="ghost">{copy.buttonGhost}</Button>
+            <Button variant="danger">{copy.buttonDanger}</Button>
+            <Button disabled>{copy.buttonDisabled}</Button>
+          </div>
+          <div className={styles.row}>
+            {ICONS.map(({ label, icon }) => (
+              <IconButton key={label} label={label} icon={icon} />
+            ))}
+            <IconButton label={copy.iconMutePressed} icon={<MuteIcon />} pressed />
+            <IconButton label={copy.iconHelpSecondary} icon={<HelpIcon />} variant="secondary" />
+          </div>
+          <Text>
+            {copy.kbdHintBefore} <Kbd>Esc</Kbd> {copy.kbdHintMiddle} <Kbd>G</Kbd>{" "}
+            {copy.kbdHintAfter}
+          </Text>
+        </section>
 
-      <Overlay open={overlayOpen} onClose={() => setOverlayOpen(false)} title={copy.overlayTitle}>
-        <Text>{copy.overlayBody}</Text>
-      </Overlay>
-      {toastVisible ? <Toast>{copy.toastMessage}</Toast> : null}
-    </main>
+        <section aria-labelledby="specimen-surfaces">
+          <Heading level={2} id="specimen-surfaces" className={styles.sectionHeading}>
+            {copy.surfacesHeading}
+          </Heading>
+          <div className={styles.cards}>
+            <Card variant="evidence" title={copy.evidenceTitle}>
+              {copy.evidenceText}
+            </Card>
+            <Card variant="assumption" title={copy.assumptionText} />
+            <Card variant="assumption" title={copy.assumptionText} exposed />
+            <Card variant="character" title={copy.characterName}>
+              {copy.characterTagline}
+            </Card>
+          </div>
+          <Panel className={styles.panelDemo}>
+            <Text>{copy.panelText}</Text>
+          </Panel>
+          <div className={styles.row}>
+            <Button variant="primary" onClick={() => setOverlayOpen(true)}>
+              {copy.overlayOpen}
+            </Button>
+            <Button onClick={() => setToastVisible((visible) => !visible)}>
+              {toastVisible ? copy.toastHide : copy.toastShow}
+            </Button>
+            <Tooltip content={copy.tooltipContent}>
+              <IconButton label={copy.iconHelp} icon={<HelpIcon />} variant="secondary" />
+            </Tooltip>
+          </div>
+          <Toggle
+            label={copy.toggleLabel}
+            description={copy.toggleDescription}
+            checked={toggleOn}
+            onChange={setToggleOn}
+          />
+        </section>
+
+        <Overlay open={overlayOpen} onClose={() => setOverlayOpen(false)} title={copy.overlayTitle}>
+          <Text>{copy.overlayBody}</Text>
+        </Overlay>
+        {toastVisible ? <Toast>{copy.toastMessage}</Toast> : null}
+      </div>
+    </ScreenShell>
   );
 }
