@@ -25,17 +25,17 @@ Notes:`n- `pnpm -r typecheck` can run out of memory when packages run in paralle
 - [x] Phase 3 commit
 
 ## Phase 4: Your Story service (`services/scene-ai`)
-- [ ] 4.1 Package setup
-- [ ] 4.2 `handler.ts`
-- [ ] 4.3 `rate-limit.ts`
-- [ ] 4.4 `safety/`
-- [ ] 4.5 `prompts/`
-- [ ] 4.6 `generate.ts`
-- [ ] 4.7 `dev-server.ts`
-- [ ] 4.8 Tests
-- [ ] 4.9 Eval script + test prompts
-- [ ] 4.10 Docs
-- [ ] Phase 4 commit
+- [x] 4.1 Package setup
+- [x] 4.2 `handler.ts`
+- [x] 4.3 `rate-limit.ts`
+- [x] 4.4 `safety/`
+- [x] 4.5 `prompts/`
+- [x] 4.6 `generate.ts` + 4.6b `claude.ts` (followed 4.6b exactly; unit-tested)
+- [x] 4.7 `dev-server.ts` (smoke-tested: 400, 502 without key, 200 support, 404)
+- [x] 4.8 Tests (179 tests in scene-ai, 1 fix round: eval set had 19 prompts)
+- [x] 4.9 Eval script + test prompts (skipped run: no ANTHROPIC_API_KEY)
+- [x] 4.10 Docs
+- [x] Phase 4 commit
 
 ## Phase 5: Kiro hooks
 - [ ] Evidence leak check hook

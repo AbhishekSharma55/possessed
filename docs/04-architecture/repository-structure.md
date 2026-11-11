@@ -45,10 +45,16 @@ This document explains every top-level folder and the planned layout of the code
 ├── services/
 │   └── scene-ai/                       Serverless API for Your Story mode
 │       ├── README.md
-│       └── src/                        (planned)
-│           ├── prompts/                System and few-shot prompts
-│           ├── safety/                 Input screening
-│           └── generate-scene.ts       Endpoint handler
+│       ├── test-prompts.json           20-prompt evaluation set
+│       ├── scripts/eval.ts             Evaluation against the real API
+│       └── src/
+│           ├── prompts/                System, repair and few-shot prompts
+│           ├── safety/                 Keyword screen, classifier, support resources
+│           ├── handler.ts              Endpoint logic (hosting-agnostic)
+│           ├── generate.ts             Call, validate, single repair
+│           ├── claude.ts               Real Claude client
+│           ├── rate-limit.ts           Per-IP sliding window
+│           └── dev-server.ts           Local server on port 8787
 │
 ├── packages/
 │   └── scene-schema/                   The shared contract (Zod)

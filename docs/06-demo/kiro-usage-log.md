@@ -20,6 +20,7 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Steering | Phase 1 (evidence-and-curse tasks 1-5): `progress`, `evidence`, `exposure`, `curse` engine modules, evidence slice (`inspect`, `challenge`, `markVisited`, `requestHint`), completion storage, memoized selectors | 70 new tests (97 web, 238 total) passing, typecheck green, 0 fix rounds | — |
 | 2026-11-11 | B | Specs + Steering | Phase 2 (evidence-and-curse task 6): full Scene 1 JSON (4 characters, E1-E6, A1-A6, timeline, reflection) plus engine playthrough test | 18 new tests (115 web) passing, typecheck green, scene validator CLI green, 0 fix rounds | - |
 | 2026-11-11 | B | Specs + Hooks | Phase 3: full Scene 2 JSON (Zoya, Dev, Sam; classroom 3:15 PM) plus playthrough test; validate-on-save hook ran on the new file; new viewer-perceives-evidence-object test caught Zoya missing her laptop in her belief state | 17 new tests (132 web) passing, typecheck green, 1 fix round (content, not test) | - |
+| 2026-11-11 | B | Specs + Steering | Phase 4 (your-story-mode tasks 1-7): services/scene-ai with handler, rate limit, keyword and Claude safety screen, prompts, single-repair generation, real Claude client following the 4.6b API rules, dev server, 20-prompt eval | 179 scene-ai tests (452 workspace) passing, typecheck green, 1 fix round; eval not run (no API key) | - |
 | | | | | | |
 
 ## Feature checklist for the write-up

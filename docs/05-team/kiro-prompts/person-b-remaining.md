@@ -119,6 +119,16 @@ Spec: `.kiro/specs/your-story-mode/` (requirements + design), tasks 1–7. Hosti
 
 **4.6 `src/generate.ts`:** call Claude, extract the JSON (tolerate code fences), `validateScene`. On failure retry **once** with the repair prompt plus errors. Fail again leads to `error` (Req 3.2). A soft check that every reflection string ends with "?" also triggers the single repair. Generated character names must be the user's names.
 
+**4.6b Claude API rules for `claude-sonnet-5-5` (the real client in `src/claude.ts` must follow these, or the API returns 400):**
+- Do **not** send `temperature`, `top_p` or `top_k`: non-default values return 400 on this model.
+- Do **not** send `thinking: { type: "disabled" }` or `budget_tokens`: both return 400. For the safety classifier, send `thinking: { type: "between_tools" }` (no other field next to it) and `output_config: { effort: "low" }`. For generation, omit `thinking` and use `output_config: { effort: "medium" }`.
+- No assistant prefill (a last message with role `assistant` returns 400). Ask for JSON in the system prompt and parse the reply.
+- Always check `stop_reason` before reading `content`: `"refusal"` → treat the classifier as `support` and generation as `error`; `"max_tokens"` → treat as a failed attempt (it goes to the single repair retry). Read text only from blocks with `type === "text"`.
+- Enable server-side refusal fallback: call `client.beta.messages.create({ ..., betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })`.
+- `max_tokens`: 256 for the classifier, 16000 for generation. The SDK `timeout` option is in **milliseconds** (30_000).
+- Error handling uses the SDK's typed classes (`Anthropic.RateLimitError`, `Anthropic.APIError`, …), never string matching. Rate limit or 5xx → friendly `error` response.
+- Keep the fake `ClaudeClient` interface for tests, and add unit tests for the mapping above (refusal, max_tokens, non-text blocks) using fake SDK responses.
+
 **4.7 `src/dev-server.ts`:** `node:http` server on port 8787 serving `POST /api/generate-scene`, reading `.env` if present. `pnpm --filter @possessed/scene-ai dev`.
 
 **4.8 Tests (Vitest, fake Claude, no network):** request validation; rate limit (10 OK, 11th 429, resets after an hour with a fake clock); keyword support; classifier fail-closed; valid first try; invalid then repaired; invalid twice → error; fenced JSON; reflection-question repair; few-shot example valid; no user text in logs (spy on console).
