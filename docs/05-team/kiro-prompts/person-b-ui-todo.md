@@ -1,3 +1,5 @@
+> **Status (2026-11-12): built.** Everything below now exists in `apps/web/src/features/{inspect,grimoire,curse-lifted,your-story}`, on top of a first version of Person A's base (design system, `world/core`, Vite app). It was written with Claude Code, not Kiro. This file is kept as the design record.
+
 # Person B: UI to build once Person A's base exists
 
 **Why this file exists:** Phase 6 of `person-b-remaining.md` is gated on Person A's base. On 2026-11-11 none of these existed: `apps/web/src/design-system/index.ts`, `apps/web/src/world/core/index.ts`, a Vite + React app that builds. So no UI was built (no private buttons, panels or canvas, per AGENTS.md section 12).

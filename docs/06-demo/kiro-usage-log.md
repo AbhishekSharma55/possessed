@@ -24,6 +24,7 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Hooks | Phase 5: created Evidence leak check and Schema/doc sync hooks in the same format as Validate scene on save; README status updated | Both hooks created; not yet triggered (they load on the next session start) | - |
 | 2026-11-11 | B | Specs | Phase 6: checked the gate for Person A's base (design-system, world/core, Vite app); not present, so wrote person-b-ui-todo.md with every component, props, store API and copy string instead of building UI | UI skipped by the plan's gate; no code changed | - |
 | 2026-11-11 | B | Specs + Steering | Phase 7: final audit with requirement-to-test tables and AGENTS.md section 11 check; added one missing test (completion flag when the curse lifts outside the Grimoire) | 453 tests passing (141 schema, 133 web, 179 scene-ai), typecheck green, 0 fix rounds | — |
+| 2026-11-12 | B | — (Claude Code, not Kiro) | Built Person A's base (Vite app, design system, 3D core, first playable possession/perception/title) and Person B's UI (inspect, Grimoire, curse lifted + reflection, Your Story screens) with Claude Code. **Not Kiro usage; do not count it in the write-up.** | 525 tests passing; Scene 1 played end to end in headless Chrome with no console errors | — |
 | | | | | | |
 
 ## Feature checklist for the write-up

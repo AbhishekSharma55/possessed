@@ -12,8 +12,8 @@ All tasks: **Person B**. UI uses `@/design-system`, the room uses `@/world/core`
 - [x] 7. Question-style reflection generation (Req 4.3)
 
 ## UI and room
-- [ ] 8. Input screen with disclaimer and error state (Req 1.1, 1.3)
-- [ ] 9. Themed loading state ("the ghost gathers memories")
-- [ ] 10. `generic-room` template with prop slots (Req 4.1)
-- [ ] 11. "Imagined by AI" label in HUD and reflection (Req 4.2)
-- [ ] 12. Support response screen
+- [x] 8. Input screen with disclaimer and error state (Req 1.1, 1.3)
+- [x] 9. Themed loading state ("the ghost gathers memories")
+- [x] 10. `generic-room` template with prop slots (Req 4.1)
+- [x] 11. "Imagined by AI" label in HUD and reflection (Req 4.2)
+- [x] 12. Support response screen

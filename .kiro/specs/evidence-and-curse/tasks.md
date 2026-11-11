@@ -11,9 +11,9 @@ All tasks: **Person B**. UI uses `@/design-system`, 3D uses `@/world/core` (see 
 - [x] 6. Write Scene 1 reflection and timeline content
 
 ## UI and effects
-- [ ] 7. Inspect interaction and collect effect (Req 1.1)
-- [ ] 8. Grimoire layout and evidence cards (Req 2.3)
-- [ ] 9. Drag-to-challenge and the non-drag flow (Req 2.1, 2.4)
-- [ ] 10. Shatter effect and gentle bounce-back (Req 2.1, 2.2)
-- [ ] 11. Curse-lifted colour flood and timeline camera rail (Req 3.1)
-- [ ] 12. Reflection screen (Req 3.2)
+- [x] 7. Inspect interaction and collect effect (Req 1.1)
+- [x] 8. Grimoire layout and evidence cards (Req 2.3)
+- [x] 9. Drag-to-challenge and the non-drag flow (Req 2.1, 2.4)
+- [x] 10. Shatter effect and gentle bounce-back (Req 2.1, 2.2)
+- [x] 11. Curse-lifted colour flood and timeline camera rail (Req 3.1)
+- [x] 12. Reflection screen (Req 3.2)
