@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-empty-chair",
+  "title": "The Empty Chair",
+  "source": "story",
+  "setting": {
+    "roomTemplate": "apartment-living",
+    "timeLabel": "11:47 PM",
+    "description": "Riya's small apartment on Halloween night. Candles on the dining table, a sofa facing the kitchen doorway, and a shelf of birthday gifts."
+  },
+  "frozenMoment": "Maya is halfway to the door with her coat in hand. Nobody knows why.",
+  "characters": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "tagline": "leaving the party",
+      "modelKey": "mannequin-f-coat",
+      "pose": "walking-coat-in-hand",
+      "position": [1.6, 0, 0.9],
+      "belief": {
+        "eyeHeight": 1.6,
+        "lookAt": [-2, 1.4, -2.6],
+        "emotion": "hurt",
+        "saw": [
+          { "objectId": "kitchen_doorway", "attention": "high" },
+          { "objectId": "maya_gift", "attention": "high" },
+          { "objectId": "dinner_table", "attention": "low" },
+          { "objectId": "front_door", "attention": "low" }
+        ],
+        "heard": [
+          {
+            "objectId": "kitchen_doorway",
+            "clarity": "clear",
+            "fragment": "…it's better if she doesn't come next time."
+          },
+          { "objectId": "party_music", "clarity": "muffled" }
+        ],
+        "innerThought": "They don't want me here. And my gift is still wrapped."
+      }
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "tagline": "on a call with his sister",
+      "modelKey": "mannequin-m-hoodie",
+      "pose": "standing-on-phone",
+      "position": [-2, 0, -2.6],
+      "belief": {
+        "eyeHeight": 1.65,
+        "lookAt": [-2, 1.4, -4.2],
+        "emotion": "distracted",
+        "saw": [
+          { "objectId": "arjun_phone", "attention": "high" },
+          { "objectId": "kitchen_doorway", "attention": "low" },
+          { "objectId": "front_door", "attention": "low" }
+        ],
+        "heard": [
+          {
+            "objectId": "arjun_phone",
+            "clarity": "clear",
+            "fragment": "Didi: Remember what Aunty did at Diwali?"
+          },
+          { "objectId": "party_music", "clarity": "muffled" }
+        ],
+        "innerThought": "I only stepped away to take a call. Why is Maya leaving?"
+      }
+    },
+    {
+      "id": "riya",
+      "name": "Riya",
+      "tagline": "the birthday girl",
+      "modelKey": "mannequin-f-casual",
+      "pose": "sitting-table-laughing",
+      "position": [0.3, 0, 0.2],
+      "belief": {
+        "eyeHeight": 1.2,
+        "lookAt": [0.2, 0.85, -0.2],
+        "emotion": "happy",
+        "saw": [
+          { "objectId": "riya_phone", "attention": "high" },
+          { "objectId": "dinner_table", "attention": "high" },
+          { "objectId": "maya_gift", "attention": "low" },
+          { "objectId": "gift_sticky_note", "attention": "low" },
+          { "objectId": "sofa", "attention": "low" }
+        ],
+        "heard": [
+          { "objectId": "party_music", "clarity": "clear" },
+          { "objectId": "dinner_table", "clarity": "clear", "fragment": "Happy birthday, Riya!" }
+        ],
+        "innerThought": "Mummy's meme is too good. I have to show everyone."
+      }
+    },
+    {
+      "id": "kabir",
+      "name": "Kabir",
+      "tagline": "the quiet observer",
+      "modelKey": "mannequin-m-casual",
+      "pose": "sitting-sofa",
+      "position": [-1.5, 0, 1.9],
+      "belief": {
+        "eyeHeight": 1.2,
+        "lookAt": [-2, 1.3, -2.9],
+        "emotion": "uneasy",
+        "saw": [
+          { "objectId": "kitchen_doorway", "attention": "high" },
+          { "objectId": "sofa", "attention": "high" },
+          { "objectId": "arjun_phone", "attention": "low" },
+          { "objectId": "dinner_table", "attention": "low" }
+        ],
+        "heard": [
+          { "objectId": "party_music", "clarity": "clear" },
+          { "objectId": "kitchen_doorway", "clarity": "muffled" }
+        ],
+        "innerThought": "Maya looked so hurt just now. Should I say something?"
+      }
+    }
+  ],
+  "objects": [
+    { "id": "front_door", "label": "Front door", "assetKey": "door", "position": [3.45, 0, 1.5], "kind": "prop" },
+    { "id": "kitchen_doorway", "label": "Kitchen doorway", "assetKey": "kitchen-doorway", "position": [-2, 0, -3], "kind": "sound-source" },
+    { "id": "arjun_phone", "label": "Arjun's phone", "assetKey": "phone", "position": [-2, 1.5, -2.7], "kind": "prop" },
+    { "id": "dinner_table", "label": "Dinner table", "assetKey": "table", "position": [0, 0, -0.5], "kind": "sound-source" },
+    { "id": "riya_phone", "label": "Riya's phone", "assetKey": "phone", "position": [0.2, 0.8, -0.1], "kind": "prop" },
+    { "id": "empty_chair", "label": "Empty chair", "assetKey": "chair", "position": [1, 0, -0.4], "kind": "prop" },
+    { "id": "shelf", "label": "Gift shelf", "assetKey": "shelf", "position": [3.2, 0, -1.6], "kind": "prop" },
+    { "id": "maya_gift", "label": "Maya's gift", "assetKey": "gift", "position": [3.2, 1.25, -1.6], "kind": "prop" },
+    { "id": "gift_sticky_note", "label": "Sticky note on the gift", "assetKey": "sticky-note", "position": [3.2, 1.4, -1.5], "kind": "prop" },
+    { "id": "sofa", "label": "Sofa", "assetKey": "sofa", "position": [-1.5, 0, 2.2], "kind": "prop" },
+    { "id": "party_music", "label": "Party music", "assetKey": "speaker", "position": [-3.2, 1, 2.6], "kind": "sound-source" },
+    { "id": "wall_clock", "label": "Wall clock", "assetKey": "clock", "position": [1.5, 2, -2.95], "kind": "prop" },
+    { "id": "jack_o_lantern", "label": "Jack-o'-lantern", "assetKey": "jack-o-lantern", "position": [1.2, 0.95, -0.6], "kind": "prop" },
+    { "id": "table_candle", "label": "Table candle", "assetKey": "candle", "position": [-0.5, 0.9, -0.5], "kind": "prop" }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "objectId": "arjun_phone",
+      "visibleTo": ["arjun"],
+      "title": "The phone screen",
+      "text": "Didi 📞 02:14, still on the call.",
+      "iconKey": "phone"
+    },
+    {
+      "id": "E2",
+      "objectId": "sofa",
+      "visibleTo": ["kabir"],
+      "title": "The view of the doorway",
+      "text": "From the sofa: Arjun stands in the kitchen doorway with his back to the room. He cannot see Maya behind him.",
+      "iconKey": "doorway"
+    },
+    {
+      "id": "E3",
+      "objectId": "gift_sticky_note",
+      "visibleTo": ["riya"],
+      "title": "The sticky note on the gift",
+      "text": "In Riya's handwriting: \"open last ❤\"",
+      "iconKey": "sticky-note"
+    },
+    {
+      "id": "E4",
+      "objectId": "riya_phone",
+      "visibleTo": ["riya"],
+      "title": "Her phone screen",
+      "text": "A meme from \"Mummy 🎃\". It arrived a moment before Riya laughed.",
+      "iconKey": "message"
+    },
+    {
+      "id": "E5",
+      "objectId": "kitchen_doorway",
+      "visibleTo": ["maya"],
+      "title": "The overheard words",
+      "text": "She heard one sentence: \"…it's better if she doesn't come next time.\" It had no name in it.",
+      "iconKey": "door"
+    },
+    {
+      "id": "E6",
+      "objectId": "arjun_phone",
+      "visibleTo": ["arjun"],
+      "title": "His sister's last message",
+      "text": "\"Please don't invite Aunty next time, she ruined Diwali.\"",
+      "iconKey": "message"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "heldBy": "maya",
+      "text": "Arjun said they don't want me here.",
+      "anchorObjectId": "kitchen_doorway",
+      "exposedBy": ["E1", "E2"],
+      "reflection": "Maya heard one sentence from a phone call she didn't know was happening. Half-heard words fill themselves in with our fears.",
+      "importance": "key"
+    },
+    {
+      "id": "A2",
+      "heldBy": "maya",
+      "text": "Riya didn't even bother opening my gift.",
+      "anchorObjectId": "maya_gift",
+      "exposedBy": ["E3"],
+      "reflection": "The gift was set aside because it mattered most. Intent is invisible from the outside.",
+      "importance": "key"
+    },
+    {
+      "id": "A3",
+      "heldBy": "maya",
+      "text": "Riya laughed at what Arjun said.",
+      "anchorObjectId": "dinner_table",
+      "exposedBy": ["E4"],
+      "reflection": "Two unrelated things happened in the same second. Our minds connect events that happen together.",
+      "importance": "key"
+    },
+    {
+      "id": "A4",
+      "heldBy": "arjun",
+      "text": "Maya's leaving because she's bored of us.",
+      "anchorObjectId": "front_door",
+      "exposedBy": ["E5"],
+      "reflection": "Arjun saw only the ending. When we miss the cause, we invent one.",
+      "importance": "key"
+    },
+    {
+      "id": "A5",
+      "heldBy": "riya",
+      "text": "Maya must have work stress. She mentioned a deadline.",
+      "anchorObjectId": "front_door",
+      "exposedBy": ["E5"],
+      "reflection": "A plausible reason can feel like the reason. When we don't know, we reach for the nearest explanation.",
+      "importance": "optional"
+    },
+    {
+      "id": "A6",
+      "heldBy": "kabir",
+      "text": "It's not my place to say anything.",
+      "anchorObjectId": "sofa",
+      "exposedBy": ["E2"],
+      "reflection": "Kabir saw the most and said the least. Sometimes the person with the missing piece is the one who stays quiet.",
+      "importance": "bonus"
+    }
+  ],
+  "curse": { "requiredAssumptionIds": ["A1", "A2", "A3", "A4"] },
+  "trueTimeline": [
+    {
+      "t": "11:40 PM",
+      "description": "Riya receives Maya's handmade gift and sets it aside on the shelf with a sticky note to herself: \"open last ❤\". She wants it to be the final, special gift.",
+      "cameraHint": "gift_sticky_note"
+    },
+    {
+      "t": "11:43 PM",
+      "description": "Arjun's phone rings. It is his sister, Didi. He steps towards the kitchen with his back to the room to talk about their aunt, who keeps causing fights at family events.",
+      "cameraHint": "arjun_phone"
+    },
+    {
+      "t": "11:45 PM",
+      "description": "Maya goes to the kitchen for water and stops in the doorway behind Arjun. He does not see her.",
+      "cameraHint": "kitchen_doorway"
+    },
+    {
+      "t": "11:45 PM",
+      "description": "On the phone, Arjun says: \"Honestly, it's better if she doesn't come next time.\" He means the aunt.",
+      "cameraHint": "kitchen_doorway"
+    },
+    {
+      "t": "11:45 PM",
+      "description": "At that exact moment Riya laughs out loud at a meme her mother just sent her.",
+      "cameraHint": "riya_phone"
+    },
+    {
+      "t": "11:46 PM",
+      "description": "Kabir, on the sofa, sees Maya's face fall. He can see Arjun is on the phone, but cannot hear the words.",
+      "cameraHint": "sofa"
+    },
+    {
+      "t": "11:47 PM",
+      "description": "Maya sees her gift still wrapped on the shelf while the other gifts are open. She grabs her coat.",
+      "cameraHint": "front_door"
+    }
+  ],
+  "reflection": {
+    "intro": "Four friends, one birthday and one unfinished sentence. Each of them held a different piece of the same night.",
+    "closing": "Nobody did anything wrong. A missing piece is easy to fill with a fear. Asking is kinder than guessing."
+  }
+}

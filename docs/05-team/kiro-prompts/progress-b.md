@@ -2,7 +2,7 @@
 
 Source plan: `docs/05-team/kiro-prompts/person-b-remaining.md`. If the session restarts, read this file first and continue from the first unticked item.
 
-Notes:
+Notes:`n- `pnpm -r typecheck` can run out of memory when packages run in parallel; run `pnpm --filter <pkg> typecheck` per package.
 - Shell stdout is not captured in this environment. Commands are run with output redirected to a temp file, then read back.
 - Belief states, positions and asset keys in Scene 1 are drafted from the scene doc and need Person A's review.
 
@@ -14,9 +14,9 @@ Notes:
 - [x] Phase 1 commit
 
 ## Phase 2: Scene 1 JSON
-- [ ] `scene-01-the-empty-chair.json`
-- [ ] `engine/scene-01.test.ts` playthrough
-- [ ] Phase 2 commit
+- [x] `scene-01-the-empty-chair.json` (validates via CLI; belief states/positions/asset keys drafted for Person A review; A6 uses exposedBy ["E2"]; timeline cameraHints are object ids)
+- [x] `engine/scene-01.test.ts` playthrough (18 tests, 0 fix rounds; web total 115)
+- [x] Phase 2 commit
 
 ## Phase 3: Scene 2 JSON
 - [ ] `scene-02-the-group-project.json`

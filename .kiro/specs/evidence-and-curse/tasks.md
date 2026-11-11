@@ -8,7 +8,7 @@ All tasks: **Person B**. UI uses `@/design-system`, 3D uses `@/world/core` (see 
 - [x] 3. Assumption visibility by visited characters (Req 2.3)
 - [x] 4. `isCurseLifted` and the completion flag (Req 3.1, 3.3)
 - [x] 5. `nextHint` and the 90 s idle timer in the store (Req 4.1) (store has `lastProgressAt` + `requestHint`; the 90 s timer hook is UI, see Phase 6)
-- [ ] 6. Write Scene 1 reflection and timeline content
+- [x] 6. Write Scene 1 reflection and timeline content
 
 ## UI and effects
 - [ ] 7. Inspect interaction and collect effect (Req 1.1)
