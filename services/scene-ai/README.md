@@ -52,7 +52,7 @@ Copy `.env.example` to `.env` (git-ignored) and add your key. Without a key the 
 
 ## Claude API rules for this model
 
-`src/claude.ts` follows "4.6b" in `docs/05-team/kiro-prompts/person-b-remaining.md`: no sampling parameters, no `budget_tokens` or `thinking: disabled`, no assistant prefill, `stop_reason` checked before reading content, server-side refusal fallback enabled, and typed SDK errors. `src/claude.test.ts` covers each rule with fake SDK responses.
+`src/claude.ts` follows the API rules for `claude-sonnet-5-5` (listed in its header comment): no sampling parameters, no `budget_tokens` or `thinking: disabled`, no assistant prefill, `stop_reason` checked before reading content, server-side refusal fallback enabled, and typed SDK errors. `src/claude.test.ts` covers each rule with fake SDK responses.
 
 ## Privacy
 

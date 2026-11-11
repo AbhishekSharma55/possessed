@@ -1,6 +1,6 @@
 # Hackathon Requirements: Kiroween 2026
 
-> ⚠️ **Verification status.** The details below were collected during early research and **have not yet been checked against the official Devpost page by the team**. Before the end of planning, Person B must open the official rules page and tick every row in the "Verified" column. If anything differs, the official page wins and this file must be updated.
+> ⚠️ **Verification status (checked 2026-11-12).** The official Devpost rules page (kiroween.devpost.com/rules) returns 403 without a login, so it could not be read automatically. Dates below come from a third-party listing ([Internshala](https://internshala.com/competitions/?p=13309)). Rows marked **repo ✓** were checked directly in this repository. **Before submitting, open the official Devpost rules page while logged in and confirm every row marked ☐**, especially the rule on using AI tools other than Kiro.
 
 ## Categories
 
@@ -25,10 +25,10 @@
 
 | # | Requirement | Owner | Verified |
 |---|---|---|---|
-| 1 | Project created during the hackathon period (reported start: after Oct 30, 2026) | Both | ☐ |
-| 2 | Public GitHub repository | B | ☐ |
-| 3 | `.kiro/` directory at the repository root, **not** git-ignored | B | ☐ |
-| 4 | OSI-approved open-source license visible in the repo (we use MIT) | B | ☐ |
+| 1 | Project created during the hackathon period (reported start: Oct 30, 2026; first commit Nov 2026) | Both | ☐ |
+| 2 | Public GitHub repository | B | ☐ **Repo is private today, make it public before submitting** |
+| 3 | `.kiro/` directory at the repository root, **not** git-ignored | B | repo ✓ (22 tracked files, not ignored) |
+| 4 | OSI-approved open-source license visible in the repo (we use MIT) | B | repo ✓ (`LICENSE`, MIT) |
 | 5 | Working, publicly accessible application URL | A | ☐ |
 | 6 | Demo video, **3 minutes or less**, public on YouTube (or another allowed host) | Both | ☐ |
 | 7 | Written description of how Kiro was used (specs, steering, hooks, MCP, vibe coding) | B | ☐ |
@@ -37,7 +37,10 @@
 
 ## Deadline
 
-- **Reported deadline:** December 4, 2026, 2:00 PM Pacific Time (= December 5, 2026, 3:30 AM IST).
+- **Reported deadline:** December 4, 2026 (third-party listing; the time and timezone are not confirmed, last year's was 2:00 PM PT).
+- **Kiro credit request deadline:** December 1, 2026 (third-party listing).
+- **Judging:** December 16, 2026 to January 29, 2027 (third-party listing).
+- **Teams:** up to 3 members (third-party listing).
 - **Our internal deadline:** **December 3, 2026, 11:59 PM IST.** We submit a full day early. Devpost uploads and YouTube processing can be slow.
 
 ## How we will show Kiro usage

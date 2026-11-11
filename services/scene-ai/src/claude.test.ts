@@ -24,7 +24,7 @@ function apiError(status: number): Error {
   return Anthropic.APIError.generate(status, { type: "error", error: { message: "x" } }, "x", new Headers());
 }
 
-describe("buildRequest (4.6b parameter rules)", () => {
+describe("buildRequest (API parameter rules)", () => {
   const forbidden = ["temperature", "top_p", "top_k"];
 
   it.each(["classify", "generate"] as const)("never sends sampling parameters (%s)", (purpose) => {

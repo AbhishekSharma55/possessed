@@ -14,15 +14,30 @@ The haunted theme is not decoration. **Possession is the core mechanic**, and it
 
 ## Project status
 
-**Phase: Planning.** No application code has been written yet. This repository currently holds the research, product, design, architecture and team plans that the build will follow.
+**Phase: Build.** The scene schema, game logic, both Story mode scenes, the Your Story AI service and Person B's features are built and tested. Person A's features (title, ghost view, possession transition, perception rendering, audio, 3D models) are in progress.
 
-| Phase | Dates (2026) | Status |
+| Area | Owner | Status |
 |---|---|---|
-| Planning & research | Nov 6 – Nov 8 | 🟡 In progress |
-| Foundations | Nov 9 – Nov 15 | ⚪ Not started |
-| Core possession loop | Nov 16 – Nov 22 | ⚪ Not started |
-| AI scene mode & second scene | Nov 23 – Nov 29 | ⚪ Not started |
-| Polish, demo video, submission | Nov 30 – Dec 4 | ⚪ Not started |
+| Scene schema, validator, mock scene | Shared | 🟢 Done |
+| Design system, 3D core, app shell | Shared | 🟢 First version |
+| Evidence, Grimoire, curse lifted, reflection | B | 🟢 Done |
+| Your Story mode (AI service + screens) | B | 🟢 Done (eval with a real API key pending) |
+| Scene 1 and Scene 2 content | A + B | 🟢 Written, belief states need A's review |
+| Title, ghost view, possession, perception, audio, models | A | 🟡 In progress |
+| Demo video, submission | Both | ⚪ Week 4 |
+
+## Run locally
+
+Requires Node 22+ and pnpm.
+
+```
+pnpm install
+pnpm --filter @possessed/web dev          # the game, http://localhost:5173
+pnpm --filter @possessed/scene-ai dev     # optional: Your Story mode on :8787
+pnpm -r --workspace-concurrency=1 test    # all tests
+```
+
+Your Story mode needs `ANTHROPIC_API_KEY` in `services/scene-ai/.env` (see `.env.example`). Never commit that file.
 
 See [docs/05-team/roadmap.md](docs/05-team/roadmap.md) for the detailed plan.
 

@@ -1,5 +1,4 @@
-// The real Claude client. Follows "4.6b Claude API rules" in docs/05-team/kiro-prompts/person-b-remaining.md
-// for claude-sonnet-5-5, otherwise the API answers 400:
+// The real Claude client. Follows these API rules for claude-sonnet-5-5, otherwise the API answers 400:
 //  - no temperature / top_p / top_k
 //  - no thinking "disabled" and no budget_tokens
 //      classifier: thinking { type: "between_tools" } + output_config { effort: "low" }
@@ -30,7 +29,7 @@ export type MessageLike = {
 /** The one SDK call this client makes. Tests pass a fake. */
 export type CreateMessage = (params: CreateParams) => Promise<MessageLike>;
 
-/** Builds request parameters for a purpose. Pure, so the 4.6b rules can be unit-tested. */
+/** Builds request parameters for a purpose. Pure, so the API rules can be unit-tested. */
 export function buildRequest(
   model: string,
   purpose: ClaudePurpose,
