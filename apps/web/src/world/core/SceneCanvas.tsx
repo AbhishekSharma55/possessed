@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { EffectsBudget, EffectsBudgetProvider } from "./EffectsBudget";
 import { palette } from "./materials";
 import styles from "./SceneCanvas.module.css";
 
@@ -65,10 +66,12 @@ export function SceneCanvas({ children, fallback = null }: SceneCanvasProps) {
   return (
     <RegisterContext.Provider value={api}>
       <ContentContext.Provider value={content}>
-        <div className={styles.canvas} data-testid="scene-canvas">
-          {webgl ? <WorldCanvas /> : fallback}
-        </div>
-        {children}
+        <EffectsBudgetProvider>
+          <div className={styles.canvas} data-testid="scene-canvas">
+            {webgl ? <WorldCanvas /> : fallback}
+          </div>
+          {children}
+        </EffectsBudgetProvider>
       </ContentContext.Provider>
     </RegisterContext.Provider>
   );
@@ -89,6 +92,7 @@ function WorldCanvas() {
       {content.map(([id, node]) => (
         <Fragment key={id}>{node}</Fragment>
       ))}
+      <EffectsBudget />
     </Canvas>
   );
 }

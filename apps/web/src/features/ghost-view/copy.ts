@@ -10,4 +10,8 @@ export const copy = {
   possessHint: "Click a person to possess them.",
   grimoire: "Grimoire",
   evidenceCount: "0 evidence",
+  devReadoutLabel: "Developer readout",
+  devActiveEffects: "Active effects",
+  devWaitingEffects: "Waiting",
+  devNone: "none",
 } as const;

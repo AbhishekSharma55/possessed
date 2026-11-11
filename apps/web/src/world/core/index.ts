@@ -15,6 +15,14 @@ export {
 } from "./asset-registry";
 export { CharacterFigure } from "./CharacterFigure";
 export {
+  allocateEffectSlots,
+  EFFECT_PRIORITIES,
+  MAX_ACTIVE_EFFECTS,
+  type EffectPriority,
+  type EffectSlotRequest,
+} from "./effects-budget";
+export { useEffectsBudgetStatus, useEffectSlot, type EffectsBudgetStatus } from "./EffectsBudget";
+export {
   emotionTints,
   materials,
   mix,

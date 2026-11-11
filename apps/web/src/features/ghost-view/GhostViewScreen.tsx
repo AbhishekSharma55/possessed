@@ -15,6 +15,7 @@ import {
 } from "@/design-system";
 import { SceneContent } from "@/world/core";
 import { useEffect, useState } from "react";
+import { DevReadout } from "./components/DevReadout";
 import { copy } from "./copy";
 import { placeholderScene } from "./placeholder-scene";
 import { PlaceholderRoom } from "./world/PlaceholderRoom";
@@ -56,6 +57,7 @@ export function GhostViewScreen() {
       </HudSlot>
 
       <HudSlot name="bottomLeft">
+        {import.meta.env.DEV ? <DevReadout /> : null}
         <Panel padding="sm" as="aside" aria-label={copy.innerThoughtLabel}>
           <Text>{copy.innerThought}</Text>
         </Panel>
