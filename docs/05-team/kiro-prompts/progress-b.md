@@ -38,10 +38,10 @@ Notes:`n- `pnpm -r typecheck` can run out of memory when packages run in paralle
 - [x] Phase 4 commit
 
 ## Phase 5: Kiro hooks
-- [ ] Evidence leak check hook
-- [ ] Schema/doc sync hook
-- [ ] Hooks README + spec tasks ticked
-- [ ] Phase 5 commit
+- [x] Evidence leak check hook
+- [x] Schema/doc sync hook
+- [x] Hooks README updated (no remaining B hook items in the specs; scene-schema task 10 was already ticked)
+- [x] Phase 5 commit
 
 ## Phase 6: UI (gated on Person A's base)
 - [ ] Gate check

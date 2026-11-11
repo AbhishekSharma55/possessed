@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Evidence leak check",
+      "trigger": "PostFileSave",
+      "description": "Checks saved scene JSON and rendering code for evidence or assumptions leaking to characters outside visibleTo / heldBy.",
+      "matcher": "(apps[\\\\/]web[\\\\/]public[\\\\/]scenes[\\\\/].*\\.json|apps[\\\\/]web[\\\\/]src[\\\\/]features[\\\\/].*|apps[\\\\/]web[\\\\/]src[\\\\/]world[\\\\/].*)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A scene JSON file or feature/world code was just saved. Run the evidence leak check from AGENTS.md section 6 and docs/03-design/perspective-system.md rule 1. (1) Check that no evidence item or assumption is rendered, outlined, hover-texted or listed for a character that is not in the evidence's `visibleTo` or the assumption's `heldBy`. In scene JSON, also check that every evidence viewer actually perceives the object the evidence sits on (it appears in that character's `belief.saw`). (2) Flag any rendering code (under features/**/world, world/**, or any component that draws the 3D scene) that reads `character.belief`, `evidence.visibleTo` or `assumption.heldBy` directly to make a visual decision, instead of reading `PerceptionLayers`. Rendering must read PerceptionLayers only. (3) Flag any code that unmounts objects in a blind spot (fog hides, it does not delete). Report each finding with file, line and a concrete fix. If everything is clean, say \"No evidence leaks found in <file>\". Do not edit any file."
+      }
+    }
+  ]
+}
