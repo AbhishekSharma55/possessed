@@ -1,0 +1,20 @@
+.loading {
+  font-family: var(--font-ghost);
+  font-size: var(--text-xl);
+  color: var(--ecto);
+}
+
+/* A slow breath, well under 3 Hz. Calm mode keeps the text still. */
+.breathe {
+  animation: breathe var(--dur-curse-flood) var(--ease-in-out) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}

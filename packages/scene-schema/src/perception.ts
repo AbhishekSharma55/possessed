@@ -31,6 +31,8 @@ export type PerceptionLayers = {
   assumptions: { id: string; text: string; anchorObjectId: string; exposed: boolean }[];
   /** Drives colour grade, vignette strength and heartbeat rate. */
   emotion: Emotion;
+  /** One line shown in the HUD while possessing (the character's inner thought). */
+  innerThought: string;
   /**
    * Evidence this character can inspect. Rendered with a candle-glow outline and made
    * clickable; `collected` dims the glow. Evidence not listed here must never render.

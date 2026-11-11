@@ -1,0 +1,55 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+  padding: var(--space-4);
+}
+
+.hud > div {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(var(--width-narrow), calc(100% - var(--space-8)));
+}
+
+.hud > div > * {
+  pointer-events: auto;
+}
+
+.topLeft {
+  top: var(--space-4);
+  left: var(--space-4);
+}
+
+.topRight {
+  top: var(--space-4);
+  right: var(--space-4);
+  flex-direction: row !important;
+  align-items: center;
+}
+
+.bottomLeft {
+  bottom: var(--space-4);
+  left: var(--space-4);
+}
+
+.bottomCenter {
+  bottom: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+.bottomRight {
+  bottom: var(--space-4);
+  right: var(--space-4);
+  align-items: flex-end;
+}
+
+@media (max-width: 640px) {
+  .bottomCenter {
+    bottom: calc(var(--space-16) + var(--space-6));
+  }
+}

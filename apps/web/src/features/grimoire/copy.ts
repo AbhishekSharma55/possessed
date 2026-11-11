@@ -1,0 +1,23 @@
+export const copy = {
+  title: "Grimoire",
+  open: "Open the Grimoire (G)",
+  close: "Close the Grimoire (Esc)",
+  evidenceHeading: "Evidence",
+  assumptionsHeading: "Assumptions",
+  emptyEvidence: "Nothing collected yet. Possess someone and inspect what glows.",
+  emptyAssumptions: "Possess a person to see what they believe.",
+  howTo: "Drag evidence onto an assumption, or select evidence, then an assumption, then Challenge.",
+  challengeButton: "Challenge",
+  selectEvidenceFirst: "Select at least one piece of evidence first.",
+  selectAssumption: "Now select the assumption to challenge.",
+  ready: (count: number, belief: string) =>
+    `Challenge “${belief}” with ${count} piece${count === 1 ? "" : "s"} of evidence.`,
+  exposed: "Exposed",
+  exposedToast: "The belief shatters.",
+  heldBy: (name: string) => `${name} believes`,
+  evidenceCount: (n: number) => `${n}`,
+  hintVisit: (name: string) => `Maybe see this through ${name}'s eyes.`,
+  hintFind: (name: string, object: string) => `${name} could look closely at ${object}.`,
+  hintTry: "You may have what you need. Try a challenge.",
+  dismissHint: "Dismiss hint",
+} as const;

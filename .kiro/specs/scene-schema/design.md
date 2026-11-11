@@ -29,6 +29,7 @@ PerceptionLayers {
   hearing:     { objectId, clarity, fragment? }[]
   assumptions: { id, text, anchorObjectId, exposed }[]
   emotion
+  innerThought: string        (HUD line, so the renderer never reads belief data)
   inspectables: { evidenceId, objectId, collected }[]
 }
 ```

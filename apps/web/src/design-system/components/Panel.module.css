@@ -1,0 +1,12 @@
+.panel {
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  border: var(--border-faint);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.compact {
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+}

@@ -1,4 +1,4 @@
-// TODO(A): owned by Person A. Empty typed stub; Person A adds setCalmMode and the other setters.
+// Player settings. Person A owns this slice; a first version was added so calm mode and mute work.
 import type { StateCreator } from "zustand";
 import type { GameState } from "../store";
 
@@ -10,8 +10,14 @@ export type Settings = {
 
 export type SettingsSlice = {
   settings: Settings;
+  setCalmMode: (on: boolean) => void;
+  setMuted: (on: boolean) => void;
+  setHighContrast: (on: boolean) => void;
 };
 
-export const createSettingsSlice: StateCreator<GameState, [], [], SettingsSlice> = () => ({
+export const createSettingsSlice: StateCreator<GameState, [], [], SettingsSlice> = (set, get) => ({
   settings: { calmMode: false, muted: false, highContrast: false },
+  setCalmMode: (on) => set({ settings: { ...get().settings, calmMode: on } }),
+  setMuted: (on) => set({ settings: { ...get().settings, muted: on } }),
+  setHighContrast: (on) => set({ settings: { ...get().settings, highContrast: on } }),
 });

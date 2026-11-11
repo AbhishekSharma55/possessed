@@ -1,0 +1,34 @@
+.grade {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-ghost-text-fallback);
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(circle at center, transparent 35%, var(--tint) 100%), var(--tint);
+  transition: background-color var(--dur-crossfade) var(--ease-in-out);
+}
+
+.grade[data-emotion="hurt"] {
+  --tint: var(--emotion-hurt);
+}
+
+.grade[data-emotion="distracted"] {
+  --tint: var(--emotion-distracted);
+}
+
+.grade[data-emotion="happy"] {
+  --tint: var(--emotion-happy);
+}
+
+.grade[data-emotion="uneasy"] {
+  --tint: var(--emotion-uneasy);
+}
+
+.grade[data-emotion="defensive"] {
+  --tint: var(--emotion-defensive);
+}
+
+.grade[data-emotion="anxious"] {
+  --tint: var(--emotion-anxious);
+}

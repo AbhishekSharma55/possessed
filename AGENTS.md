@@ -146,8 +146,9 @@ Art direction: **"Haunted Still Life"**. Elegant, still, candle-lit, misty. Neve
   --panel-blur: blur(8px);
 
   /* Layers (z-index). Use these names only. */
-  --z-canvas: 0; --z-ghost-text-fallback: 10; --z-hud: 20; --z-screen: 30;
+  --z-canvas: 0; --z-ghost-text-fallback: 10; --z-screen: 15; --z-hud: 20;
   --z-overlay: 40; --z-toast: 50; --z-tutorial: 60;
+  /* Screens sit under the HUD so mute/calm stay visible; overlays (Grimoire) cover it. */
 
   /* Motion */
   --dur-hover: 250ms; --dur-ui: 300ms; --dur-crossfade: 600ms; --dur-shatter: 800ms;
@@ -282,7 +283,7 @@ title → ghost
 ghost ↔ possessed
 ghost | possessed → grimoire → (back to previous)
 grimoire → curse-lifted → reflection → title | ghost(next scene)
-title → your-story-input → ghost
+title → your-story-input → ghost | title (back)
 ```
 
 - `app/screens.ts` maps `mode` → screen component. Each feature registers its screen there with one line.

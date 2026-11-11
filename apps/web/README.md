@@ -2,7 +2,15 @@
 
 The POSSESSED frontend: Vite + React + TypeScript + React Three Fiber.
 
-> **Status:** Not started. Scaffolding begins Nov 9, 2026 (deliverable A1).
+> **Status:** First playable version. Scene 1, Scene 2 and Your Story mode run end to end. Person A still owns the visual polish (real models, fog/focus shaders, the possession dive, audio).
+
+## Run it
+
+```
+pnpm install
+pnpm --filter @possessed/web dev          # http://localhost:5173
+pnpm --filter @possessed/scene-ai dev     # optional: Your Story mode on :8787 (needs ANTHROPIC_API_KEY in services/scene-ai/.env)
+```
 
 ## Planned layout
 
@@ -20,13 +28,13 @@ Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before 
 | `public/scenes/` | A + B | Scene JSON files |
 | `public/models/`, `public/audio/` | Feature owner | `.glb` (Draco) and sound files |
 
-## Planned scripts
+## Scripts
 
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Local dev server |
 | `pnpm build` | Production build |
 | `pnpm test` | Unit tests |
-| `pnpm e2e` | Playwright smoke test |
+| `pnpm e2e` | Playwright smoke test (not set up yet) |
 
 See [docs/04-architecture/architecture.md](../../docs/04-architecture/architecture.md).

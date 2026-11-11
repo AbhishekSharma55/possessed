@@ -1,0 +1,87 @@
+/* Design tokens. The ONLY place raw colours, sizes, layers and durations are written (AGENTS.md §4.1). */
+:root {
+  /* Colour */
+  --void: #0b0a10;
+  --void-raised: #15131d;
+  --mist: #8d8a99;
+  --bone: #e9e4d8;
+  --candle: #f2a541;
+  --ecto: #7fe0c4;
+  --curse: #9b2d4a;
+  --truth: #f7f1e1;
+
+  /* Emotion tints (colour grade only, 10–20% strength) */
+  --emotion-hurt: #4a6fa5;
+  --emotion-distracted: #7a8b74;
+  --emotion-happy: #e8b04b;
+  --emotion-uneasy: #6b5b95;
+  --emotion-defensive: #a0522d;
+  --emotion-anxious: #5f9ea0;
+
+  /* Type */
+  --font-title: "Cinzel Decorative", serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-ghost: "Caveat", cursive;
+  --font-evidence: "IBM Plex Mono", monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-hero: 4rem;
+  --line-tight: 1.2;
+  --line-body: 1.55;
+
+  /* Space (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout widths */
+  --width-narrow: 36rem;
+  --width-content: 56rem;
+  --width-wide: 72rem;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --border-faint: var(--border-width) solid color-mix(in srgb, var(--mist) 30%, transparent);
+  --glow-candle: 0 0 24px color-mix(in srgb, var(--candle) 45%, transparent);
+  --glow-ecto: 0 0 24px color-mix(in srgb, var(--ecto) 45%, transparent);
+  --glow-truth: 0 0 32px color-mix(in srgb, var(--truth) 50%, transparent);
+  --panel-bg: color-mix(in srgb, var(--void-raised) 88%, transparent);
+  --panel-blur: blur(8px);
+  --overlay-bg: color-mix(in srgb, var(--void) 72%, transparent);
+  --overlay-bg-solid: color-mix(in srgb, var(--void) 94%, transparent);
+
+  /* Layers (z-index). Use these names only. */
+  --z-canvas: 0;
+  --z-ghost-text-fallback: 10;
+  /* Full screens sit under the HUD so the mute and calm buttons stay visible everywhere. */
+  --z-screen: 15;
+  --z-hud: 20;
+  --z-overlay: 40;
+  --z-toast: 50;
+  --z-tutorial: 60;
+
+  /* Motion */
+  --dur-hover: 250ms;
+  --dur-ui: 300ms;
+  --dur-collect: 600ms;
+  --dur-crossfade: 600ms;
+  --dur-shatter: 800ms;
+  --dur-leave: 1200ms;
+  --dur-possess: 1800ms;
+  --dur-curse-flood: 3000ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

@@ -1,7 +1,8 @@
 // Reusable selectors. Always read the store through these, never with no selector.
-import type { Assumption, Evidence } from "@possessed/scene-schema";
+import type { Assumption, Evidence, PerceptionLayers } from "@possessed/scene-schema";
 import { exposureReport, isCurseLifted, type ExposureReportEntry } from "../engine/curse";
 import { visibleAssumptions } from "../engine/exposure";
+import { resolvePerception } from "../engine/perception";
 import type { Progress } from "../engine/progress";
 import type { GameState } from "./store";
 
@@ -50,6 +51,21 @@ export const selectVisibleAssumptions: (state: GameState) => Assumption[] = memo
 
 export const selectIsCurseLifted = (state: GameState): boolean =>
   state.scene !== null && isCurseLifted(state.scene, toProgress(state));
+
+/** What the possessed character perceives, or null in ghost view. The renderer reads only this. */
+export const selectPerception: (state: GameState) => PerceptionLayers | null = memoizeOnInputs(
+  (s) => [s.scene, s.possessedId, s.collectedEvidenceIds, s.exposedAssumptionIds],
+  (s) =>
+    s.scene === null || s.possessedId === null ? null : resolvePerception(s.scene, s.possessedId, toProgress(s)),
+);
+
+export const selectPossessedId = (state: GameState) => state.possessedId;
+export const selectSettings = (state: GameState) => state.settings;
+export const selectTimelineStep = (state: GameState) => state.timelineStep;
+
+/** The possessed character, for HUD name and emotion. */
+export const selectPossessedCharacter = (state: GameState) =>
+  state.scene?.characters.find((c) => c.id === state.possessedId) ?? null;
 
 /** Reflection screen data: each exposed assumption with its evidence and reflection. */
 export const selectExposureReport: (state: GameState) => ExposureReportEntry[] = memoizeOnInputs(

@@ -21,7 +21,7 @@ export const ALLOWED_TRANSITIONS: Record<Mode, readonly Mode[]> = {
   grimoire: ["curse-lifted"],
   "curse-lifted": ["reflection"],
   reflection: ["title", "ghost"],
-  "your-story-input": ["ghost"],
+  "your-story-input": ["ghost", "title"],
 };
 
 export function isAllowedTransition(from: Mode, to: Mode, previousMode: Mode | null): boolean {
@@ -42,9 +42,13 @@ export type SceneSlice = {
   mode: Mode;
   previousMode: Mode | null;
   loadError: string | null;
+  /** Index into `scene.trueTimeline` during the curse-lifted replay; null otherwise. */
+  timelineStep: number | null;
   setMode: (next: Mode) => void;
+  /** Stores a validated scene and starts it fresh: progress, possession and replay are reset. */
   setScene: (scene: Scene) => void;
   loadSceneFromUrl: (url: string) => Promise<void>;
+  setTimelineStep: (step: number | null) => void;
 };
 
 export const createSceneSlice: StateCreator<GameState, [], [], SceneSlice> = (set, get) => ({
@@ -53,6 +57,7 @@ export const createSceneSlice: StateCreator<GameState, [], [], SceneSlice> = (se
   mode: "title",
   previousMode: null,
   loadError: null,
+  timelineStep: null,
 
   setMode: (next) => {
     const { mode, previousMode } = get();
@@ -69,7 +74,12 @@ export const createSceneSlice: StateCreator<GameState, [], [], SceneSlice> = (se
   },
 
   setScene: (scene) => {
-    set({ scene, sceneId: scene.id, loadError: null });
+    get().resetProgress();
+    set({ scene, sceneId: scene.id, loadError: null, possessedId: null, timelineStep: null });
+  },
+
+  setTimelineStep: (step) => {
+    set({ timelineStep: step });
   },
 
   loadSceneFromUrl: async (url) => {
