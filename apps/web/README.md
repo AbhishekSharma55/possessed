@@ -2,9 +2,11 @@
 
 The POSSESSED frontend: Vite + React + TypeScript + React Three Fiber.
 
-> **Status:** Not started. Scaffolding begins Nov 9, 2026 (deliverable A1).
+> **Status:** Week 1 shared base built (S1 scaffold, S2 design system, S3 3D core, S4 art-direction test room). Screens are placeholders until A1/A2. Handoff for Person B: [docs/05-team/week-1-handoff.md](../../docs/05-team/week-1-handoff.md).
+>
+> Dev only: pick a screen with `?mode=<mode>` (e.g. `http://localhost:5173/?mode=ghost`) until the store's `mode` lands in S8.
 
-## Planned layout
+## Layout
 
 Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before writing code here.
 
@@ -20,13 +22,17 @@ Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before 
 | `public/scenes/` | A + B | Scene JSON files |
 | `public/models/`, `public/audio/` | Feature owner | `.glb` (Draco) and sound files |
 
-## Planned scripts
+## Scripts
+
+Run from the repository root (Node 24, pnpm 11).
 
 | Command | Purpose |
 |---|---|
-| `pnpm dev` | Local dev server |
-| `pnpm build` | Production build |
-| `pnpm test` | Unit tests |
-| `pnpm e2e` | Playwright smoke test |
+| `pnpm dev` | Local dev server on `localhost:5173` |
+| `pnpm build` | Typecheck + production build |
+| `pnpm lint` | ESLint (includes the import-boundary rules) |
+| `pnpm typecheck` | TypeScript, strict |
+| `pnpm test` | Vitest, single run |
+| `pnpm e2e` | Playwright smoke test (not set up yet) |
 
 See [docs/04-architecture/architecture.md](../../docs/04-architecture/architecture.md).

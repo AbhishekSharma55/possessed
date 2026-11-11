@@ -3,7 +3,7 @@
 All tasks: **Person A**. UI uses `@/design-system`, 3D uses `@/world/core` (see `AGENTS.md`).
 
 ## Rendering and audio
-- [ ] 1. Art direction test room: lighting, frozen particles, ghost-view grade (Req 1.1)
+- [x] 1. Art direction test room: lighting, frozen particles, ghost-view grade (Req 1.1). Integrated-GPU fps check still pending (task 12).
 - [ ] 2. `CharacterFigure` with hover glow and hover card (Req 1.2)
 - [ ] 3. `GhostCamera` and the first-time hint (Req 1.3)
 - [ ] 4. `PossessionTransition` v1: camera path only (Req 2.1, 2.2)
