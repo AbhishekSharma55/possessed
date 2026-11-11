@@ -1,0 +1,58 @@
+# Progress: Person B remaining plan
+
+Source plan: `docs/05-team/kiro-prompts/person-b-remaining.md`. If the session restarts, read this file first and continue from the first unticked item.
+
+Notes:
+- Shell stdout is not captured in this environment. Commands are run with output redirected to a temp file, then read back.
+- Belief states, positions and asset keys in Scene 1 are drafted from the scene doc and need Person A's review.
+
+## Phase 1: Evidence, exposure and curse logic
+- [x] 1.1 `engine/progress.ts` + `engine/evidence.ts` (canInspect, collectEvidence, leak-rule test) (11 tests)
+- [x] 1.2 `engine/exposure.ts` (challenge, visibleAssumptions, nextHint) (21 tests)
+- [x] 1.3 `engine/curse.ts` (isCurseLifted, exposureReport) (8 tests)
+- [x] 1.4 State: `evidence-slice.ts`, `completion-storage.ts`, selectors (30 tests, 0 fix rounds; web total 97)
+- [x] Phase 1 commit
+
+## Phase 2: Scene 1 JSON
+- [ ] `scene-01-the-empty-chair.json`
+- [ ] `engine/scene-01.test.ts` playthrough
+- [ ] Phase 2 commit
+
+## Phase 3: Scene 2 JSON
+- [ ] `scene-02-the-group-project.json`
+- [ ] `engine/scene-02.test.ts` playthrough
+- [ ] Scene doc status line updated
+- [ ] Phase 3 commit
+
+## Phase 4: Your Story service (`services/scene-ai`)
+- [ ] 4.1 Package setup
+- [ ] 4.2 `handler.ts`
+- [ ] 4.3 `rate-limit.ts`
+- [ ] 4.4 `safety/`
+- [ ] 4.5 `prompts/`
+- [ ] 4.6 `generate.ts`
+- [ ] 4.7 `dev-server.ts`
+- [ ] 4.8 Tests
+- [ ] 4.9 Eval script + test prompts
+- [ ] 4.10 Docs
+- [ ] Phase 4 commit
+
+## Phase 5: Kiro hooks
+- [ ] Evidence leak check hook
+- [ ] Schema/doc sync hook
+- [ ] Hooks README + spec tasks ticked
+- [ ] Phase 5 commit
+
+## Phase 6: UI (gated on Person A's base)
+- [ ] Gate check
+- [ ] Either `person-b-ui-todo.md` or UI features
+- [ ] Phase 6 commit(s)
+
+## Phase 7: Final audit and handover
+- [ ] typecheck + test counts
+- [ ] Requirement to test tables
+- [ ] AGENTS.md §11 checklist
+- [ ] Spec tasks + progress ticked
+- [ ] Usage log + feature checklist
+- [ ] Final summary
+- [ ] Phase 7 commit

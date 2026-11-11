@@ -3,11 +3,11 @@
 All tasks: **Person B**. UI uses `@/design-system`, 3D uses `@/world/core` (see `AGENTS.md`).
 
 ## Logic and state
-- [ ] 1. `canInspect`, `collectEvidence` with tests (Req 1.1, 1.2)
-- [ ] 2. `challenge` with all three outcomes and tests (Req 2.1, 2.2)
-- [ ] 3. Assumption visibility by visited characters (Req 2.3)
-- [ ] 4. `isCurseLifted` and the completion flag (Req 3.1, 3.3)
-- [ ] 5. `nextHint` and the 90 s idle timer in the store (Req 4.1)
+- [x] 1. `canInspect`, `collectEvidence` with tests (Req 1.1, 1.2)
+- [x] 2. `challenge` with all three outcomes and tests (Req 2.1, 2.2)
+- [x] 3. Assumption visibility by visited characters (Req 2.3)
+- [x] 4. `isCurseLifted` and the completion flag (Req 3.1, 3.3)
+- [x] 5. `nextHint` and the 90 s idle timer in the store (Req 4.1) (store has `lastProgressAt` + `requestHint`; the 90 s timer hook is UI, see Phase 6)
 - [ ] 6. Write Scene 1 reflection and timeline content
 
 ## UI and effects
