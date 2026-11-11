@@ -169,6 +169,17 @@ describe("challenge", () => {
     expect(isSceneCompleted(scene.id)).toBe(false);
   });
 
+  it("saves the completion flag but keeps the mode when the curse lifts outside the Grimoire", () => {
+    startInGhostMode();
+    possess("neha");
+    state().inspect("E1");
+    possess("dev");
+    state().inspect("E2");
+    expect(state().challenge("A1", ["E1", "E2"])).toEqual({ result: "exposed" });
+    expect(isSceneCompleted(scene.id)).toBe(true);
+    expect(state().mode).toBe("ghost");
+  });
+
   it("throws a clear error when no scene is loaded", () => {
     expect(() => state().challenge("A1", [])).toThrow(/no scene is loaded/);
   });

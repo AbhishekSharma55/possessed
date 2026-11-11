@@ -23,12 +23,13 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Steering | Phase 4 (your-story-mode tasks 1-7): services/scene-ai with handler, rate limit, keyword and Claude safety screen, prompts, single-repair generation, real Claude client following the 4.6b API rules, dev server, 20-prompt eval | 179 scene-ai tests (452 workspace) passing, typecheck green, 1 fix round; eval not run (no API key) | - |
 | 2026-11-11 | B | Hooks | Phase 5: created Evidence leak check and Schema/doc sync hooks in the same format as Validate scene on save; README status updated | Both hooks created; not yet triggered (they load on the next session start) | - |
 | 2026-11-11 | B | Specs | Phase 6: checked the gate for Person A's base (design-system, world/core, Vite app); not present, so wrote person-b-ui-todo.md with every component, props, store API and copy string instead of building UI | UI skipped by the plan's gate; no code changed | - |
+| 2026-11-11 | B | Specs + Steering | Phase 7: final audit with requirement-to-test tables and AGENTS.md section 11 check; added one missing test (completion flag when the curse lifts outside the Grimoire) | 453 tests passing (141 schema, 133 web, 179 scene-ai), typecheck green, 0 fix rounds | — |
 | | | | | | |
 
 ## Feature checklist for the write-up
 
-- [ ] Specs: at least one feature fully driven from requirements to design to tasks
+- [ ] Specs: at least one feature fully driven from requirements to design to tasks (logic tasks of evidence-and-curse and your-story-mode are done; tick when the UI tasks are done)
 - [ ] Steering: an example where steering kept visual output consistent
-- [ ] Hooks: the schema validation and leak-check hooks catching a real mistake
+- [ ] Hooks: the schema validation and leak-check hooks catching a real mistake (all three hooks exist; none has caught a real mistake yet, log the first catch with a screenshot)
 - [ ] Vibe coding: shader or transition iteration, with before/after GIFs
 - [ ] MCP: only if used genuinely
