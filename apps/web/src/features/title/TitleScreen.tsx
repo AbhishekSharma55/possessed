@@ -23,6 +23,7 @@ import {
   Tooltip,
   UnmuteIcon,
 } from "@/design-system";
+import { useCalmMode } from "@/world/core";
 import { copy } from "./copy";
 import styles from "./TitleScreen.module.css";
 
@@ -81,6 +82,7 @@ export function TitleScreen() {
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toggleOn, setToggleOn] = useState(false);
+  const calm = useCalmMode();
 
   return (
     <ScreenShell label={copy.screenLabel}>
@@ -90,6 +92,9 @@ export function TitleScreen() {
             {copy.specimenHeading}
           </Heading>
           <Text tone="muted">{copy.specimenIntro}</Text>
+          <Text size="sm" tone="muted">
+            {calm ? copy.calmOn : copy.calmOff}
+          </Text>
         </header>
 
         <section aria-labelledby="specimen-colour">

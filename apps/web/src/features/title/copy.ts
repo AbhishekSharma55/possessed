@@ -2,6 +2,8 @@
 export const copy = {
   screenLabel: "Title",
   specimenHeading: "POSSESSED",
+  calmOn: "Calm mode: on (follows your reduced-motion setting).",
+  calmOff: "Calm mode: off.",
   specimenIntro: "Design-system specimen. This placeholder is replaced by the title screen in A1.",
   coloursHeading: "Colour",
   typeHeading: "Type",

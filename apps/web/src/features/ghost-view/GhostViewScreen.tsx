@@ -13,11 +13,21 @@ import {
   Text,
   UnmuteIcon,
 } from "@/design-system";
+import { SceneContent, materials, palette } from "@/world/core";
 import { copy } from "./copy";
 
 export function GhostViewScreen() {
   return (
     <>
+      {/* TODO(A2): test primitive, replaced by the placeholder room in S3/S4. */}
+      <SceneContent>
+        <ambientLight intensity={0.4} />
+        <pointLight position={[2, 3, 2]} intensity={20} color={palette.candle} />
+        <mesh position={[0, 1, 0]} material={materials.mannequin}>
+          <capsuleGeometry args={[0.35, 0.9, 8, 16]} />
+        </mesh>
+      </SceneContent>
+
       <HudSlot name="topLeft">
         <Panel padding="sm">
           <Heading level={2} variant="title">
