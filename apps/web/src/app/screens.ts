@@ -3,12 +3,12 @@
 import type { ComponentType } from "react";
 import { CurseLiftedScreen, ReflectionScreen } from "@/features/curse-lifted";
 import { GrimoireScreen } from "@/features/grimoire";
-import { TitleScreen } from "@/features/title";
 import { YourStoryInputScreen } from "@/features/your-story";
 import type { Mode } from "@/state/slices/scene-slice";
 
 export const screens: Record<Mode, ComponentType | null> = {
-  title: TitleScreen,
+  // TODO(A): register the title screen (F8) here.
+  title: null,
   ghost: null,
   possessed: null,
   grimoire: GrimoireScreen,

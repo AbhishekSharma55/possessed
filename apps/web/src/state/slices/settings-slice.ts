@@ -1,4 +1,4 @@
-// Player settings. Person A owns this slice; a first version was added so calm mode and mute work.
+// Player settings. Owned by Person A. A minimal version is here because calm mode and the M key use it.
 import type { StateCreator } from "zustand";
 import type { GameState } from "../store";
 

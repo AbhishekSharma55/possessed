@@ -1,5 +1,5 @@
-// Possession state: which character the ghost is inside. Person A owns this slice; a first version
-// was added so the full loop is playable. Person A may extend it (transition progress, etc.).
+// Possession state: which character the ghost is inside. Owned by Person A. A minimal version is
+// here because Person B's inspect and Grimoire depend on it; Person A may rewrite or extend it.
 import type { StateCreator } from "zustand";
 import type { GameState } from "../store";
 

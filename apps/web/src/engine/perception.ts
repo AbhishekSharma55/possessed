@@ -1,5 +1,5 @@
 // The perception resolver: a character's belief state → PerceptionLayers (docs/03-design/perspective-system.md).
-// Pure function. The renderer reads ONLY its output, never belief data or visibleTo.
+// Owned by Person A. Kept because Person B's inspect reads PerceptionLayers.inspectables. Pure function.
 import type { PerceptionLayers, Scene } from "@possessed/scene-schema";
 import type { Progress } from "./progress";
 

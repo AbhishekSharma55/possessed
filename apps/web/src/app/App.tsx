@@ -1,14 +1,18 @@
 // Picks the screen for the current mode and composes the world, HUD and overlays. No feature logic.
+//
+// TODO(A): add Person A's features here when they exist:
+//   - title screen (register in screens.ts)
+//   - ghost view: characters (CharacterFigure) + ghost HUD with a keyboard path to possess
+//   - possession: transition + "Leave body" HUD
+//   - perception: perceived room (fog/focus), ghost text, emotion grade, perception HUD
+//   - audio: engine, hearing mix, mute + calm-mode buttons (HudSlot topRight)
+// Until then the room renders without perception and the world shows no characters.
 import { useMemo } from "react";
 import { Hud, HudProvider, ToastProvider, motion } from "@/design-system";
-import { SettingsControls } from "@/features/audio";
-import { GhostHud, SceneCharacters } from "@/features/ghost-view";
 import { GrimoireButton } from "@/features/grimoire";
 import { InspectFeedback, InspectHud, InspectOutline } from "@/features/inspect";
-import { EmotionGrade, GhostText, PerceivedRoom, PerceptionHud } from "@/features/perception";
-import { PossessionHud, PossessionVeil } from "@/features/possession";
 import { ImaginedByAiLabel } from "@/features/your-story";
-import { CameraRig, SceneCanvas, useCalmMode } from "@/world/core";
+import { CameraRig, RoomLoader, SceneCanvas, useCalmMode } from "@/world/core";
 import { selectMode, selectPerception, selectScene, selectTimelineStep } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { screens } from "./screens";
@@ -32,27 +36,19 @@ export function App() {
   return (
     <HudProvider>
       <ToastProvider>
-        {showWorld && (
+        {showWorld && scene !== null && (
           <SceneCanvas warmth={warmth}>
-            <PerceivedRoom />
-            <SceneCharacters />
-            <GhostText />
+            <RoomLoader scene={scene} />
             <InspectOutline />
             <CameraRig target={target} easeMs={easeMs} calm={calm} />
           </SceneCanvas>
         )}
-        {showWorld && <EmotionGrade />}
-        {showWorld && <PossessionVeil />}
         <Hud />
         {Screen !== null && <Screen />}
-        <GhostHud />
-        <PerceptionHud />
-        <PossessionHud />
         <InspectHud />
         <InspectFeedback />
         <GrimoireButton />
         <ImaginedByAiLabel />
-        <SettingsControls />
       </ToastProvider>
     </HudProvider>
   );

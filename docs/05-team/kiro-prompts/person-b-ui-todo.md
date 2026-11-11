@@ -1,4 +1,4 @@
-> **Status (2026-11-12): built.** Everything below now exists in `apps/web/src/features/{inspect,grimoire,curse-lifted,your-story}`, on top of a first version of Person A's base (design system, `world/core`, Vite app). It was written with Claude Code, not Kiro. This file is kept as the design record.
+> **Status (2026-11-12): built.** Everything below now exists in `apps/web/src/features/{inspect,grimoire,curse-lifted,your-story}`, on top of the shared base (design system, `world/core`, Vite app). Person A's own features (title, ghost view, possession, perception, audio) were removed again on 2026-11-12 so Person A can build them; see `TODO(A)` in `apps/web/src/app/App.tsx`. It was written with Claude Code, not Kiro. This file is kept as the design record.
 
 # Person B: UI to build once Person A's base exists
 
