@@ -22,6 +22,7 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Hooks | Phase 3: full Scene 2 JSON (Zoya, Dev, Sam; classroom 3:15 PM) plus playthrough test; validate-on-save hook ran on the new file; new viewer-perceives-evidence-object test caught Zoya missing her laptop in her belief state | 17 new tests (132 web) passing, typecheck green, 1 fix round (content, not test) | - |
 | 2026-11-11 | B | Specs + Steering | Phase 4 (your-story-mode tasks 1-7): services/scene-ai with handler, rate limit, keyword and Claude safety screen, prompts, single-repair generation, real Claude client following the 4.6b API rules, dev server, 20-prompt eval | 179 scene-ai tests (452 workspace) passing, typecheck green, 1 fix round; eval not run (no API key) | - |
 | 2026-11-11 | B | Hooks | Phase 5: created Evidence leak check and Schema/doc sync hooks in the same format as Validate scene on save; README status updated | Both hooks created; not yet triggered (they load on the next session start) | - |
+| 2026-11-11 | B | Specs | Phase 6: checked the gate for Person A's base (design-system, world/core, Vite app); not present, so wrote person-b-ui-todo.md with every component, props, store API and copy string instead of building UI | UI skipped by the plan's gate; no code changed | - |
 | | | | | | |
 
 ## Feature checklist for the write-up

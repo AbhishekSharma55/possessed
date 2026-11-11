@@ -44,9 +44,9 @@ Notes:`n- `pnpm -r typecheck` can run out of memory when packages run in paralle
 - [x] Phase 5 commit
 
 ## Phase 6: UI (gated on Person A's base)
-- [ ] Gate check
-- [ ] Either `person-b-ui-todo.md` or UI features
-- [ ] Phase 6 commit(s)
+- [x] Gate check: FAILED (no design-system, world/core or Vite app); UI skipped
+- [x] Wrote `person-b-ui-todo.md` (gate failed, no UI built)
+- [x] Phase 6 commit
 
 ## Phase 7: Final audit and handover
 - [ ] typecheck + test counts
