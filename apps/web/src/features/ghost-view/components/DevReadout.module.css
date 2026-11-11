@@ -18,3 +18,7 @@
   color: var(--bone);
   font-family: var(--font-evidence);
 }
+
+.list dd[data-over-budget="true"] {
+  color: var(--curse);
+}

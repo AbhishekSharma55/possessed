@@ -11,6 +11,8 @@ export const copy = {
   grimoire: "Grimoire",
   evidenceCount: "0 evidence",
   devReadoutLabel: "Developer readout",
+  devFps: "FPS",
+  devDrawCalls: "Draw calls",
   devActiveEffects: "Active effects",
   devWaitingEffects: "Waiting",
   devNone: "none",
