@@ -19,10 +19,10 @@ Notes:`n- `pnpm -r typecheck` can run out of memory when packages run in paralle
 - [x] Phase 2 commit
 
 ## Phase 3: Scene 2 JSON
-- [ ] `scene-02-the-group-project.json`
-- [ ] `engine/scene-02.test.ts` playthrough
-- [ ] Scene doc status line updated
-- [ ] Phase 3 commit
+- [x] `scene-02-the-group-project.json` (validates via CLI; invented content listed in final summary)
+- [x] `engine/scene-02.test.ts` playthrough (16 tests, 1 fix round; web total 132)
+- [x] Scene doc status line updated
+- [x] Phase 3 commit
 
 ## Phase 4: Your Story service (`services/scene-ai`)
 - [ ] 4.1 Package setup

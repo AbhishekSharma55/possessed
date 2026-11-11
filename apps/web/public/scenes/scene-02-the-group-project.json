@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "the-group-project",
+  "title": "The Group Project",
+  "source": "story",
+  "setting": {
+    "roomTemplate": "classroom",
+    "timeLabel": "3:15 PM",
+    "description": "A school classroom after a Halloween-week presentation. Paper bats on the window and a jack-o'-lantern on the teacher's desk."
+  },
+  "frozenMoment": "Sam's thumb is above the send button.",
+  "characters": [
+    {
+      "id": "zoya",
+      "name": "Zoya",
+      "tagline": "staring at her desk",
+      "modelKey": "mannequin-f-student",
+      "pose": "head-down-desk",
+      "position": [-2, 0, 0.9],
+      "belief": {
+        "eyeHeight": 1.1,
+        "lookAt": [-2, 0.8, 0.4],
+        "emotion": "hurt",
+        "saw": [
+          { "objectId": "zoya_desk", "attention": "high" },
+          { "objectId": "zoya_laptop", "attention": "low" },
+          { "objectId": "dev_laptop", "attention": "low" },
+          { "objectId": "wall_clock", "attention": "low" }
+        ],
+        "heard": [
+          {
+            "objectId": "teacher_desk",
+            "clarity": "clear",
+            "fragment": "Well presented, Dev. Top grade for the group."
+          }
+        ],
+        "innerThought": "Fourteen hours of research, and my name is nowhere."
+      }
+    },
+    {
+      "id": "dev",
+      "name": "Dev",
+      "tagline": "the presenter",
+      "modelKey": "mannequin-m-student",
+      "pose": "standing-idle",
+      "position": [0.5, 0, -1.2],
+      "belief": {
+        "eyeHeight": 1.65,
+        "lookAt": [-2, 1, 0.4],
+        "emotion": "anxious",
+        "saw": [
+          { "objectId": "dev_laptop", "attention": "high" },
+          { "objectId": "zoya_desk", "attention": "low" },
+          { "objectId": "wall_clock", "attention": "low" }
+        ],
+        "heard": [
+          {
+            "objectId": "teacher_desk",
+            "clarity": "clear",
+            "fragment": "Well presented, Dev. Four minutes, right on time."
+          }
+        ],
+        "innerThought": "Zoya looks so quiet. Maybe she wanted to be the one presenting."
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "tagline": "about to send a message",
+      "modelKey": "mannequin-m-hoodie",
+      "pose": "thumb-over-phone",
+      "position": [2, 0, 1],
+      "belief": {
+        "eyeHeight": 1.2,
+        "lookAt": [2, 0.9, 0.6],
+        "emotion": "happy",
+        "saw": [
+          { "objectId": "sam_phone", "attention": "high" },
+          { "objectId": "dev_laptop", "attention": "high" },
+          { "objectId": "teacher_note", "attention": "low" }
+        ],
+        "heard": [
+          {
+            "objectId": "teacher_desk",
+            "clarity": "clear",
+            "fragment": "Well presented, Dev. Top grade for the group."
+          }
+        ],
+        "innerThought": "Dev nailed that presentation. The group chat needs to hear it."
+      }
+    }
+  ],
+  "objects": [
+    { "id": "classroom_door", "label": "Classroom door", "assetKey": "door", "position": [3.9, 0, 2.5], "kind": "prop" },
+    { "id": "teacher_desk", "label": "Teacher's desk", "assetKey": "desk", "position": [-3, 0, -2.4], "kind": "sound-source" },
+    { "id": "teacher_note", "label": "Teacher's note", "assetKey": "teacher-note", "position": [-2.8, 0.8, -2.3], "kind": "prop" },
+    { "id": "jack_o_lantern", "label": "Jack-o'-lantern", "assetKey": "jack-o-lantern", "position": [-3.3, 0.9, -2.5], "kind": "prop" },
+    { "id": "dev_desk", "label": "Presenter's desk", "assetKey": "desk", "position": [0.5, 0, -1.8], "kind": "prop" },
+    { "id": "dev_laptop", "label": "Dev's laptop", "assetKey": "laptop", "position": [0.5, 0.8, -1.8], "kind": "prop" },
+    { "id": "zoya_desk", "label": "Zoya's desk", "assetKey": "desk", "position": [-2, 0, 0.5], "kind": "prop" },
+    { "id": "zoya_laptop", "label": "Zoya's laptop", "assetKey": "laptop", "position": [-2, 0.8, 0.5], "kind": "prop" },
+    { "id": "sam_desk", "label": "Sam's desk", "assetKey": "desk", "position": [2, 0, 0.6], "kind": "prop" },
+    { "id": "sam_phone", "label": "Sam's phone", "assetKey": "phone", "position": [2, 0.9, 0.8], "kind": "prop" },
+    { "id": "wall_clock", "label": "Wall clock", "assetKey": "clock", "position": [0, 2.2, -2.95], "kind": "prop" }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "objectId": "dev_laptop",
+      "visibleTo": ["dev"],
+      "title": "The deleted credits slide",
+      "text": "In the trash on Dev's laptop: a slide titled \"Credits\". Its first line reads \"Research: Zoya\".",
+      "iconKey": "document"
+    },
+    {
+      "id": "E2",
+      "objectId": "teacher_note",
+      "visibleTo": ["sam"],
+      "title": "The teacher's note",
+      "text": "On the teacher's desk: \"Groups: 4 minutes max.\"",
+      "iconKey": "note"
+    },
+    {
+      "id": "E3",
+      "objectId": "zoya_laptop",
+      "visibleTo": ["zoya"],
+      "title": "Her version history",
+      "text": "14 hours of edits over five days, all saved under Zoya's name.",
+      "iconKey": "laptop"
+    },
+    {
+      "id": "E4",
+      "objectId": "sam_phone",
+      "visibleTo": ["sam"],
+      "title": "The unsent message",
+      "text": "Sam's draft to the group chat: \"Dev carried us lol\". It has not been sent.",
+      "iconKey": "message"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A1",
+      "heldBy": "zoya",
+      "text": "Dev took credit for my work on purpose.",
+      "anchorObjectId": "dev_laptop",
+      "exposedBy": ["E1", "E2"],
+      "reflection": "Dev wrote a credits slide, then it was cut to fit four minutes. A missing name can look like a choice when we only see the result.",
+      "importance": "key"
+    },
+    {
+      "id": "A2",
+      "heldBy": "dev",
+      "text": "Zoya's upset because she wanted to present.",
+      "anchorObjectId": "zoya_desk",
+      "exposedBy": ["E3"],
+      "reflection": "Zoya wasn't hoping for the stage. She was hoping to be named. Dev guessed her feelings from what he would have wanted.",
+      "importance": "key"
+    },
+    {
+      "id": "A3",
+      "heldBy": "sam",
+      "text": "Dev did most of the work.",
+      "anchorObjectId": "sam_phone",
+      "exposedBy": ["E3"],
+      "reflection": "Sam saw one person speaking and counted that as the work. Effort is quiet when it happens before the presentation.",
+      "importance": "key"
+    }
+  ],
+  "curse": { "requiredAssumptionIds": ["A1", "A2", "A3"] },
+  "trueTimeline": [
+    {
+      "t": "Yesterday, 11:30 PM",
+      "description": "Zoya finishes the research slides after 14 hours of work spread over five days.",
+      "cameraHint": "zoya_laptop"
+    },
+    {
+      "t": "Yesterday, 11:50 PM",
+      "description": "Dev adds a credits slide that begins with \"Research: Zoya\".",
+      "cameraHint": "dev_laptop"
+    },
+    {
+      "t": "2:40 PM",
+      "description": "The teacher leaves a note on the desk: \"Groups: 4 minutes max.\"",
+      "cameraHint": "teacher_note"
+    },
+    {
+      "t": "2:48 PM",
+      "description": "To fit the time, Dev deletes the credits slide. He plans to thank Zoya out loud.",
+      "cameraHint": "dev_laptop"
+    },
+    {
+      "t": "3:05 PM",
+      "description": "The group presents. Time runs out before Dev can thank anyone, and the teacher praises Dev.",
+      "cameraHint": "teacher_desk"
+    },
+    {
+      "t": "3:10 PM",
+      "description": "Zoya looks at the slides, sees no name, and stares at her desk.",
+      "cameraHint": "zoya_desk"
+    },
+    {
+      "t": "3:15 PM",
+      "description": "Sam's thumb hovers over send on a message that says \"Dev carried us lol\".",
+      "cameraHint": "sam_phone"
+    },
+    {
+      "t": "3:16 PM",
+      "description": "Sam deletes the message and types: \"Zoya's research was insane 🔥\".",
+      "cameraHint": "sam_phone"
+    }
+  ],
+  "reflection": {
+    "intro": "Three people, one good grade and three different stories about who did the work.",
+    "closing": "Nobody tried to hurt anyone. A name that goes missing is easy to read as a choice. Asking is kinder than guessing."
+  }
+}

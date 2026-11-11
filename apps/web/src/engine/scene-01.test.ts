@@ -95,6 +95,18 @@ describe("Scene 1: leak rule", () => {
     }
   });
 
+  it("lets every viewer perceive the object their evidence sits on", () => {
+    for (const evidence of scene.evidence) {
+      for (const viewerId of evidence.visibleTo) {
+        const viewer = scene.characters.find((c) => c.id === viewerId);
+        const seen = viewer?.belief.saw.map((s) => s.objectId) ?? [];
+        expect(seen, `${viewerId} should see ${evidence.objectId} for ${evidence.id}`).toContain(
+          evidence.objectId,
+        );
+      }
+    }
+  });
+
   it("keeps assumptions hidden until their holder has been possessed", () => {
     expect(visibleAssumptions(scene, emptyProgress())).toEqual([]);
     const afterKabir = visibleAssumptions(scene, markVisited(emptyProgress(), "kabir"));

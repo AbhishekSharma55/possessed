@@ -19,6 +19,7 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Steering | End-of-week audit: requirement-to-test table, field-by-field check against `data-model.md`, AGENTS.md §11 review | 168 tests passing, typecheck green, 1 doc gap fixed (rule 7 `generated-unknown-asset` added to `data-model.md`) | — |
 | 2026-11-11 | B | Specs + Steering | Phase 1 (evidence-and-curse tasks 1-5): `progress`, `evidence`, `exposure`, `curse` engine modules, evidence slice (`inspect`, `challenge`, `markVisited`, `requestHint`), completion storage, memoized selectors | 70 new tests (97 web, 238 total) passing, typecheck green, 0 fix rounds | — |
 | 2026-11-11 | B | Specs + Steering | Phase 2 (evidence-and-curse task 6): full Scene 1 JSON (4 characters, E1-E6, A1-A6, timeline, reflection) plus engine playthrough test | 18 new tests (115 web) passing, typecheck green, scene validator CLI green, 0 fix rounds | - |
+| 2026-11-11 | B | Specs + Hooks | Phase 3: full Scene 2 JSON (Zoya, Dev, Sam; classroom 3:15 PM) plus playthrough test; validate-on-save hook ran on the new file; new viewer-perceives-evidence-object test caught Zoya missing her laptop in her belief state | 17 new tests (132 web) passing, typecheck green, 1 fix round (content, not test) | - |
 | | | | | | |
 
 ## Feature checklist for the write-up
