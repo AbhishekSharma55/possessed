@@ -13,19 +13,29 @@ import {
   Text,
   UnmuteIcon,
 } from "@/design-system";
-import { SceneContent, materials, palette } from "@/world/core";
+import { SceneContent } from "@/world/core";
+import { useEffect, useState } from "react";
 import { copy } from "./copy";
+import { placeholderScene } from "./placeholder-scene";
+import { PlaceholderRoom } from "./world/PlaceholderRoom";
 
 export function GhostViewScreen() {
+  // TODO(A2): hover is transient UI state; A2 decides whether it moves to the
+  // possession slice (e.g. for keyboard focus of characters).
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const hovered = placeholderScene.characters.find((character) => character.id === hoveredId);
+
+  useEffect(() => {
+    document.body.style.cursor = hoveredId ? "pointer" : "";
+    return () => {
+      document.body.style.cursor = "";
+    };
+  }, [hoveredId]);
+
   return (
     <>
-      {/* TODO(A2): test primitive, replaced by the placeholder room in S3/S4. */}
       <SceneContent>
-        <ambientLight intensity={0.4} />
-        <pointLight position={[2, 3, 2]} intensity={20} color={palette.candle} />
-        <mesh position={[0, 1, 0]} material={materials.mannequin}>
-          <capsuleGeometry args={[0.35, 0.9, 8, 16]} />
-        </mesh>
+        <PlaceholderRoom hoveredId={hoveredId} onHover={setHoveredId} />
       </SceneContent>
 
       <HudSlot name="topLeft">
@@ -53,7 +63,9 @@ export function GhostViewScreen() {
 
       <HudSlot name="bottomCenter">
         <Panel padding="sm">
-          <Text size="sm">{copy.possessHint}</Text>
+          <Text size="sm">
+            {hovered ? `${hovered.name}. ${hovered.tagline}.` : copy.possessHint}
+          </Text>
         </Panel>
       </HudSlot>
 
