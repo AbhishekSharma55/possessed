@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import mockScene from "../../public/scenes/mock-scene.json";
+import sceneOne from "../../public/scenes/scene-01-the-empty-chair.json";
+import { collectEvidence } from "./evidence";
+import { resolvePerception } from "./perception";
+import { emptyProgress, exposeAssumption } from "./progress";
+import { loadScene } from "./scene-loader";
+
+const mock = loadScene(mockScene);
+const emptyChair = loadScene(sceneOne);
+
+describe("resolvePerception", () => {
+  it("places the viewpoint at the character's eyes", () => {
+    const neha = mock.characters.find((c) => c.id === "neha");
+    const layers = resolvePerception(mock, "neha", emptyProgress());
+    expect(layers.viewpoint).toEqual({
+      position: neha?.position,
+      eyeHeight: neha?.belief.eyeHeight,
+      lookAt: neha?.belief.lookAt,
+    });
+  });
+
+  it("splits saw[] into focus and peripheral, and everything else is a blind spot", () => {
+    for (const character of mock.characters) {
+      const layers = resolvePerception(mock, character.id, emptyProgress());
+      const high = character.belief.saw.filter((s) => s.attention === "high").map((s) => s.objectId);
+      const low = character.belief.saw.filter((s) => s.attention === "low").map((s) => s.objectId);
+      expect(layers.focus).toEqual(high);
+      expect(layers.peripheral).toEqual(low);
+      const all = new Set([...layers.focus, ...layers.peripheral, ...layers.blindSpots]);
+      expect(all).toEqual(new Set(mock.objects.map((o) => o.id)));
+      for (const id of layers.blindSpots) {
+        expect([...high, ...low]).not.toContain(id);
+      }
+    }
+  });
+
+  it("keeps hearing fragments exactly", () => {
+    const neha = mock.characters.find((c) => c.id === "neha");
+    const layers = resolvePerception(mock, "neha", emptyProgress());
+    expect(layers.hearing).toEqual(neha?.belief.heard);
+  });
+
+  it("lists only the character's own assumptions and marks exposed ones", () => {
+    const progress = exposeAssumption(emptyProgress(), "A1");
+    const layers = resolvePerception(emptyChair, "maya", progress);
+    const held = emptyChair.assumptions.filter((a) => a.heldBy === "maya").map((a) => a.id);
+    expect(layers.assumptions.map((a) => a.id)).toEqual(held);
+    expect(layers.assumptions.find((a) => a.id === "A1")?.exposed).toBe(true);
+    expect(layers.assumptions.find((a) => a.id === "A2")?.exposed).toBe(false);
+  });
+
+  it("leak rule: inspectables match visibleTo for every character", () => {
+    for (const scene of [mock, emptyChair]) {
+      for (const character of scene.characters) {
+        const layers = resolvePerception(scene, character.id, emptyProgress());
+        const expected = scene.evidence.filter((e) => e.visibleTo.includes(character.id)).map((e) => e.id);
+        expect(layers.inspectables.map((i) => i.evidenceId), `${scene.id} › ${character.id}`).toEqual(expected);
+      }
+    }
+  });
+
+  it("marks collected inspectables", () => {
+    const progress = collectEvidence(emptyProgress(), "E1");
+    const layers = resolvePerception(emptyChair, "arjun", progress);
+    expect(layers.inspectables.find((i) => i.evidenceId === "E1")?.collected).toBe(true);
+    expect(layers.inspectables.find((i) => i.evidenceId === "E6")?.collected).toBe(false);
+  });
+
+  it("throws for an unknown character", () => {
+    expect(() => resolvePerception(mock, "nobody", emptyProgress())).toThrow(/nobody/);
+  });
+});

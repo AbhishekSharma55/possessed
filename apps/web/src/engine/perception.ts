@@ -1,0 +1,48 @@
+// The perception resolver: a character's belief state → PerceptionLayers (docs/03-design/perspective-system.md).
+// Owned by Person A. Kept because Person B's inspect reads PerceptionLayers.inspectables. Pure function.
+import type { PerceptionLayers, Scene } from "@possessed/scene-schema";
+import type { Progress } from "./progress";
+
+export function resolvePerception(scene: Scene, characterId: string, progress: Progress): PerceptionLayers {
+  const character = scene.characters.find((c) => c.id === characterId);
+  if (character === undefined) {
+    throw new Error(`resolvePerception: character "${characterId}" does not exist in scene "${scene.id}"`);
+  }
+  const { belief } = character;
+
+  const focus = belief.saw.filter((s) => s.attention === "high").map((s) => s.objectId);
+  const peripheral = belief.saw.filter((s) => s.attention === "low").map((s) => s.objectId);
+  const seen = new Set([...focus, ...peripheral]);
+  const blindSpots = scene.objects.map((o) => o.id).filter((id) => !seen.has(id));
+
+  return {
+    characterId,
+    viewpoint: { position: character.position, eyeHeight: belief.eyeHeight, lookAt: belief.lookAt },
+    focus,
+    peripheral,
+    blindSpots,
+    hearing: belief.heard.map((h) =>
+      h.fragment === undefined
+        ? { objectId: h.objectId, clarity: h.clarity }
+        : { objectId: h.objectId, clarity: h.clarity, fragment: h.fragment },
+    ),
+    assumptions: scene.assumptions
+      .filter((a) => a.heldBy === characterId)
+      .map((a) => ({
+        id: a.id,
+        text: a.text,
+        anchorObjectId: a.anchorObjectId,
+        exposed: progress.exposedAssumptionIds.has(a.id),
+      })),
+    emotion: belief.emotion,
+    innerThought: belief.innerThought,
+    // The leak rule: only evidence whose visibleTo includes this character is ever listed.
+    inspectables: scene.evidence
+      .filter((e) => e.visibleTo.includes(characterId))
+      .map((e) => ({
+        evidenceId: e.id,
+        objectId: e.objectId,
+        collected: progress.collectedEvidenceIds.has(e.id),
+      })),
+  };
+}

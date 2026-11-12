@@ -1,0 +1,52 @@
+.shatter,
+.calmFade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.calmFade {
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--truth) 25%, transparent);
+  animation: fade var(--dur-crossfade) linear both;
+}
+
+.fragment {
+  position: absolute;
+  width: var(--space-6);
+  height: var(--space-4);
+  background: color-mix(in srgb, var(--truth) 70%, transparent);
+  clip-path: polygon(0 20%, 70% 0, 100% 80%, 25% 100%);
+  animation: drift var(--dur-shatter) var(--ease-out) both;
+}
+
+/* Spread the fragments across the card; each drifts upward a different amount. */
+.fragment[data-index="0"] { left: 8%; top: 55%; --rise: -60px; --turn: 40deg; }
+.fragment[data-index="1"] { left: 20%; top: 30%; --rise: -90px; --turn: -25deg; }
+.fragment[data-index="2"] { left: 32%; top: 62%; --rise: -70px; --turn: 70deg; }
+.fragment[data-index="3"] { left: 44%; top: 25%; --rise: -110px; --turn: -60deg; }
+.fragment[data-index="4"] { left: 52%; top: 58%; --rise: -80px; --turn: 15deg; }
+.fragment[data-index="5"] { left: 63%; top: 35%; --rise: -100px; --turn: -45deg; }
+.fragment[data-index="6"] { left: 72%; top: 65%; --rise: -65px; --turn: 55deg; }
+.fragment[data-index="7"] { left: 82%; top: 28%; --rise: -95px; --turn: -15deg; }
+.fragment[data-index="8"] { left: 90%; top: 50%; --rise: -75px; --turn: 30deg; }
+
+@keyframes drift {
+  from {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--rise)) rotate(var(--turn));
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

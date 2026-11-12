@@ -2,7 +2,15 @@
 
 The POSSESSED frontend: Vite + React + TypeScript + React Three Fiber.
 
-> **Status:** Not started. Scaffolding begins Nov 9, 2026 (deliverable A1).
+> **Status:** Shared base (design system, `world/core`, Vite app) and Person B's features (inspect, Grimoire, curse lifted + reflection, Your Story) are built. **Person A's features are not built yet** (title, ghost view, possession, perception rendering, audio, character models); see the `TODO(A)` list in `src/app/App.tsx`. Until then the app opens on an empty title screen.
+
+## Run it
+
+```
+pnpm install
+pnpm --filter @possessed/web dev          # http://localhost:5173
+pnpm --filter @possessed/scene-ai dev     # optional: Your Story mode on :8787 (needs ANTHROPIC_API_KEY in services/scene-ai/.env)
+```
 
 ## Planned layout
 
@@ -20,13 +28,13 @@ Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before 
 | `public/scenes/` | A + B | Scene JSON files |
 | `public/models/`, `public/audio/` | Feature owner | `.glb` (Draco) and sound files |
 
-## Planned scripts
+## Scripts
 
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Local dev server |
 | `pnpm build` | Production build |
 | `pnpm test` | Unit tests |
-| `pnpm e2e` | Playwright smoke test |
+| `pnpm e2e` | Playwright smoke test (not set up yet) |
 
 See [docs/04-architecture/architecture.md](../../docs/04-architecture/architecture.md).

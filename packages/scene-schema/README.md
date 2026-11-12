@@ -8,6 +8,16 @@
 - **Kiro spec:** [.kiro/specs/scene-schema](../../.kiro/specs/scene-schema/requirements.md)
 - **Why it exists:** [ADR-0002](../../docs/decisions/ADR-0002-schema-first-contract.md)
 
+## Scripts
+
+Run from the repo root with `pnpm --filter @possessed/scene-schema <script>`, or `pnpm -r <script>` for all packages.
+
+| Script | What it does |
+|---|---|
+| `test` | `vitest run`, single run of all unit tests |
+| `typecheck` | `tsc --noEmit` |
+| `validate <file>` | `tsx scripts/validate-file.ts`, validates one scene JSON and prints errors with fixes (used by the "Validate scene on save" hook) |
+
 ## Change rules
 
 1. Open a PR labelled `contract`.

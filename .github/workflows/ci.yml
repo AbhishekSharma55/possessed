@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The pnpm version comes from "packageManager" in the root package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Enable when a root "lint" script exists:
+      # - name: Lint
+      #   run: pnpm -r lint
+
+      - name: Typecheck
+        run: pnpm -r typecheck
+
+      - name: Test
+        run: pnpm -r test
+
+      - name: Validate scenes
+        run: |
+          shopt -s nullglob
+          files=(apps/web/public/scenes/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No scenes found in apps/web/public/scenes" >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            pnpm --filter @possessed/scene-schema validate "$file"
+          done

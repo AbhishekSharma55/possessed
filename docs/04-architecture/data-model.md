@@ -107,18 +107,20 @@ erDiagram
 
 The validator enforces these. Person B maintains the rules and the Kiro hook runs them on save.
 
+0. IDs are unique within each collection: characters, objects, evidence and assumptions (rule ID `duplicate-id`).
 1. Every referenced ID (`objectId`, `heldBy`, `visibleTo`, `exposedBy`, `anchorObjectId`) exists.
 2. Every evidence item is visible to **at least one** character.
 3. Every assumption is exposable. The evidence it needs is collectable from some combination of characters **other than or including** the holder.
 4. At least one key assumption needs evidence from **two or more different** characters. This guarantees the "combine perspectives" core.
 5. `curse.requiredAssumptionIds` contains only `key` assumptions.
-6. Generated scenes: 2–4 characters, 2–4 key assumptions, and every text field under 200 characters.
+6. Generated scenes: 2–4 characters, 2–4 key assumptions, and every text field under 200 characters (rule IDs `generated-character-count`, `generated-key-count`, `generated-text-length`).
+7. Generated scenes: `roomTemplate`, `modelKey`, `pose`, `assetKey` and `iconKey` must be keys in the asset registry (rule ID `generated-unknown-asset`).
 
 ## Game state (runtime, not persisted)
 
 | Field | Type |
 |---|---|
-| `mode` | `"title"` \| `"ghost"` \| `"possessed"` \| `"grimoire"` \| `"curse-lifted"` \| `"reflection"` |
+| `mode` | `"title"` \| `"ghost"` \| `"possessed"` \| `"grimoire"` \| `"curse-lifted"` \| `"reflection"` \| `"your-story-input"` |
 | `sceneId` | string |
 | `possessedId` | string \| null |
 | `collectedEvidenceIds` | Set&lt;string&gt; |

@@ -1,0 +1,27 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.cardWrap {
+  position: relative;
+}
+
+/* Gentle bounce-back after a wrong or incomplete challenge. Never red, never a penalty. */
+.bounce {
+  animation: bounce var(--dur-ui) var(--ease-out);
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(calc(var(--space-2) * -1));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

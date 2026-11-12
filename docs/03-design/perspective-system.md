@@ -33,6 +33,7 @@ It contains **no rendering code**. The renderer only reads `PerceptionLayers`. B
 | **Hearing** | `heard[]` with `clarity` and optional `fragment` | Subtitles. Partial lines glitch at the edges. | Clear vs. low-pass filtered |
 | **Assumptions** | `assumptions[]` | Handwritten ghost text anchored near `anchorObjectId` | Faint whisper on first view |
 | **Emotion** | `emotion` | Colour grade, vignette strength | Heartbeat rate |
+| **Inner thought** | `innerThought` | One HUD line, so the renderer never reads belief data | — |
 | **Inspectables** | `evidence[]` with `visibleTo` containing this character | Candle-glow outline, clickable | Soft chime on hover |
 
 ## Rules

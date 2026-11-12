@@ -1,0 +1,7 @@
+export const copy = {
+  heading: "Look closer",
+  inspect: (label: string) => `Inspect ${label}`,
+  collected: (title: string) => `Added to your Grimoire: ${title}`,
+  alreadyCollected: "You already have this.",
+  nothingHere: "Nothing here only they could notice.",
+} as const;

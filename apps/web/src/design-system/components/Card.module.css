@@ -1,0 +1,96 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-faint);
+  background: var(--panel-bg);
+  color: var(--bone);
+  text-align: left;
+  position: relative;
+  transition:
+    box-shadow var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out),
+    opacity var(--dur-ui) var(--ease-out);
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:not(:disabled):hover {
+  box-shadow: var(--glow-ecto);
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--mist);
+}
+
+.title {
+  font-weight: 600;
+}
+
+.body {
+  font-size: var(--text-md);
+}
+
+.footer {
+  font-size: var(--text-md);
+  color: var(--ecto);
+}
+
+/* Evidence: a found document. */
+.evidence {
+  font-family: var(--font-evidence);
+  background: color-mix(in srgb, var(--bone) 7%, var(--void-raised));
+  border-color: color-mix(in srgb, var(--bone) 25%, transparent);
+}
+
+/* Assumption: handwritten belief with a curse border. */
+.assumption {
+  border-color: var(--curse);
+}
+
+.assumption .body {
+  font-family: var(--font-ghost);
+  font-size: var(--text-xl);
+  line-height: var(--line-tight);
+}
+
+.assumption.exposed {
+  border-color: var(--truth);
+  box-shadow: var(--glow-truth);
+}
+
+.assumption.exposed .body {
+  color: var(--truth);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--truth) 60%, transparent);
+}
+
+/* The crack: one diagonal line across an exposed belief. */
+.assumption.exposed::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-2);
+  background: linear-gradient(
+    115deg,
+    transparent 48%,
+    color-mix(in srgb, var(--truth) 70%, transparent) 49%,
+    transparent 51%
+  );
+  pointer-events: none;
+}
+
+.character {
+  border-color: color-mix(in srgb, var(--ecto) 40%, transparent);
+}
+
+.selected {
+  border-color: var(--ecto);
+  box-shadow: var(--glow-ecto);
+}

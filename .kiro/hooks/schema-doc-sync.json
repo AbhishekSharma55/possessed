@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Schema/doc sync",
+      "trigger": "PostFileSave",
+      "description": "Compares the scene schema and validation rules with docs/04-architecture/data-model.md and proposes a doc update when they differ.",
+      "matcher": "packages[\\\\/]scene-schema[\\\\/]src[\\\\/].*$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in packages/scene-schema/src was just saved. Compare the Zod schemas (schemas.ts), the validation rules and rule IDs (rules.ts, validate.ts), the generated-scene limits, and the asset registry (asset-registry.ts) against docs/04-architecture/data-model.md, field by field: names, types, enums, required or optional, limits and rule IDs. List every difference as \"code says X, doc says Y\". Then propose the exact doc edit that makes the doc match the code (the code is the source of truth unless the doc is clearly the intended contract, in which case say so). Remind the user that schema changes need a version bump and approval from both people. Do not edit any file unless the user asks."
+      }
+    }
+  ]
+}

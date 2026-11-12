@@ -1,0 +1,34 @@
+.region {
+  position: fixed;
+  top: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+  width: min(var(--width-narrow), calc(100% - var(--space-8)));
+}
+
+.toast {
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  border: var(--border-width) solid color-mix(in srgb, var(--candle) 50%, transparent);
+  box-shadow: var(--glow-candle);
+  animation: rise var(--dur-ui) var(--ease-out);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
