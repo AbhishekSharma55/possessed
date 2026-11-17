@@ -23,7 +23,8 @@ describe("validateScene", () => {
   });
 
   it("reports a missing version as a structure error", () => {
-    const { schemaVersion: _removed, ...rest } = makeScene();
+    const rest: Record<string, unknown> = { ...makeScene() };
+    delete rest["schemaVersion"];
     const result = validateScene(rest);
     expect(result.ok).toBe(false);
     if (!result.ok) {

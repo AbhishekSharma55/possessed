@@ -289,11 +289,17 @@ describe("privacy (Req 2.2): no user text in logs", () => {
     expect(allLogged(spies, lines)).not.toContain("Quentin");
   });
 
-  it("falls back to console.info without user text when no log is injected", async () => {
+  it("falls back to stdout without user text when no log is injected", async () => {
     const spies = spyOnConsole();
+    const written: string[] = [];
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      written.push(String(chunk));
+      return true;
+    });
     const c = fakeClaude({ classify: [SUPPORT_VERDICT] });
     await call(request, makeDeps(c, { log: undefined }));
-    const output = allLogged(spies, []);
+    stdout.mockRestore();
+    const output = allLogged(spies, written);
     expect(output).toContain("generate-scene");
     expect(output).not.toContain(SECRET);
     expect(output).not.toContain("Quentin");

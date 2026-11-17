@@ -79,10 +79,13 @@ apps/web/
     │   ├── components/         Button, IconButton, Panel, Card, Overlay, Heading, Text, Kbd,
     │   │                       Toggle, Toast, Tooltip, ScreenShell, Hud, VisuallyHidden
     │   ├── icons/              One SVG React component per icon
+    │   ├── fonts/              Self-hosted woff2 (latin subset) + OFL.txt. No font CDN.
     │   └── index.ts            Public exports. Features import ONLY from here.
     ├── world/
-    │   └── core/               SHARED. SceneCanvas, asset-registry.ts, RoomLoader, CharacterFigure,
-    │                           EffectsBudget, materials.ts, use-calm-mode.ts, index.ts
+    │   └── core/               SHARED. SceneCanvas (+ SceneContent), asset-registry.ts, Asset,
+    │                           placeholder-assets.tsx, poses.ts, RoomLoader, CharacterFigure,
+    │                           EffectsBudget (+ effects-budget.ts), materials.ts, use-calm-mode.ts,
+    │                           index.ts
     ├── engine/                 Pure TypeScript. No React, no Three.js, no DOM, no fetch.
     │   ├── scene-loader.ts     SHARED
     │   ├── perception.ts       A
@@ -146,9 +149,8 @@ Art direction: **"Haunted Still Life"**. Elegant, still, candle-lit, misty. Neve
   --panel-blur: blur(8px);
 
   /* Layers (z-index). Use these names only. */
-  --z-canvas: 0; --z-ghost-text-fallback: 10; --z-screen: 15; --z-hud: 20;
+  --z-canvas: 0; --z-ghost-text-fallback: 10; --z-hud: 20; --z-screen: 30;
   --z-overlay: 40; --z-toast: 50; --z-tutorial: 60;
-  /* Screens sit under the HUD so mute/calm stay visible; overlays (Grimoire) cover it. */
 
   /* Motion */
   --dur-hover: 250ms; --dur-ui: 300ms; --dur-crossfade: 600ms; --dur-shatter: 800ms;
@@ -260,9 +262,9 @@ export function EvidenceList({ onSelect }: EvidenceListProps) {
 
 ## 6. 3D rules
 
-- There is **one** `<SceneCanvas>` (in `world/core`) mounted by `App.tsx`. Features add 3D children through it; they never create their own `<Canvas>`.
-- Load models only via `asset-registry.ts` keys (`useAsset("mannequin-f-coat")`). Never hardcode `/models/...` paths in a feature.
-- Postprocessing effects register with `EffectsBudget` (`useEffectSlot("fog", priority)`). At most 4 active; priority fog > focus > ghost text > emotion grade.
+- There is **one** `<SceneCanvas>` (in `world/core`) mounted by `App.tsx`. Features add 3D children through it with `<SceneContent>…</SceneContent>`; they never create their own `<Canvas>`.
+- Load models only via `asset-registry.ts` keys (`<Asset assetKey="mannequin-f-coat" />` or `useAsset(key)`). Never hardcode `/models/...` paths in a feature. Unknown keys render a curse-coloured fallback box and warn once.
+- Postprocessing effects register with `EffectsBudget`: `useEffectSlot(id, priority, element)`, where `priority` is `"fog" | "focus" | "ghost-text" | "emotion-grade" | "other"`. At most 4 active; priority fog > focus > ghost text > emotion grade > other. Pass a memoised `element`.
 - Materials and shader colours come from `world/core/materials.ts`, which reads the same hex values as `tokens.css`.
 - **Rendering reads `PerceptionLayers` only.** Never read `character.belief` or `evidence.visibleTo` from rendering code. (Leak rule. A Kiro hook checks this.)
 - Fog hides, it does not delete: never unmount objects that are in a blind spot.

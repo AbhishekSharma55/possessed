@@ -1,10 +1,37 @@
-// Public API of the shared 3D core. Features import ONLY from here.
-export { SceneCanvas, type SceneCanvasProps } from "./SceneCanvas";
-export { RoomLoader, type RoomLoaderProps } from "./RoomLoader";
-export { PropMesh, type PropLook, type PropMeshProps } from "./PropMesh";
-export { CharacterFigure, type CharacterFigureProps } from "./CharacterFigure";
-export { CameraRig, type CameraRigProps, type CameraTarget } from "./CameraRig";
-export { EffectsBudgetProvider, useEffectSlot, activeEffects, EFFECT_PRIORITY, MAX_ACTIVE_EFFECTS } from "./EffectsBudget";
-export { useAsset, assetFor, mannequinColour, isSittingPose, type PropAsset } from "./asset-registry";
-export { useCalmMode } from "./use-calm-mode";
-export { palette, emotionTint, roomColours } from "./materials";
+/**
+ * Public API of the 3D core. SHARED (label `ui-kit`, both approve).
+ * Features import ONLY from "@/world/core" (AGENTS.md §3, §6).
+ */
+export { Asset, useAsset } from "./Asset";
+export {
+  FALLBACK_ASSET,
+  listAssetKeys,
+  resolveAsset,
+  type AssetCategory,
+  type AssetEntry,
+  type AssetKey,
+  type AssetKeyList,
+  type ResolvedAsset,
+} from "./asset-registry";
+export { CharacterFigure } from "./CharacterFigure";
+export {
+  allocateEffectSlots,
+  EFFECT_PRIORITIES,
+  MAX_ACTIVE_EFFECTS,
+  type EffectPriority,
+  type EffectSlotRequest,
+} from "./effects-budget";
+export { useEffectsBudgetStatus, useEffectSlot, type EffectsBudgetStatus } from "./EffectsBudget";
+export {
+  emotionTints,
+  materials,
+  mix,
+  palette,
+  paletteColor,
+  type EmotionTintName,
+  type PaletteName,
+} from "./materials";
+export { poses, resolvePose, type Pose, type PoseKey, type Vec3 } from "./poses";
+export { RoomLoader } from "./RoomLoader";
+export { SceneCanvas, SceneContent } from "./SceneCanvas";
+export { useCalmMode, usePrefersReducedMotion } from "./use-calm-mode";

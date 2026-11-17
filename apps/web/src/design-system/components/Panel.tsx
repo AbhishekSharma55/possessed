@@ -1,13 +1,28 @@
-import type { HTMLAttributes } from "react";
-import { cx } from "../cx";
+import type { HTMLAttributes, ReactNode } from "react";
+import { cx } from "./cx";
 import styles from "./Panel.module.css";
 
-export type PanelProps = HTMLAttributes<HTMLDivElement> & {
-  /** `compact` uses less padding, for HUD lines. */
-  density?: "comfortable" | "compact";
+type PanelProps = Omit<HTMLAttributes<HTMLElement>, "className" | "style"> & {
+  children: ReactNode;
+  as?: "div" | "section" | "aside";
+  padding?: "sm" | "md" | "lg";
+  className?: string;
 };
 
-/** Any boxed surface. Text over the 3D canvas always sits on a Panel. */
-export function Panel({ density = "comfortable", className, ...rest }: PanelProps) {
-  return <div className={cx(styles.panel, density === "compact" && styles.compact, className)} {...rest} />;
+/**
+ * Translucent, blurred surface. Any text over the 3D canvas sits on a Panel
+ * (readable-first rule, AGENTS.md §4.2).
+ */
+export function Panel({
+  children,
+  as: Tag = "div",
+  padding = "md",
+  className,
+  ...rest
+}: PanelProps) {
+  return (
+    <Tag className={cx(styles.panel, styles[padding], className)} {...rest}>
+      {children}
+    </Tag>
+  );
 }

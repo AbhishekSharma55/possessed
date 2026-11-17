@@ -1,5 +1,5 @@
 // Shown instead of a scene when the story touches something painful (Req 2.1). Calm, no game styling.
-import { Button, Panel, Stack, Text } from "@/design-system";
+import { Button, Panel, Text } from "@/design-system";
 import { copy } from "../copy";
 import type { SupportResource } from "../hooks/use-generate-scene";
 import styles from "./SupportScreen.module.css";
@@ -13,7 +13,7 @@ type SupportScreenProps = {
 export function SupportScreen({ message, resources, onBack }: SupportScreenProps) {
   return (
     <Panel role="region" aria-live="polite">
-      <Stack gap={4}>
+      <div className={styles.stack}>
         <Text size="lg">{message}</Text>
         <ul className={styles.list}>
           {resources.map((resource) => (
@@ -29,7 +29,7 @@ export function SupportScreen({ message, resources, onBack }: SupportScreenProps
             {copy.supportBack}
           </Button>
         </div>
-      </Stack>
+      </div>
     </Panel>
   );
 }

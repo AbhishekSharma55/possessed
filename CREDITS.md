@@ -2,7 +2,7 @@
 
 Third-party assets and libraries used by POSSESSED, with their licenses. Add every new asset here in the same pull request that adds it.
 
-## Fonts (loaded from Google Fonts)
+## Fonts (self-hosted in `apps/web/src/design-system/fonts/`, see `OFL.txt` there)
 
 | Font | Use | License |
 |---|---|---|

@@ -1,10 +1,11 @@
 // Keyboard and screen-reader path to inspection: one button per glowing object.
 // Lists objects (not evidence titles), so the clue itself is only revealed by inspecting.
-import { Button, HudSlot, Panel, Stack, Text } from "@/design-system";
+import { Button, HudSlot, Panel, Text } from "@/design-system";
 import { selectMode, selectPerception, selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { copy } from "./copy";
 import { useInspect } from "./hooks/use-inspect";
+import styles from "./InspectHud.module.css";
 
 export function InspectHud() {
   const mode = useGameStore(selectMode);
@@ -19,12 +20,12 @@ export function InspectHud() {
 
   return (
     <HudSlot name="bottomCenter">
-      <Panel density="compact">
-        <Stack gap={2}>
+      <Panel padding="sm">
+        <div className={styles.stack}>
           <Text size="sm" tone="muted">
             {copy.heading}
           </Text>
-          <Stack gap={2} direction="row" wrap>
+          <div className={styles.row}>
             {objectIds.map((objectId) => {
               const label = scene.objects.find((o) => o.id === objectId)?.label ?? objectId;
               return (
@@ -33,8 +34,8 @@ export function InspectHud() {
                 </Button>
               );
             })}
-          </Stack>
-        </Stack>
+          </div>
+        </div>
       </Panel>
     </HudSlot>
   );

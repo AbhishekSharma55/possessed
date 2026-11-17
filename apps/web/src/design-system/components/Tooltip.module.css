@@ -1,0 +1,39 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip {
+  position: absolute;
+  left: 50%;
+  /* Tooltips float above every other layer they appear in. */
+  z-index: var(--z-toast);
+  width: max-content;
+  max-width: 240px;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-faint);
+  border-radius: var(--radius-sm);
+  background: var(--void-raised);
+  color: var(--bone);
+  font-size: var(--text-sm);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition:
+    opacity var(--dur-hover) var(--ease-out),
+    visibility var(--dur-hover) var(--ease-out);
+}
+
+.tooltip[data-placement="top"] {
+  bottom: calc(100% + var(--space-2));
+}
+
+.tooltip[data-placement="bottom"] {
+  top: calc(100% + var(--space-2));
+}
+
+.tooltip[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+}

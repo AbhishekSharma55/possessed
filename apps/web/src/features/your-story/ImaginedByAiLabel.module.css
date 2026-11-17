@@ -1,0 +1,5 @@
+.label {
+  margin: 0;
+  color: var(--ecto);
+  font-size: var(--text-sm);
+}

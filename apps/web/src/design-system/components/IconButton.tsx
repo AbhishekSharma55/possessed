@@ -1,17 +1,22 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { cx } from "../cx";
+import { cx } from "./cx";
 import styles from "./IconButton.module.css";
 
-export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
-  /** Accessible name. Required because the button shows only an icon. */
+type IconButtonProps = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "className" | "style" | "children" | "aria-label"
+> & {
+  /** Required accessible name, e.g. "Mute sound". Becomes `aria-label`. */
   label: string;
+  /** An icon from `design-system/icons`. */
   icon: ReactNode;
-  /** Shows a short text next to the icon (for example a count). */
-  badge?: ReactNode;
+  variant?: "ghost" | "secondary";
+  /** For toggles like mute: sets `aria-pressed`. */
+  pressed?: boolean;
 };
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { label, icon, badge, className, type = "button", ...rest },
+  { label, icon, variant = "ghost", pressed, type = "button", ...rest },
   ref,
 ) {
   return (
@@ -19,12 +24,11 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       ref={ref}
       type={type}
       aria-label={label}
-      title={label}
-      className={cx(styles.iconButton, className)}
+      aria-pressed={pressed}
+      className={cx(styles.iconButton, styles[variant])}
       {...rest}
     >
       {icon}
-      {badge !== undefined && <span className={styles.badge}>{badge}</span>}
     </button>
   );
 });

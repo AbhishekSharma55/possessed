@@ -1,16 +1,21 @@
-// mode → full-screen component. Ghost and possessed modes show the world with HUD only (null).
-// Each feature registers its screen here with one line (AGENTS.md §7).
 import type { ComponentType } from "react";
 import { CurseLiftedScreen, ReflectionScreen } from "@/features/curse-lifted";
+import { GhostViewScreen } from "@/features/ghost-view";
 import { GrimoireScreen } from "@/features/grimoire";
+import { TitleScreen } from "@/features/title";
 import { YourStoryInputScreen } from "@/features/your-story";
 import type { Mode } from "@/state/slices/scene-slice";
 
-export const screens: Record<Mode, ComponentType | null> = {
-  // TODO(A): register the title screen (F8) here.
-  title: null,
-  ghost: null,
-  possessed: null,
+export type { Mode };
+
+/**
+ * mode → screen component. Each feature registers its screen here with one line.
+ * Modes without a screen render nothing on top of the canvas.
+ */
+export const screens: Record<Mode, ComponentType | undefined> = {
+  title: TitleScreen,
+  ghost: GhostViewScreen,
+  possessed: undefined, // TODO(A3): possession screen
   grimoire: GrimoireScreen,
   "curse-lifted": CurseLiftedScreen,
   reflection: ReflectionScreen,

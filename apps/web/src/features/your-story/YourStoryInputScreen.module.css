@@ -1,4 +1,17 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.accent {
+  margin: 0;
+  color: var(--ecto);
+  font-size: var(--text-md);
+}
+
 .loading {
+  margin: 0;
   font-family: var(--font-ghost);
   font-size: var(--text-xl);
   color: var(--ecto);

@@ -1,70 +1,125 @@
-// At most 4 perception effects at once; priority fog > focus > ghost text > emotion grade (AGENTS.md §6).
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { EffectComposer } from "@react-three/postprocessing";
+import {
+  createContext,
+  Fragment,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+import {
+  allocateEffectSlots,
+  MAX_ACTIVE_EFFECTS,
+  type EffectPriority,
+  type EffectSlotRequest,
+} from "./effects-budget";
 
-export const MAX_ACTIVE_EFFECTS = 4;
+type EffectRequest = EffectSlotRequest & { element: ReactElement };
 
-/** Lower number = higher priority. */
-export const EFFECT_PRIORITY = {
-  fog: 0,
-  focus: 1,
-  ghostText: 2,
-  emotionGrade: 3,
-  inspectOutline: 4,
-  shatter: 5,
-} as const;
-
-type Request = { name: string; priority: number };
-
-type Budget = {
-  requests: Request[];
-  add: (request: Request) => void;
-  remove: (name: string) => void;
+type EffectsApi = {
+  register: (id: string, priority: EffectPriority, element: ReactElement) => void;
+  unregister: (id: string) => void;
 };
 
-const BudgetContext = createContext<Budget | null>(null);
+export type EffectsBudgetStatus = {
+  /** Every registered effect id, in registration order. */
+  registered: string[];
+  /** Ids that currently have a slot, in render order. */
+  active: string[];
+};
 
-export function EffectsBudgetProvider({ children }: { children: ReactNode }) {
-  const [requests, setRequests] = useState<Request[]>([]);
-  // Stable callbacks: consumers list them as effect dependencies.
-  const add = useCallback(
-    (request: Request) =>
-      setRequests((current) => (current.some((r) => r.name === request.name) ? current : [...current, request])),
-    [],
-  );
-  const remove = useCallback(
-    (name: string) =>
-      setRequests((current) => (current.some((r) => r.name === name) ? current.filter((r) => r.name !== name) : current)),
-    [],
-  );
-  const value = useMemo<Budget>(() => ({ requests, add, remove }), [requests, add, remove]);
-  return <BudgetContext.Provider value={value}>{children}</BudgetContext.Provider>;
-}
+// Split contexts: effect owners only use the stable API, so they never
+// re-render when another effect registers.
+const ApiContext = createContext<EffectsApi | null>(null);
+const RequestsContext = createContext<readonly EffectRequest[]>([]);
 
-/** Pure ranking: which effect names are active for a set of requests. */
-export function activeEffects(requests: readonly Request[]): Set<string> {
-  return new Set(
-    [...requests]
-      .sort((a, b) => a.priority - b.priority || a.name.localeCompare(b.name))
-      .slice(0, MAX_ACTIVE_EFFECTS)
-      .map((r) => r.name),
+type EffectsBudgetProviderProps = {
+  children: ReactNode;
+};
+
+/** Holds effect registrations. Mounted once by <SceneCanvas>. */
+export function EffectsBudgetProvider({ children }: EffectsBudgetProviderProps) {
+  const [requests, setRequests] = useState<readonly EffectRequest[]>([]);
+  const nextOrder = useRef(0);
+
+  const register = useCallback<EffectsApi["register"]>((id, priority, element) => {
+    setRequests((current) => {
+      const existing = current.find((request) => request.id === id);
+      if (existing) {
+        return current.map((request) =>
+          request.id === id ? { ...request, priority, element } : request,
+        );
+      }
+      nextOrder.current += 1;
+      return [...current, { id, priority, element, order: nextOrder.current }];
+    });
+  }, []);
+
+  const unregister = useCallback<EffectsApi["unregister"]>((id) => {
+    setRequests((current) => current.filter((request) => request.id !== id));
+  }, []);
+
+  const api = useMemo(() => ({ register, unregister }), [register, unregister]);
+
+  return (
+    <ApiContext.Provider value={api}>
+      <RequestsContext.Provider value={requests}>{children}</RequestsContext.Provider>
+    </ApiContext.Provider>
   );
 }
 
 /**
- * Registers an effect while `wanted` is true and returns whether it may render.
- * Without a provider (tests), every effect is allowed.
+ * Registers a postprocessing effect with the budget (AGENTS.md §6). Only the
+ * top 4 by priority render; the rest wait for a free slot. Unregisters on
+ * unmount. `id` must be unique; a second registration with the same id
+ * replaces the first.
+ *
+ *   useEffectSlot("fog", "fog", <FogEffect density={…} />);
  */
-export function useEffectSlot(name: string, priority: number, wanted = true): boolean {
-  const budget = useContext(BudgetContext);
-  const add = budget?.add;
-  const remove = budget?.remove;
+export function useEffectSlot(id: string, priority: EffectPriority, element: ReactElement) {
+  const api = useContext(ApiContext);
+  if (!api) throw new Error("useEffectSlot must be used inside <SceneCanvas>.");
+  const { register, unregister } = api;
 
-  useEffect(() => {
-    if (!wanted || add === undefined || remove === undefined) return;
-    add({ name, priority });
-    return () => remove(name);
-  }, [name, priority, wanted, add, remove]);
+  useLayoutEffect(() => {
+    register(id, priority, element);
+  }, [id, priority, element, register]);
 
-  if (budget === null) return wanted;
-  return wanted && activeEffects(budget.requests).has(name);
+  useLayoutEffect(() => () => unregister(id), [id, unregister]);
+}
+
+/** Which effects are registered and which are active. For dev readouts. */
+export function useEffectsBudgetStatus(): EffectsBudgetStatus {
+  const requests = useContext(RequestsContext);
+  return useMemo(
+    () => ({
+      registered: requests.map((request) => request.id),
+      active: allocateEffectSlots(requests, MAX_ACTIVE_EFFECTS).map((request) => request.id),
+    }),
+    [requests],
+  );
+}
+
+/**
+ * The single <EffectComposer> (rendered by <SceneCanvas> inside the canvas).
+ * With no active effects it renders nothing, so no extra pass runs.
+ */
+export function EffectsBudget() {
+  const requests = useContext(RequestsContext);
+  const active = useMemo(() => allocateEffectSlots(requests, MAX_ACTIVE_EFFECTS), [requests]);
+
+  if (active.length === 0) return null;
+
+  return (
+    // TODO(A7): tune multisampling in the performance pass.
+    <EffectComposer multisampling={4}>
+      {active.map((request) => (
+        <Fragment key={request.id}>{request.element}</Fragment>
+      ))}
+    </EffectComposer>
+  );
 }

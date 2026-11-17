@@ -87,5 +87,6 @@ const server = createServer((req, res) => {
 
 server.listen(PORT, () => {
   const keyStatus = config.apiKey === undefined ? "NOT set (requests will return an error)" : "set";
-  console.info(`scene-ai dev server on http://localhost:${PORT}/api/generate-scene (ANTHROPIC_API_KEY ${keyStatus})`);
+  process.stdout.write(`scene-ai dev server on http://localhost:${PORT}/api/generate-scene (ANTHROPIC_API_KEY ${keyStatus})
+`);
 });

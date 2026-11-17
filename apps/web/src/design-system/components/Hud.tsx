@@ -2,64 +2,95 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { createPortal } from "react-dom";
 import styles from "./Hud.module.css";
 
-export type HudSlotName = "topLeft" | "topRight" | "bottomLeft" | "bottomCenter" | "bottomRight";
+/** The only HUD slots (AGENTS.md §4.4). Features never position themselves freely. */
+export const HUD_SLOTS = [
+  "topLeft",
+  "topRight",
+  "bottomLeft",
+  "bottomCenter",
+  "bottomRight",
+] as const;
 
-const SLOT_NAMES: readonly HudSlotName[] = ["topLeft", "topRight", "bottomLeft", "bottomCenter", "bottomRight"];
+export type HudSlotName = (typeof HUD_SLOTS)[number];
 
-type HudRegistry = {
-  elements: Partial<Record<HudSlotName, HTMLElement>>;
-  register: (name: HudSlotName, element: HTMLElement | null) => void;
+type HudRegions = Partial<Record<HudSlotName, HTMLElement>>;
+
+type HudContextValue = {
+  regions: HudRegions;
+  registerRegion: (name: HudSlotName, element: HTMLElement | null) => void;
 };
 
-const HudContext = createContext<HudRegistry | null>(null);
+const HudContext = createContext<HudContextValue | null>(null);
 
-/** Wrap the app once. <Hud /> renders the regions; <HudSlot /> places content into them. */
-export function HudProvider({ children }: { children: ReactNode }) {
-  const [elements, setElements] = useState<Partial<Record<HudSlotName, HTMLElement>>>({});
-  const register = useCallback((name: HudSlotName, element: HTMLElement | null) => {
-    setElements((current) => {
-      if (element === null) {
-        if (current[name] === undefined) return current;
-        const next = { ...current };
-        delete next[name];
-        return next;
-      }
-      return current[name] === element ? current : { ...current, [name]: element };
+type HudProviderProps = {
+  children: ReactNode;
+};
+
+/** Wraps the app once (in `App.tsx`) so screens and `<Hud>` share slot targets. */
+export function HudProvider({ children }: HudProviderProps) {
+  const [regions, setRegions] = useState<HudRegions>({});
+
+  const registerRegion = useCallback((name: HudSlotName, element: HTMLElement | null) => {
+    setRegions((current) => {
+      if ((current[name] ?? null) === element) return current;
+      const next = { ...current };
+      if (element) next[name] = element;
+      else delete next[name];
+      return next;
     });
   }, []);
-  const value = useMemo(() => ({ elements, register }), [elements, register]);
+
+  const value = useMemo(() => ({ regions, registerRegion }), [regions, registerRegion]);
+
   return <HudContext.Provider value={value}>{children}</HudContext.Provider>;
 }
 
-/** The single HUD layout with named slots (AGENTS.md §4.4). Mounted once by App. */
+function useHudContext(component: string): HudContextValue {
+  const context = useContext(HudContext);
+  if (!context) throw new Error(`<${component}> must be rendered inside <HudProvider>.`);
+  return context;
+}
+
+/**
+ * The single HUD layer on `--z-hud`, mounted once by `App.tsx`. It is
+ * transparent to pointer events except for the content placed in its slots.
+ */
 export function Hud() {
-  const registry = useContext(HudContext);
-  if (registry === null) {
-    throw new Error("<Hud /> must be inside <HudProvider>");
-  }
-  const { register } = registry;
-  // Stable ref callbacks: a new function each render would unregister and re-register forever.
+  const { registerRegion } = useHudContext("Hud");
+  // Stable callback refs: an inline ref would re-register on every render and loop.
   const refs = useMemo(
     () =>
       Object.fromEntries(
-        SLOT_NAMES.map((name) => [name, (el: HTMLElement | null) => register(name, el)]),
-      ) as Record<HudSlotName, (el: HTMLElement | null) => void>,
-    [register],
+        HUD_SLOTS.map((name) => [
+          name,
+          (element: HTMLDivElement | null) => registerRegion(name, element),
+        ]),
+      ) as Record<HudSlotName, (element: HTMLDivElement | null) => void>,
+    [registerRegion],
   );
+
   return (
-    <div className={styles.hud}>
-      {SLOT_NAMES.map((name) => (
-        <div key={name} className={styles[name]} data-hud-slot={name} ref={refs[name]} />
+    <div className={styles.hud} data-testid="hud">
+      {HUD_SLOTS.map((name) => (
+        <div
+          key={name}
+          ref={refs[name]}
+          className={`${styles.region} ${styles[name] ?? ""}`}
+          data-hud-slot={name}
+        />
       ))}
     </div>
   );
 }
 
-export type HudSlotProps = { name: HudSlotName; children: ReactNode };
+type HudSlotProps = {
+  name: HudSlotName;
+  children: ReactNode;
+};
 
-/** Renders children into a named HUD region. Renders nothing if the HUD is not mounted. */
+/** Renders `children` into a named HUD slot: <HudSlot name="bottomRight">…</HudSlot>. */
 export function HudSlot({ name, children }: HudSlotProps) {
-  const registry = useContext(HudContext);
-  const target = registry?.elements[name];
-  return target === undefined ? null : createPortal(children, target);
+  const { regions } = useHudContext("HudSlot");
+  const target = regions[name];
+  return target ? createPortal(children, target) : null;
 }

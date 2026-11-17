@@ -1,0 +1,46 @@
+.shell {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: grid;
+  overflow-y: auto;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+  animation: shell-in var(--dur-crossfade) var(--ease-out) both;
+}
+
+.solid {
+  background: var(--void);
+}
+
+.translucent {
+  background: color-mix(in srgb, var(--void) 80%, transparent);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+}
+
+.start {
+  align-items: start;
+}
+
+.center {
+  align-items: center;
+}
+
+.content {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.narrow {
+  max-width: 560px;
+}
+
+.wide {
+  max-width: 960px;
+}
+
+@keyframes shell-in {
+  from {
+    opacity: 0;
+  }
+}

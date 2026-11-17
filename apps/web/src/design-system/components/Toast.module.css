@@ -1,34 +1,33 @@
-.region {
-  position: fixed;
-  top: var(--space-6);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: var(--z-toast);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  pointer-events: none;
-  width: min(var(--width-narrow), calc(100% - var(--space-8)));
-}
-
 .toast {
-  padding: var(--space-2) var(--space-6);
-  border-radius: var(--radius-full);
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-16);
+  z-index: var(--z-toast);
+  max-width: min(480px, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-faint);
+  border-radius: var(--radius-md);
   background: var(--panel-bg);
   backdrop-filter: var(--panel-blur);
-  border: var(--border-width) solid color-mix(in srgb, var(--candle) 50%, transparent);
-  box-shadow: var(--glow-candle);
-  animation: rise var(--dur-ui) var(--ease-out);
+  -webkit-backdrop-filter: var(--panel-blur);
+  color: var(--bone);
+  font-size: var(--text-md);
+  transform: translateX(-50%);
+  animation: toast-in var(--dur-ui) var(--ease-out) both;
 }
 
-@keyframes rise {
+.default {
+  border-color: color-mix(in srgb, var(--ecto) 45%, transparent);
+}
+
+.curse {
+  border-color: var(--curse);
+}
+
+/* --motion-distance is 0 in calm mode, so this becomes a pure fade. */
+@keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(var(--space-2));
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, var(--motion-distance));
   }
 }

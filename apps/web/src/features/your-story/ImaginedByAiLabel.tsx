@@ -1,8 +1,9 @@
 // "Possible perspectives, imagined by AI" on every generated scene (Req 4.2).
-import { HudSlot, Panel, Text } from "@/design-system";
+import { HudSlot, Panel } from "@/design-system";
 import { selectMode, selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { copy } from "./copy";
+import styles from "./ImaginedByAiLabel.module.css";
 
 export function ImaginedByAiLabel() {
   const scene = useGameStore(selectScene);
@@ -12,10 +13,8 @@ export function ImaginedByAiLabel() {
   }
   return (
     <HudSlot name="topLeft">
-      <Panel density="compact">
-        <Text size="sm" tone="accent">
-          {copy.aiLabel}
-        </Text>
+      <Panel padding="sm">
+        <p className={styles.label}>{copy.aiLabel}</p>
       </Panel>
     </HudSlot>
   );

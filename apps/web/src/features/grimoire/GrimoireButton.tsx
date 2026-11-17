@@ -1,9 +1,10 @@
 // HUD entry to the Grimoire with the evidence count, plus the idle hint while exploring.
-import { BookIcon, Button, HudSlot, IconButton, Panel, Stack, Text } from "@/design-system";
+import { BookIcon, Button, HudSlot, Panel, Text } from "@/design-system";
 import { selectCollectedEvidenceIds, selectMode } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { copy } from "./copy";
 import { useIdleHint } from "./hooks/use-idle-hint";
+import styles from "./GrimoireButton.module.css";
 
 export function GrimoireButton() {
   const mode = useGameStore(selectMode);
@@ -16,22 +17,22 @@ export function GrimoireButton() {
   return (
     <HudSlot name="bottomRight">
       {hint !== null && (
-        <Panel density="compact" role="status">
-          <Stack gap={2}>
-            <Text tone="accent">{hint.text}</Text>
+        <Panel padding="sm" role="status">
+          <div className={styles.hint}>
+            <Text>{hint.text}</Text>
             <Button variant="ghost" onClick={hint.dismiss}>
               {copy.dismissHint}
             </Button>
-          </Stack>
+          </div>
         </Panel>
       )}
-      <IconButton
-        label={copy.open}
-        aria-keyshortcuts="G"
-        icon={<BookIcon />}
-        badge={copy.evidenceCount(count)}
-        onClick={() => setMode("grimoire")}
-      />
+      <Button onClick={() => setMode("grimoire")} aria-keyshortcuts="G" aria-label={copy.open}>
+        <BookIcon />
+        {copy.title}
+        <Text as="span" tone="muted" size="sm">
+          {copy.evidenceCount(count)}
+        </Text>
+      </Button>
     </HudSlot>
   );
 }

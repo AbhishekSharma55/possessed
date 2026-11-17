@@ -1,0 +1,83 @@
+.screen {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sectionHeading {
+  margin-bottom: var(--space-4);
+}
+
+.swatches,
+.list {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.swatches {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.swatch {
+  display: grid;
+  grid-template-rows: 48px auto;
+  overflow: hidden;
+  border: var(--border-faint);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.swatch::before {
+  content: "";
+  background: var(--swatch);
+}
+
+.swatch code {
+  padding: var(--space-2);
+}
+
+.fontSample {
+  font-family: var(--sample-font);
+  font-size: var(--text-xl);
+}
+
+.space {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.spaceBar {
+  display: block;
+  width: var(--bar);
+  height: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--ecto);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.panelDemo {
+  margin-bottom: var(--space-4);
+}

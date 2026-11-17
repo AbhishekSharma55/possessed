@@ -1,13 +1,15 @@
 // After 90 s without progress, offer a hint (evidence-and-curse Req 4.1). Any progress resets it.
 import { useEffect, useState } from "react";
-import { motion } from "@/design-system";
 import { selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { hintText } from "./use-hint-text";
 
+/** Idle time before a hint is offered (evidence-and-curse Req 4.1). */
+export const IDLE_HINT_MS = 90_000;
+
 export type IdleHint = { text: string; dismiss: () => void } | null;
 
-export function useIdleHint(delayMs: number = motion.idleHint, now: () => number = Date.now): IdleHint {
+export function useIdleHint(delayMs: number = IDLE_HINT_MS, now: () => number = Date.now): IdleHint {
   const scene = useGameStore(selectScene);
   const lastProgressAt = useGameStore((s) => s.lastProgressAt);
   const requestHint = useGameStore((s) => s.requestHint);

@@ -20,7 +20,7 @@ export type Deps = {
   claude: ClaudeClient;
   now: () => number;
   rateLimiter: RateLimiter;
-  /** Receives one JSON line per request. Defaults to console.info. Never contains user text. */
+  /** Receives one JSON line per request. Defaults to stdout. Never contains user text. */
   log?: (line: string) => void;
 };
 
@@ -79,7 +79,8 @@ type Outcome =
 
 export async function handleGenerateScene(body: unknown, ctx: RequestContext, deps: Deps): Promise<Response> {
   const started = deps.now();
-  const log = deps.log ?? ((line: string) => console.info(line));
+  const log = deps.log ?? ((line: string) => void process.stdout.write(`${line}
+`));
   let descriptionLength = 0;
   let peopleCount = 0;
   let attempts = 0;

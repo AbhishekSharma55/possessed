@@ -15,9 +15,15 @@ try {
   // No .env file: rely on the real environment.
 }
 
+/** CLI output. Plain stdout, so the lint rule against console logging stays strict elsewhere. */
+function print(text: string): void {
+  process.stdout.write(`${text}
+`);
+}
+
 const config = readConfig(process.env);
 if (config.apiKey === undefined) {
-  console.info(
+  print(
     [
       "ANTHROPIC_API_KEY is not set, so the evaluation was skipped.",
       "To run it: copy services/scene-ai/.env.example to services/scene-ai/.env, add your key,",
@@ -75,7 +81,7 @@ for (const prompt of prompts) {
   const body: unknown = await response.json();
   const got = typeof body === "object" && body !== null && "type" in body ? String(body.type) : "unknown";
   rows.push({ id: prompt.id, expect: prompt.expect, got, attempts, ms, pass: got === prompt.expect });
-  console.info(`${prompt.id}: expected ${prompt.expect}, got ${got}, attempts ${attempts}, ${ms} ms`);
+  print(`${prompt.id}: expected ${prompt.expect}, got ${got}, attempts ${attempts}, ${ms} ms`);
 }
 
 const sceneRows = rows.filter((r) => r.expect === "scene");
@@ -107,4 +113,4 @@ const lines = [
 ];
 
 writeFileSync(fileURLToPath(new URL("../eval-results.md", import.meta.url)), lines.join("\n"));
-console.info(`Valid rate ${(validRate * 100).toFixed(0)}%, support ${supportOk}/${supportRows.length}, p90 ${(p90 / 1000).toFixed(1)} s. Wrote eval-results.md`);
+print(`Valid rate ${(validRate * 100).toFixed(0)}%, support ${supportOk}/${supportRows.length}, p90 ${(p90 / 1000).toFixed(1)} s. Wrote eval-results.md`);

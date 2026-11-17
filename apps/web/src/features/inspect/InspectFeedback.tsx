@@ -1,14 +1,17 @@
 // Announces newly collected evidence with a toast, whether it came from a 3D click or a HUD button.
-import { useEffect, useRef } from "react";
-import { useToast } from "@/design-system";
+import { useEffect, useRef, useState } from "react";
+import { Toast } from "@/design-system";
 import { selectCollectedEvidenceIds, selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { copy } from "./copy";
 
+/** How long a collect toast stays on screen. */
+export const TOAST_MS = 3200;
+
 export function InspectFeedback() {
   const collected = useGameStore(selectCollectedEvidenceIds);
   const scene = useGameStore(selectScene);
-  const toast = useToast();
+  const [message, setMessage] = useState<string | null>(null);
   const seen = useRef<ReadonlySet<string>>(collected);
   const sceneId = useRef(scene?.id);
 
@@ -19,14 +22,18 @@ export function InspectFeedback() {
       seen.current = collected;
       return;
     }
-    for (const id of collected) {
-      if (!seen.current.has(id)) {
-        const title = scene?.evidence.find((e) => e.id === id)?.title ?? id;
-        toast.show(copy.collected(title));
-      }
-    }
+    const added = [...collected].filter((id) => !seen.current.has(id));
     seen.current = collected;
-  }, [collected, scene, toast]);
+    const last = added[added.length - 1];
+    if (last === undefined) return;
+    setMessage(copy.collected(scene?.evidence.find((e) => e.id === last)?.title ?? last));
+  }, [collected, scene]);
 
-  return null;
+  useEffect(() => {
+    if (message === null) return;
+    const timer = window.setTimeout(() => setMessage(null), TOAST_MS);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+
+  return message === null ? null : <Toast>{message}</Toast>;
 }

@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from "react";
-import { Button, Stack, Text } from "@/design-system";
+import { Button, Text } from "@/design-system";
 import { copy } from "../copy";
 import {
   DESCRIPTION_MAX,
@@ -56,7 +56,7 @@ export function StoryForm({ draft, onChange, onSubmit, disabled }: StoryFormProp
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate aria-describedby={showError && error !== null ? errorId : undefined}>
-      <Stack gap={2}>
+      <div className={styles.group}>
         <label htmlFor={descriptionId} className={styles.label}>
           {copy.descriptionLabel}
         </label>
@@ -73,13 +73,13 @@ export function StoryForm({ draft, onChange, onSubmit, disabled }: StoryFormProp
         <Text size="sm" tone="muted" id={counterId}>
           {copy.descriptionHint(draft.description.trim().length, DESCRIPTION_MIN, DESCRIPTION_MAX)}
         </Text>
-      </Stack>
+      </div>
 
       <fieldset className={styles.fieldset} disabled={disabled}>
         <legend className={styles.label}>{copy.peopleLabel}</legend>
-        <Stack gap={2}>
+        <div className={styles.group}>
           {draft.people.map((person, index) => (
-            <Stack direction="row" gap={2} key={index}>
+            <div className={styles.row} key={index}>
               <input
                 className={styles.input}
                 aria-label={copy.personLabel(index + 1)}
@@ -96,20 +96,20 @@ export function StoryForm({ draft, onChange, onSubmit, disabled }: StoryFormProp
                   ×
                 </Button>
               )}
-            </Stack>
+            </div>
           ))}
           {draft.people.length < PEOPLE_MAX && (
             <Button variant="ghost" onClick={() => onChange({ ...draft, people: [...draft.people, ""] })}>
               {copy.addPerson}
             </Button>
           )}
-        </Stack>
+        </div>
       </fieldset>
 
       {showError && error !== null && (
-        <Text id={errorId} role="alert" tone="accent">
+        <p id={errorId} role="alert" className={styles.error}>
           {errorText(error)}
-        </Text>
+        </p>
       )}
 
       <Button type="submit" variant="primary" disabled={disabled}>

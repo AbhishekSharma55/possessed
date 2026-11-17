@@ -1,67 +1,113 @@
-// Maps scene asset keys to renderable assets. There are no .glb models yet, so every key maps to a
-// stylised primitive ("haunted still life" blockout). When Person A adds models, add a `model` path
-// here; features never hardcode /models/... paths (AGENTS.md §6).
-import { palette } from "./materials";
+/**
+ * Asset registry: the only place that knows how an asset key becomes geometry.
+ * SHARED (label `ui-kit`). Features and scene JSON use keys only, never paths
+ * (AGENTS.md §6). Every key starts as a primitive placeholder; swap an entry to
+ * `{ kind: "glb", url }` when the real model lands and callers do not change.
+ *
+ * `listAssetKeys()` is the fixed list the Your Story AI may choose from
+ * (ADR-0004): it must never invent keys outside this file.
+ */
+import type { ReactElement } from "react";
+import type { Material } from "three";
+import { materials } from "./materials";
+import {
+  buildApartmentLiving,
+  buildCandle,
+  buildFallback,
+  buildGiftBox,
+  buildMannequin,
+  buildPhone,
+  type MannequinAccessory,
+} from "./placeholder-assets";
+import { poses, type Pose } from "./poses";
 
-export type PrimitiveShape = "box" | "cylinder" | "sphere" | "cone" | "flat";
+export type AssetCategory = "room" | "model" | "prop";
 
-export type PropAsset = {
-  shape: PrimitiveShape;
-  /** Width, height, depth in metres. For cylinders: diameter, height, diameter. */
-  size: [number, number, number];
-  colour: string;
-  /** Emissive glow, for candles, screens and lanterns. */
-  emissive?: string;
-  /** Lift so the object sits on its position instead of being centred on it. */
-  sitsOnFloor: boolean;
-  /** Path under /models when a real model exists. */
-  model?: string;
+export type BuildOptions = {
+  pose: Pose;
+  /** Override material, e.g. CharacterFigure's per-figure glow material. */
+  material?: Material;
 };
 
-const FALLBACK: PropAsset = { shape: "box", size: [0.4, 0.4, 0.4], colour: palette.mist, sitsOnFloor: false };
+export type AssetEntry =
+  | {
+      kind: "primitive";
+      category: AssetCategory;
+      build: (options: BuildOptions) => ReactElement;
+    }
+  | {
+      kind: "glb";
+      category: AssetCategory;
+      /** Under `public/models/`, e.g. "/models/mannequin-f-coat.glb". */
+      url: string;
+    };
 
-const PROPS: Record<string, PropAsset> = {
-  door: { shape: "box", size: [0.1, 2.1, 0.95], colour: "#4a3a30", sitsOnFloor: true },
-  "kitchen-doorway": { shape: "box", size: [1.1, 2.2, 0.08], colour: "#1c1820", sitsOnFloor: true },
-  window: { shape: "box", size: [1.2, 1, 0.06], colour: "#2d3a48", emissive: "#1d2a38", sitsOnFloor: false },
-  phone: { shape: "box", size: [0.08, 0.15, 0.015], colour: "#111015", emissive: "#5d7fa8", sitsOnFloor: false },
-  laptop: { shape: "box", size: [0.34, 0.02, 0.24], colour: "#55525c", emissive: "#3b4a5c", sitsOnFloor: false },
-  note: { shape: "flat", size: [0.15, 0.002, 0.2], colour: palette.bone, sitsOnFloor: false },
-  "teacher-note": { shape: "flat", size: [0.18, 0.002, 0.24], colour: palette.bone, sitsOnFloor: false },
-  "sticky-note": { shape: "flat", size: [0.08, 0.002, 0.08], colour: "#e8d36a", sitsOnFloor: false },
-  gift: { shape: "box", size: [0.25, 0.2, 0.25], colour: palette.curse, sitsOnFloor: false },
-  coat: { shape: "box", size: [0.4, 0.8, 0.12], colour: "#3b3446", sitsOnFloor: false },
-  shelf: { shape: "box", size: [0.9, 1.6, 0.3], colour: "#4a3a30", sitsOnFloor: true },
-  clock: { shape: "cylinder", size: [0.35, 0.05, 0.35], colour: palette.bone, sitsOnFloor: false },
-  "jack-o-lantern": { shape: "sphere", size: [0.3, 0.26, 0.3], colour: "#d9781f", emissive: palette.candle, sitsOnFloor: false },
-  candle: { shape: "cylinder", size: [0.05, 0.2, 0.05], colour: palette.bone, emissive: palette.candle, sitsOnFloor: false },
-  sofa: { shape: "box", size: [2, 0.8, 0.9], colour: "#45324a", sitsOnFloor: true },
-  table: { shape: "box", size: [1.6, 0.75, 0.9], colour: "#5a4334", sitsOnFloor: true },
-  chair: { shape: "box", size: [0.45, 0.9, 0.45], colour: "#5a4334", sitsOnFloor: true },
-  desk: { shape: "box", size: [1.2, 0.75, 0.6], colour: "#5e5245", sitsOnFloor: true },
-  speaker: { shape: "box", size: [0.25, 0.4, 0.25], colour: "#1c1a20", sitsOnFloor: false },
-  bag: { shape: "box", size: [0.35, 0.4, 0.15], colour: "#3d4a3a", sitsOnFloor: true },
+const mannequin =
+  (scale: number, accessory: MannequinAccessory) =>
+  ({ pose, material }: BuildOptions) =>
+    buildMannequin(pose, material ?? materials.mannequin, { scale, accessory });
+
+const registry = {
+  // Rooms (`setting.roomTemplate`)
+  "apartment-living": { kind: "primitive", category: "room", build: buildApartmentLiving },
+
+  // Mannequins (`character.modelKey`), one per Scene 1 character
+  "mannequin-f-coat": { kind: "primitive", category: "model", build: mannequin(0.97, "coat") },
+  "mannequin-m-phone": { kind: "primitive", category: "model", build: mannequin(1.03, "phone") },
+  "mannequin-f-phone": { kind: "primitive", category: "model", build: mannequin(0.95, "phone") },
+  "mannequin-m-casual": { kind: "primitive", category: "model", build: mannequin(1, "none") },
+
+  // Props (`object.assetKey`)
+  phone: { kind: "primitive", category: "prop", build: buildPhone },
+  "gift-box": { kind: "primitive", category: "prop", build: buildGiftBox },
+  candle: { kind: "primitive", category: "prop", build: buildCandle },
+} as const satisfies Record<string, AssetEntry>;
+
+export type AssetKey = keyof typeof registry;
+
+/** Returned for unknown keys so a typo never crashes the scene. */
+export const FALLBACK_ASSET: AssetEntry = {
+  kind: "primitive",
+  category: "prop",
+  build: buildFallback,
 };
 
-/** The asset for a scene object's `assetKey`. Unknown keys get a neutral placeholder block. */
-export function assetFor(assetKey: string): PropAsset {
-  return PROPS[assetKey] ?? FALLBACK;
+export type ResolvedAsset = {
+  entry: AssetEntry;
+  found: boolean;
+};
+
+const warnedKeys = new Set<string>();
+
+/** Looks up `key`. Unknown keys return the fallback and warn once. Never throws. */
+export function resolveAsset(key: string): ResolvedAsset {
+  if (Object.hasOwn(registry, key)) {
+    return { entry: registry[key as AssetKey], found: true };
+  }
+  if (!warnedKeys.has(key)) {
+    warnedKeys.add(key);
+    console.warn(`[world/core] Unknown asset key "${key}". Rendering the fallback box.`);
+  }
+  return { entry: FALLBACK_ASSET, found: false };
 }
 
-/** Hook form for components (AGENTS.md §6: `useAsset("mannequin-f-coat")`). */
-export function useAsset(assetKey: string): PropAsset {
-  return assetFor(assetKey);
-}
+export type AssetKeyList = {
+  rooms: string[];
+  models: string[];
+  props: string[];
+  poses: string[];
+};
 
-/** Mannequin colours per model key. */
-export function mannequinColour(modelKey: string): string {
-  if (modelKey.includes("coat")) return "#6f6a80";
-  if (modelKey.includes("hoodie")) return "#5f6c78";
-  if (modelKey.includes("student")) return "#7a7366";
-  return "#8a8494";
-}
-
-/** Whether a pose key is a sitting pose. */
-export function isSittingPose(pose: string): boolean {
-  return pose.startsWith("sitting") || pose === "head-down-desk";
+/** Every registered key, grouped. The only keys a scene may use. */
+export function listAssetKeys(): AssetKeyList {
+  const byCategory = (category: AssetCategory) =>
+    Object.entries(registry)
+      .filter(([, entry]) => entry.category === category)
+      .map(([key]) => key);
+  return {
+    rooms: byCategory("room"),
+    models: byCategory("model"),
+    props: byCategory("prop"),
+    poses: Object.keys(poses),
+  };
 }

@@ -1,0 +1,24 @@
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.list div {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.list dt::after {
+  content: ":";
+}
+
+.list dd {
+  margin: 0;
+  color: var(--bone);
+  font-family: var(--font-evidence);
+}
+
+.list dd[data-over-budget="true"] {
+  color: var(--curse);
+}

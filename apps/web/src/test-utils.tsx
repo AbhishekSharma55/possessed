@@ -1,7 +1,8 @@
 // Helpers for component tests: providers, a mounted HUD, and a store started on the mock scene.
 import { render, type RenderResult } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { Hud, HudProvider, ToastProvider } from "@/design-system";
+import { Hud, HudProvider } from "@/design-system";
+import { SceneCanvas } from "@/world/core";
 import mockScene from "../public/scenes/mock-scene.json";
 import { loadScene } from "./engine/scene-loader";
 import { setCompletionStorage, createMemoryStorage } from "./state/completion-storage";
@@ -12,10 +13,8 @@ export const mock = loadScene(mockScene);
 export function renderWithProviders(ui: ReactElement): RenderResult {
   return render(
     <HudProvider>
-      <ToastProvider>
-        <Hud />
-        {ui}
-      </ToastProvider>
+      <SceneCanvas>{ui}</SceneCanvas>
+      <Hud />
     </HudProvider>,
   );
 }

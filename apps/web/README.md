@@ -2,17 +2,11 @@
 
 The POSSESSED frontend: Vite + React + TypeScript + React Three Fiber.
 
-> **Status:** Shared base (design system, `world/core`, Vite app) and Person B's features (inspect, Grimoire, curse lifted + reflection, Your Story) are built. **Person A's features are not built yet** (title, ghost view, possession, perception rendering, audio, character models); see the `TODO(A)` list in `src/app/App.tsx`. Until then the app opens on an empty title screen.
+> **Status:** Week 1 shared base built (S1 scaffold, S2 design system, S3 3D core, S4 art-direction test room). Screens are placeholders until A1/A2. Handoff for Person B: [docs/05-team/week-1-handoff.md](../../docs/05-team/week-1-handoff.md).
+>
+> Dev only: open a Story scene directly with `?scene=<id>` (e.g. `http://localhost:5173/?scene=the-empty-chair`) until the title screen's Begin button is wired (A1).
 
-## Run it
-
-```
-pnpm install
-pnpm --filter @possessed/web dev          # http://localhost:5173
-pnpm --filter @possessed/scene-ai dev     # optional: Your Story mode on :8787 (needs ANTHROPIC_API_KEY in services/scene-ai/.env)
-```
-
-## Planned layout
+## Layout
 
 Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before writing code here.
 
@@ -30,11 +24,15 @@ Exact layout and coding rules: **[AGENTS.md](../../AGENTS.md)**. Read it before 
 
 ## Scripts
 
+Run from the repository root (Node 24, pnpm 11).
+
 | Command | Purpose |
 |---|---|
-| `pnpm dev` | Local dev server |
-| `pnpm build` | Production build |
-| `pnpm test` | Unit tests |
+| `pnpm dev` | Local dev server on `localhost:5173` |
+| `pnpm build` | Typecheck + production build |
+| `pnpm lint` | ESLint (includes the import-boundary rules) |
+| `pnpm typecheck` | TypeScript, strict |
+| `pnpm test` | Vitest, single run |
 | `pnpm e2e` | Playwright smoke test (not set up yet) |
 
 See [docs/04-architecture/architecture.md](../../docs/04-architecture/architecture.md).

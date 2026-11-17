@@ -13,9 +13,9 @@ export const copy = {
   ready: (count: number, belief: string) =>
     `Challenge “${belief}” with ${count} piece${count === 1 ? "" : "s"} of evidence.`,
   exposed: "Exposed",
-  exposedToast: "The belief shatters.",
+  exposedStatus: "The belief shatters.",
   heldBy: (name: string) => `${name} believes`,
-  evidenceCount: (n: number) => `${n}`,
+  evidenceCount: (n: number) => `${n} evidence`,
   hintVisit: (name: string) => `Maybe see this through ${name}'s eyes.`,
   hintFind: (name: string, object: string) => `${name} could look closely at ${object}.`,
   hintTry: "You may have what you need. Try a challenge.",
