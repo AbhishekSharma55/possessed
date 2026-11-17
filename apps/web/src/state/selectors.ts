@@ -63,6 +63,7 @@ export const selectPerception: (state: GameState) => PerceptionLayers | null = m
 
 export const selectPossessedId = (state: GameState) => state.possessedId;
 export const selectHoveredCharacterId = (state: GameState) => state.hoveredCharacterId;
+export const selectTransition = (state: GameState) => state.transition;
 /** The hovered character in ghost view (name and tagline only are public), or null. */
 export const selectHoveredCharacter = (state: GameState) =>
   state.scene?.characters.find((c) => c.id === state.hoveredCharacterId) ?? null;

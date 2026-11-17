@@ -13,6 +13,10 @@ function isTyping(target: EventTarget | null): boolean {
 export function handleGlobalKey(key: string): boolean {
   const state = useGameStore.getState();
   const lower = key.toLowerCase();
+  // Input is frozen while a possession transition plays (design.md timeline).
+  if (state.transition !== null && (lower === "g" || key === "Escape")) {
+    return false;
+  }
 
   if (lower === "g") {
     if (state.mode === "ghost" || state.mode === "possessed") {
@@ -31,7 +35,8 @@ export function handleGlobalKey(key: string): boolean {
       return true;
     }
     if (state.mode === "possessed") {
-      state.leaveBody();
+      // Plays the leave-body transition; the CameraDirector leaves at its peak.
+      state.startLeave();
       return true;
     }
     return false;

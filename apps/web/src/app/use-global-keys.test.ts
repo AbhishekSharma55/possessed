@@ -25,9 +25,20 @@ describe("global keys", () => {
     expect(s().possessedId).toBe("neha");
   });
 
-  it("Esc leaves the body", () => {
+  it("Esc starts the leave-body transition", () => {
     s().requestPossession("dev");
     expect(handleGlobalKey("Escape")).toBe(true);
+    expect(s().transition).toEqual({ kind: "leave", targetId: null });
+    // The CameraDirector leaves the body at the transition's peak.
+    s().leaveBody();
+    s().finishTransition();
+    expect(s().mode).toBe("ghost");
+  });
+
+  it("G and Esc are ignored while a transition plays", () => {
+    s().startPossession("neha");
+    expect(handleGlobalKey("g")).toBe(false);
+    expect(handleGlobalKey("Escape")).toBe(false);
     expect(s().mode).toBe("ghost");
   });
 
