@@ -1,0 +1,75 @@
+.innerThought {
+  color: var(--bone);
+  font-size: var(--text-md);
+  font-style: italic;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  margin: var(--space-1) 0 0;
+  list-style: none;
+}
+
+.caption {
+  color: var(--bone);
+  font-size: var(--text-md);
+}
+
+.caption[data-clarity="muffled"] {
+  color: var(--mist);
+}
+
+/* A half-heard line fades out at the cut edge. Static: nothing flickers. */
+.cutStart,
+.cutEnd {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.cutStart {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 2.5em);
+  mask-image: linear-gradient(to right, transparent, black 2.5em);
+}
+
+.cutEnd {
+  -webkit-mask-image: linear-gradient(to left, transparent, black 2.5em);
+  mask-image: linear-gradient(to left, transparent, black 2.5em);
+}
+
+.cutStart.cutEnd {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2.5em,
+    black calc(100% - 2.5em),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 2.5em,
+    black calc(100% - 2.5em),
+    transparent
+  );
+}
+
+.assumption {
+  color: var(--truth);
+  font-family: var(--font-ghost);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+}
+
+.assumption[data-exposed] {
+  color: var(--mist);
+  text-decoration: line-through;
+  text-decoration-color: var(--truth);
+}
+
+.exposedTag {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}

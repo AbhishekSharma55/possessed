@@ -1,5 +1,6 @@
 import { Hud, HudProvider } from "@/design-system";
 import { SceneStage } from "@/features/ghost-view";
+import { PerceptionLayer } from "@/features/perception";
 import { PossessionHud } from "@/features/possession";
 import { GrimoireButton } from "@/features/grimoire";
 import { InspectFeedback, InspectHud, InspectOutline } from "@/features/inspect";
@@ -26,6 +27,7 @@ export function App() {
         {/* Mode-aware HUD and 3D pieces that live across screens. */}
         <SceneStage />
         <PossessionHud />
+        <PerceptionLayer />
         <InspectOutline />
         <InspectHud />
         <InspectFeedback />

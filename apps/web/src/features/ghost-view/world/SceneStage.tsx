@@ -118,8 +118,8 @@ export function SceneStage() {
       ))}
 
       <FrozenParticles size={dustSize} />
-      {/* TODO(A4): ghost grade in ghost view only; the emotion grade takes over when possessed. */}
-      <GhostGrade />
+      {/* Ghost view only: inside a body the emotion grade (perception) takes over. */}
+      {perception === null ? <GhostGrade /> : null}
       {import.meta.env.DEV ? <PerfProbe /> : null}
     </SceneContent>
   );
