@@ -11,10 +11,12 @@ import { useGameStore } from "@/state/store";
 import { SceneContent, type Vec3 } from "@/world/core";
 import { copy } from "./copy";
 import styles from "./PerceptionLayer.module.css";
-import { EmotionGrade } from "./world/EmotionGrade";
-import { FocusPass } from "./world/FocusPass";
-import { FogShells } from "./world/FogShells";
-import { GhostText } from "./world/GhostText";
+import { lazy, Suspense } from "react";
+
+// Code-split: depth of field and troika text load on the first possession, not at start-up.
+const PerceptionWorld = lazy(() =>
+  import("./world/PerceptionWorld").then((m) => ({ default: m.PerceptionWorld })),
+);
 
 /** A heard line that starts or ends mid-sentence glitches at that edge. */
 function partialEdges(fragment: string): string {
@@ -41,10 +43,9 @@ export function PerceptionLayer() {
   return (
     <>
       <SceneContent>
-        <FogShells objects={scene.objects} blindSpots={layers.blindSpots} />
-        <GhostText assumptions={layers.assumptions} objects={scene.objects} />
-        {focusTarget ? <FocusPass target={focusTarget} /> : null}
-        <EmotionGrade emotion={layers.emotion} />
+        <Suspense fallback={null}>
+          <PerceptionWorld objects={scene.objects} layers={layers} focusTarget={focusTarget} />
+        </Suspense>
       </SceneContent>
 
       {showHud ? (
