@@ -115,8 +115,8 @@ export function EffectsBudget() {
   if (active.length === 0) return null;
 
   return (
-    // TODO(A7): tune multisampling in the performance pass.
-    <EffectComposer multisampling={4}>
+    // No MSAA: 4x cost too much on integrated GPUs at 125%+ scaling (Intel UHD 630, Nov 2026).
+    <EffectComposer multisampling={0}>
       {active.map((request) => (
         <Fragment key={request.id}>{request.element}</Fragment>
       ))}
