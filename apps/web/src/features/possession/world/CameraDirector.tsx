@@ -51,6 +51,9 @@ export function CameraDirector() {
     [scene],
   );
   const run = useRef<Run | null>(null);
+  // Curse-lifted replay: the last framed step, and the calm-mode cut in progress.
+  const railStep = useRef<number | null>(null);
+  const railCut = useRef<{ startMs: number; shot: CameraPose } | null>(null);
   const look = useRef(new Vector3());
   const lookTarget = useMemo(() => new Vector3(), []);
 
@@ -76,7 +79,7 @@ export function CameraDirector() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ghost]);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     const state = useGameStore.getState();
     const now = performance.now();
 
@@ -130,11 +133,27 @@ export function CameraDirector() {
       const shot = railPose(state.scene, state.timelineStep);
       if (!shot) return;
       if (calm) {
-        apply(shot);
+        // Calm mode: no camera moves. Each new shot is a cut hidden by a 0.6 s fade.
+        if (railStep.current !== state.timelineStep) {
+          railStep.current = state.timelineStep;
+          railCut.current = { startMs: now, shot };
+        }
+        const cut = railCut.current;
+        if (cut) {
+          const elapsed = now - cut.startMs;
+          const plan = transitionPlan("dive", true);
+          setVeilOpacity(veilOpacity("dive", true, elapsed));
+          if (elapsed >= plan.peakMs) apply(cut.shot);
+          if (elapsed >= plan.durationMs) {
+            setVeilOpacity(0);
+            railCut.current = null;
+          }
+        }
         return;
       }
+      railStep.current = state.timelineStep;
       // Frame-rate independent smoothing towards the next shot.
-      const t = 1 - Math.exp(-RAIL_SMOOTHING * (1 / 60));
+      const t = 1 - Math.exp(-RAIL_SMOOTHING * Math.min(delta, 0.1));
       const current = currentPose();
       apply({
         position: lerp3(current.position, shot.position, t),
