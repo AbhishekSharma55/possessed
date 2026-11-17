@@ -1,29 +1,31 @@
-// Ghost view HUD. The 3D scene itself is <SceneStage>, mounted once by App.tsx.
-// TODO(A2, Task 4): hover card, first-time hint and Tab cycling polish.
-import {
-  Button,
-  CalmIcon,
-  Heading,
-  HelpIcon,
-  HudSlot,
-  IconButton,
-  Panel,
-  Text,
-  UnmuteIcon,
-} from "@/design-system";
-import { selectHoveredCharacter, selectScene } from "@/state/selectors";
+// Ghost view HUD (F1). The 3D scene itself is <SceneStage>, mounted once by App.tsx.
+//
+// - topLeft: scene title and the frozen moment.
+// - bottomCenter: the hover card for whoever is under the pointer or keyboard focus, and one
+//   button per person (the keyboard and screen-reader path to possession; Tab cycles them).
+// - The first-time hint appears within 3 s until the player has possessed someone (Req 1.3).
+//
+// Ghost view shows names and taglines only, never assumptions or evidence (Req 1.4).
+import { Button, Card, Heading, HudSlot, Panel, Text } from "@/design-system";
+import { selectHasPossessed } from "@/state/slices/settings-slice";
+import { selectHoveredCharacter, selectScene, selectTransition } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { copy } from "./copy";
 import styles from "./GhostViewScreen.module.css";
+import { useFirstTimeHint } from "./hooks/use-first-time-hint";
 import { usePossess } from "./hooks/use-possess";
 
 export function GhostViewScreen() {
   const scene = useGameStore(selectScene);
   const hovered = useGameStore(selectHoveredCharacter);
+  const transition = useGameStore(selectTransition);
+  const hasPossessed = useGameStore(selectHasPossessed);
   const setHovered = useGameStore((s) => s.setHoveredCharacter);
   const possess = usePossess();
+  const showHint = useFirstTimeHint(!hasPossessed);
 
   if (scene === null) return null;
+  const busy = transition !== null;
 
   return (
     <>
@@ -38,24 +40,26 @@ export function GhostViewScreen() {
         </Panel>
       </HudSlot>
 
-      {/* TODO(A1/A6, Task 6): wire mute, calm mode and help. */}
-      <HudSlot name="topRight">
-        <IconButton label={copy.mute} icon={<UnmuteIcon />} variant="secondary" />
-        <IconButton label={copy.calm} icon={<CalmIcon />} variant="secondary" />
-        <IconButton label={copy.help} icon={<HelpIcon />} variant="secondary" />
-      </HudSlot>
-
       <HudSlot name="bottomCenter">
-        <Panel padding="sm">
-          <div className={styles.prompt}>
-            <Text size="sm" tone={hovered ? "default" : "muted"}>
-              {hovered ? copy.hovered(hovered.name, hovered.tagline) : copy.possessHint}
-            </Text>
-            {/* Keyboard and screen-reader path: one button per person. */}
+        <div className={styles.stack}>
+          {hovered ? (
+            <div className={styles.hoverCard} aria-live="polite">
+              <Card variant="character" title={hovered.name}>
+                {hovered.tagline}
+              </Card>
+            </div>
+          ) : showHint ? (
+            <Panel padding="sm" className={styles.hint} role="status">
+              <Text>{copy.possessHint}</Text>
+            </Panel>
+          ) : null}
+
+          <Panel padding="sm">
             <ul className={styles.characters} aria-label={copy.charactersLabel}>
               {scene.characters.map((character) => (
                 <li key={character.id}>
                   <Button
+                    disabled={busy}
                     onClick={() => possess(character.id)}
                     onFocus={() => setHovered(character.id)}
                     onBlur={() => setHovered(null)}
@@ -67,8 +71,8 @@ export function GhostViewScreen() {
                 </li>
               ))}
             </ul>
-          </div>
-        </Panel>
+          </Panel>
+        </div>
       </HudSlot>
     </>
   );

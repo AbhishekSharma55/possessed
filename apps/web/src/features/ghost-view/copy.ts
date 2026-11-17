@@ -5,7 +5,6 @@ export const copy = {
   possessHint: "Click a person to possess them.",
   charactersLabel: "People in the scene",
   possess: (name: string) => `Possess ${name}`,
-  hovered: (name: string, tagline: string) => `${name}. ${tagline}.`,
   devReadoutLabel: "Developer readout",
   devFps: "FPS",
   devDrawCalls: "Draw calls",
