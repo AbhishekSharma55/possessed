@@ -378,6 +378,10 @@ export function buildJackOLantern() {
         <sphereGeometry args={[0.14, 16, 12]} />
       </mesh>
       <Box position={[0, 0.26, 0]} size={[0.025, 0.06, 0.025]} material={materials.wood} />
+      {/* Carved face, frozen mid-flicker: dark cut-outs on the front. */}
+      <Box position={[-0.045, 0.15, 0.12]} size={[0.035, 0.03, 0.01]} material={materials.floor} />
+      <Box position={[0.045, 0.15, 0.12]} size={[0.035, 0.03, 0.01]} material={materials.floor} />
+      <Box position={[0, 0.085, 0.125]} size={[0.09, 0.022, 0.01]} material={materials.floor} />
     </group>
   );
 }
