@@ -82,7 +82,7 @@ function WorldCanvas() {
   return (
     <Canvas
       dpr={[1, 1.5]}
-      camera={{ position: [0, 1.6, 6], fov: 50, near: 0.1, far: 100 }}
+      camera={{ position: [0, 1.6, 6], fov: 50, near: 0.05, far: 100 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       // The canvas is decorative for assistive tech; every interaction has a
       // DOM/keyboard path (AGENTS.md §10).
