@@ -56,10 +56,16 @@ export const selectIsCurseLifted = (state: GameState): boolean =>
 export const selectPerception: (state: GameState) => PerceptionLayers | null = memoizeOnInputs(
   (s) => [s.scene, s.possessedId, s.collectedEvidenceIds, s.exposedAssumptionIds],
   (s) =>
-    s.scene === null || s.possessedId === null ? null : resolvePerception(s.scene, s.possessedId, toProgress(s)),
+    s.scene === null || s.possessedId === null
+      ? null
+      : resolvePerception(s.scene, s.possessedId, toProgress(s)),
 );
 
 export const selectPossessedId = (state: GameState) => state.possessedId;
+export const selectHoveredCharacterId = (state: GameState) => state.hoveredCharacterId;
+/** The hovered character in ghost view (name and tagline only are public), or null. */
+export const selectHoveredCharacter = (state: GameState) =>
+  state.scene?.characters.find((c) => c.id === state.hoveredCharacterId) ?? null;
 export const selectSettings = (state: GameState) => state.settings;
 export const selectTimelineStep = (state: GameState) => state.timelineStep;
 

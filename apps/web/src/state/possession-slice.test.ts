@@ -25,6 +25,13 @@ describe("possession slice", () => {
     expect([...s().visitedCharacterIds]).toEqual(["neha", "dev"]);
   });
 
+  it("tracks the hovered character and clears it on possession", () => {
+    s().setHoveredCharacter("dev");
+    expect(s().hoveredCharacterId).toBe("dev");
+    s().requestPossession("neha");
+    expect(s().hoveredCharacterId).toBeNull();
+  });
+
   it("leaves the body back to ghost view", () => {
     s().requestPossession("neha");
     s().leaveBody();
