@@ -4,8 +4,8 @@ All tasks: **Person A**. UI uses `@/design-system`, 3D uses `@/world/core` (see 
 
 ## Rendering and audio
 - [x] 1. Art direction test room: lighting, frozen particles, ghost-view grade (Req 1.1). Integrated-GPU fps check still pending (task 12).
-- [ ] 2. `CharacterFigure` with hover glow and hover card (Req 1.2). Glow and hover line done; hover card is Task 4.
-- [ ] 3. `GhostCamera` and the first-time hint (Req 1.3). Limited orbit done (`CameraDirector`); first-time hint is Task 4.
+- [x] 2. `CharacterFigure` with hover glow and hover card (Req 1.2). Hover card is a `character` Card in the HUD, shown for pointer hover and keyboard focus.
+- [x] 3. `GhostCamera` and the first-time hint (Req 1.3). Limited orbit in `CameraDirector`; hint after 1.5 s until the first possession, remembered in localStorage.
 - [x] 4. `PossessionTransition` v1: camera path only (Req 2.1, 2.2). 1.8 s dive with the swap at 0.9 s, 1.2 s leave.
 - [ ] 5. Distortion pass and timeline polish (Req 2.1)
 - [x] 6. Calm-mode crossfade alternative (Req 2.3). 0.6 s fade to void, swap at the midpoint.
