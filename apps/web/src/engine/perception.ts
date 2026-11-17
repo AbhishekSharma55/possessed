@@ -3,10 +3,34 @@
 import type { PerceptionLayers, Scene } from "@possessed/scene-schema";
 import type { Progress } from "./progress";
 
-export function resolvePerception(scene: Scene, characterId: string, progress: Progress): PerceptionLayers {
+/**
+ * Which way each character's figure faces, as a yaw in radians around +Y (0 faces +Z).
+ * Derived from where the character was looking (`belief.lookAt`), so ghost view can
+ * turn the mannequins without the renderer ever reading belief data. It reveals only
+ * a head direction, never what the character saw, heard or assumed.
+ */
+export function characterFacing(scene: Scene): Record<string, number> {
+  const facing: Record<string, number> = {};
+  for (const character of scene.characters) {
+    const [x, , z] = character.position;
+    const [lookX, , lookZ] = character.belief.lookAt;
+    const dx = lookX - x;
+    const dz = lookZ - z;
+    facing[character.id] = dx === 0 && dz === 0 ? 0 : Math.atan2(dx, dz);
+  }
+  return facing;
+}
+
+export function resolvePerception(
+  scene: Scene,
+  characterId: string,
+  progress: Progress,
+): PerceptionLayers {
   const character = scene.characters.find((c) => c.id === characterId);
   if (character === undefined) {
-    throw new Error(`resolvePerception: character "${characterId}" does not exist in scene "${scene.id}"`);
+    throw new Error(
+      `resolvePerception: character "${characterId}" does not exist in scene "${scene.id}"`,
+    );
   }
   const { belief } = character;
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import mockScene from "../../public/scenes/mock-scene.json";
 import sceneOne from "../../public/scenes/scene-01-the-empty-chair.json";
 import { collectEvidence } from "./evidence";
-import { resolvePerception } from "./perception";
+import { characterFacing, resolvePerception } from "./perception";
 import { emptyProgress, exposeAssumption } from "./progress";
 import { loadScene } from "./scene-loader";
 
@@ -23,7 +23,9 @@ describe("resolvePerception", () => {
   it("splits saw[] into focus and peripheral, and everything else is a blind spot", () => {
     for (const character of mock.characters) {
       const layers = resolvePerception(mock, character.id, emptyProgress());
-      const high = character.belief.saw.filter((s) => s.attention === "high").map((s) => s.objectId);
+      const high = character.belief.saw
+        .filter((s) => s.attention === "high")
+        .map((s) => s.objectId);
       const low = character.belief.saw.filter((s) => s.attention === "low").map((s) => s.objectId);
       expect(layers.focus).toEqual(high);
       expect(layers.peripheral).toEqual(low);
@@ -54,8 +56,13 @@ describe("resolvePerception", () => {
     for (const scene of [mock, emptyChair]) {
       for (const character of scene.characters) {
         const layers = resolvePerception(scene, character.id, emptyProgress());
-        const expected = scene.evidence.filter((e) => e.visibleTo.includes(character.id)).map((e) => e.id);
-        expect(layers.inspectables.map((i) => i.evidenceId), `${scene.id} › ${character.id}`).toEqual(expected);
+        const expected = scene.evidence
+          .filter((e) => e.visibleTo.includes(character.id))
+          .map((e) => e.id);
+        expect(
+          layers.inspectables.map((i) => i.evidenceId),
+          `${scene.id} › ${character.id}`,
+        ).toEqual(expected);
       }
     }
   });
@@ -69,5 +76,42 @@ describe("resolvePerception", () => {
 
   it("throws for an unknown character", () => {
     expect(() => resolvePerception(mock, "nobody", emptyProgress())).toThrow(/nobody/);
+  });
+});
+
+describe("characterFacing", () => {
+  /** Unit vector the figure faces for a yaw (0 faces +Z). */
+  const direction = (yaw: number) => [Math.sin(yaw), Math.cos(yaw)] as const;
+
+  it("returns a yaw for every character", () => {
+    expect(Object.keys(characterFacing(emptyChair)).sort()).toEqual(
+      emptyChair.characters.map((c) => c.id).sort(),
+    );
+  });
+
+  it("points each figure at its lookAt on the floor plane", () => {
+    const facing = characterFacing(emptyChair);
+    for (const character of emptyChair.characters) {
+      const yaw = facing[character.id] ?? Number.NaN;
+      const [dirX, dirZ] = direction(yaw);
+      const dx = character.belief.lookAt[0] - character.position[0];
+      const dz = character.belief.lookAt[2] - character.position[2];
+      const length = Math.hypot(dx, dz);
+      expect(dirX).toBeCloseTo(dx / length, 6);
+      expect(dirZ).toBeCloseTo(dz / length, 6);
+    }
+  });
+
+  it("faces Arjun away from the room, towards the kitchen wall", () => {
+    // Arjun stands at z = -2.6 looking at z = -4.2, so he faces -Z (yaw ±π).
+    expect(Math.abs(characterFacing(emptyChair).arjun ?? 0)).toBeCloseTo(Math.PI, 6);
+  });
+
+  it("faces +Z when lookAt is straight above the character", () => {
+    const scene = loadScene(mockScene);
+    const first = scene.characters[0];
+    if (!first) throw new Error("mock scene has no characters");
+    first.belief.lookAt = [first.position[0], 2, first.position[2]];
+    expect(characterFacing(scene)[first.id]).toBe(0);
   });
 });
