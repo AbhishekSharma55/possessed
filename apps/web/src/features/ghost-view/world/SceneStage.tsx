@@ -24,11 +24,10 @@ import {
   type Vec3,
 } from "@/world/core";
 import { usePossess } from "../hooks/use-possess";
-import { ghostCameraPose, objectYaw, propLights, roomBounds } from "../stage-layout";
+import { objectYaw, propLights, roomBounds } from "../stage-layout";
 import { FrozenParticles } from "./FrozenParticles";
 import { GhostGrade } from "./GhostGrade";
 import { PerfProbe } from "./PerfProbe";
-import { PlaceholderCamera } from "./PlaceholderCamera";
 
 /** Characters can be hovered and possessed in these modes. */
 const INTERACTIVE_MODES = new Set(["ghost", "possessed"]);
@@ -52,13 +51,10 @@ export function SceneStage() {
   if (scene === null || mode === "title" || mode === "your-story-input") return null;
 
   const interactive = INTERACTIVE_MODES.has(mode);
-  const camera = ghostCameraPose(scene.setting.roomTemplate);
   const lights = propLights(scene);
 
   return (
     <SceneContent>
-      {/* TODO(A3): CameraDirector takes over the camera (orbit, viewpoint, rail). */}
-      <PlaceholderCamera position={camera.position} lookAt={camera.lookAt} />
       <fog attach="fog" args={[fogColor, 5, 15]} />
 
       {/* Low, cool ambient plus warm candle light: the only real light sources. */}

@@ -1,7 +1,7 @@
-// The one way ghost view enters a character. Task A3 routes this through the possession
-// transition (dive, then `requestPossession` at the peak); for now it possesses directly.
+// The one way ghost view enters a character: queue the dive. The CameraDirector plays it and
+// possesses at the peak (design.md timeline).
 import { useGameStore } from "@/state/store";
 
 export function usePossess(): (characterId: string) => void {
-  return useGameStore((s) => s.requestPossession);
+  return useGameStore((s) => s.startPossession);
 }

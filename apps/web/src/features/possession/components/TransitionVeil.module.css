@@ -1,0 +1,8 @@
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--void);
+  opacity: 0;
+  pointer-events: none;
+}
