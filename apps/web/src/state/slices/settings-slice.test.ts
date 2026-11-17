@@ -32,3 +32,16 @@ describe("settings slice", () => {
     });
   });
 });
+
+describe("hasPossessed", () => {
+  it("is set once and remembered in localStorage", () => {
+    globalThis.localStorage?.removeItem("possessed:has-possessed");
+    const store = create(createSettingsSlice);
+    expect(store.getState().hasPossessed).toBe(false);
+    store.getState().markPossessed();
+    expect(store.getState().hasPossessed).toBe(true);
+    // A new visit (new store) reads it back.
+    expect(create(createSettingsSlice).getState().hasPossessed).toBe(true);
+    globalThis.localStorage?.removeItem("possessed:has-possessed");
+  });
+});

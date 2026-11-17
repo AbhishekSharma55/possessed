@@ -25,6 +25,12 @@ describe("possession slice", () => {
     expect([...s().visitedCharacterIds]).toEqual(["neha", "dev"]);
   });
 
+  it("remembers that the player has possessed someone", () => {
+    useGameStore.setState({ hasPossessed: false });
+    s().requestPossession("neha");
+    expect(s().hasPossessed).toBe(true);
+  });
+
   it("tracks the hovered character and clears it on possession", () => {
     s().setHoveredCharacter("dev");
     expect(s().hoveredCharacterId).toBe("dev");

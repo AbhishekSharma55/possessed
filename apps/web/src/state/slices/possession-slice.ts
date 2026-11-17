@@ -60,6 +60,7 @@ export const createPossessionSlice: StateCreator<GameState, [], [], PossessionSl
     }
     set({ possessedId: characterId, hoveredCharacterId: null });
     get().markVisited(characterId);
+    get().markPossessed();
     if (mode === "ghost") {
       get().setMode("possessed");
     }
