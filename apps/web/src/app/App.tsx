@@ -2,6 +2,7 @@ import { Hud, HudProvider } from "@/design-system";
 import { SceneStage } from "@/features/ghost-view";
 import { PerceptionLayer } from "@/features/perception";
 import { PossessionHud } from "@/features/possession";
+import { HudControls, OnboardingCard } from "@/features/title";
 import { GrimoireButton } from "@/features/grimoire";
 import { InspectFeedback, InspectHud, InspectOutline } from "@/features/inspect";
 import { ImaginedByAiLabel } from "@/features/your-story";
@@ -28,6 +29,8 @@ export function App() {
         <SceneStage />
         <PossessionHud />
         <PerceptionLayer />
+        <HudControls />
+        <OnboardingCard />
         <InspectOutline />
         <InspectHud />
         <InspectFeedback />

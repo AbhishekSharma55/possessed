@@ -1,0 +1,16 @@
+.card {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  max-width: 360px;
+  border-color: color-mix(in srgb, var(--ecto) 45%, transparent);
+  animation: rise-in var(--dur-ui) var(--ease-out) both;
+}
+
+/* --motion-distance is 0 in calm mode, so this becomes a pure fade. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+}
