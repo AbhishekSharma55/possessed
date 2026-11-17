@@ -75,3 +75,19 @@ export function veilOpacity(kind: TransitionKind, calm: boolean, elapsedMs: numb
   const fall = phase(elapsedMs, peakMs, peakMs + 300);
   return 0.55 * (elapsedMs <= peakMs ? rise : 1 - fall);
 }
+
+/**
+ * Strength (0..1) of the distortion pass: chromatic aberration, radial blur and desaturation.
+ * Dive: rises from 0.6 s to the 0.9 s peak, settles back to 0 by 1.5 s (design.md timeline).
+ * Leave: a weaker pulse around its peak. Calm mode: always 0 (no distortion at all).
+ */
+export function distortionStrength(kind: TransitionKind, calm: boolean, elapsedMs: number): number {
+  if (calm) return 0;
+  const { peakMs } = transitionPlan(kind, false);
+  if (kind === "dive") {
+    if (elapsedMs <= peakMs) return easeInOut(phase(elapsedMs, 600, peakMs));
+    return 1 - easeOut(phase(elapsedMs, peakMs, 1500));
+  }
+  if (elapsedMs <= peakMs) return 0.5 * phase(elapsedMs, peakMs - 250, peakMs);
+  return 0.5 * (1 - phase(elapsedMs, peakMs, peakMs + 350));
+}

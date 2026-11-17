@@ -7,7 +7,7 @@ import { useFrame } from "@react-three/fiber";
 import type { PerceptionLayers, SceneObject } from "@possessed/scene-schema";
 import { useRef } from "react";
 import { MeshBasicMaterial, type Group } from "three";
-import { fontUrls } from "@/design-system";
+import { duration, fontUrls } from "@/design-system";
 import { palette, useCalmMode } from "@/world/core";
 
 /** How high above its anchor the text floats, by anchor height. */
@@ -43,10 +43,32 @@ export function ghostTextScale(distance: number): number {
 }
 const REFERENCE_DISTANCE = 3;
 
+/** Lines mount at the dive's 0.9 s peak; they write in from 1.5 s to 1.8 s (design.md timeline). */
+const WRITE_IN_DELAY_MS = 600;
+const WRITE_IN_MS = 300;
+
+/** 0..1 visibility of a line `sinceMountMs` after it mounted. Calm mode: one crossfade, no delay. */
+export function writeInProgress(sinceMountMs: number, calm: boolean): number {
+  const delay = calm ? 0 : WRITE_IN_DELAY_MS;
+  const length = calm ? duration.crossfade : WRITE_IN_MS;
+  return Math.min(1, Math.max(0, (sinceMountMs - delay) / length));
+}
+
+type TroikaText = { fillOpacity: number; outlineOpacity: number };
+
 function GhostLine({ text, exposed, position, phase, calm }: GhostLineProps) {
   const group = useRef<Group>(null);
+  const textRef = useRef<TroikaText | null>(null);
+  const mountedAt = useRef(performance.now());
+  const fill = exposed ? 0.5 : 0.95;
+  const outline = exposed ? 0.4 : 0.6;
   useFrame(({ clock, camera }) => {
     if (!group.current) return;
+    if (textRef.current) {
+      const shown = writeInProgress(performance.now() - mountedAt.current, calm);
+      textRef.current.fillOpacity = fill * shown;
+      textRef.current.outlineOpacity = outline * shown;
+    }
     const drift = calm ? 0 : Math.sin(clock.elapsedTime * 1.05 + phase) * 0.02;
     // A slow drift: about 2 cm over 6 seconds, far below 3 Hz. Still in calm mode.
     group.current.position.y = position[1] + drift;
@@ -59,6 +81,9 @@ function GhostLine({ text, exposed, position, phase, calm }: GhostLineProps) {
     <group ref={group} position={[position[0], position[1], position[2]]}>
       <Billboard>
         <Text
+          ref={(mesh: unknown) => {
+            textRef.current = (mesh as TroikaText | null) ?? null;
+          }}
           font={fontUrls.ghostText3d}
           fontSize={FONT_SIZE}
           maxWidth={MAX_WIDTH}
@@ -67,10 +92,10 @@ function GhostLine({ text, exposed, position, phase, calm }: GhostLineProps) {
           anchorX="center"
           anchorY="middle"
           color={exposed ? palette.mist : palette.truth}
-          fillOpacity={exposed ? 0.5 : 0.95}
+          fillOpacity={0}
           outlineWidth={0.006}
           outlineColor={exposed ? palette.void : palette.curse}
-          outlineOpacity={exposed ? 0.4 : 0.6}
+          outlineOpacity={0}
           // Ghost text is a thought, not an object: walls and people never hide it.
           material={overlayMaterial}
           renderOrder={10}

@@ -16,8 +16,14 @@ import { selectMode, selectPerception, selectScene, selectTransition } from "@/s
 import { useGameStore } from "@/state/store";
 import { useCalmMode } from "@/world/core";
 import { eyePose, lerp3, railPose, transitionPose, type CameraPose } from "../camera-poses";
-import { transitionPlan, veilOpacity, type TransitionKind } from "../transition-timeline";
+import {
+  distortionStrength,
+  transitionPlan,
+  veilOpacity,
+  type TransitionKind,
+} from "../transition-timeline";
 import { setVeilOpacity } from "../veil";
+import { setDistortion } from "./distortion-effect";
 
 type Run = {
   kind: TransitionKind;
@@ -98,6 +104,7 @@ export function CameraDirector() {
       const plan = transitionPlan(active.kind, active.calm);
       apply(transitionPose(active.kind, active.from, active.to, elapsed, active.calm));
       setVeilOpacity(veilOpacity(active.kind, active.calm, elapsed));
+      setDistortion(distortionStrength(active.kind, active.calm, elapsed));
       if (!active.peaked && elapsed >= plan.peakMs) {
         active.peaked = true;
         if (active.kind === "dive" && active.targetId) state.requestPossession(active.targetId);
@@ -106,6 +113,7 @@ export function CameraDirector() {
       if (elapsed >= plan.durationMs) {
         apply(active.to);
         setVeilOpacity(0);
+        setDistortion(0);
         run.current = null;
         state.finishTransition();
       }

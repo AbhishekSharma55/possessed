@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { cubicBezier, easeInOut, phase, transitionPlan, veilOpacity } from "./transition-timeline";
+import {
+  cubicBezier,
+  distortionStrength,
+  easeInOut,
+  phase,
+  transitionPlan,
+  veilOpacity,
+} from "./transition-timeline";
 
 describe("transitionPlan", () => {
   it("dives in 1.8 s with the peak at 0.9 s", () => {
@@ -80,5 +87,21 @@ describe("veilOpacity", () => {
       }
       expect(changes, `${kind} calm=${calm}`).toBeLessThanOrEqual(2);
     }
+  });
+});
+
+describe("distortionStrength", () => {
+  it("peaks at the dive's 0.9 s peak and is clear before 0.6 s and after 1.5 s", () => {
+    expect(distortionStrength("dive", false, 500)).toBe(0);
+    expect(distortionStrength("dive", false, 900)).toBeCloseTo(1);
+    expect(distortionStrength("dive", false, 1500)).toBeCloseTo(0);
+  });
+
+  it("is a weaker pulse when leaving", () => {
+    expect(distortionStrength("leave", false, 480)).toBeCloseTo(0.5);
+  });
+
+  it("is always 0 in calm mode", () => {
+    for (const t of [0, 300, 600]) expect(distortionStrength("dive", true, t)).toBe(0);
   });
 });

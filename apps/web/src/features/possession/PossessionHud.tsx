@@ -4,22 +4,25 @@
 import { Button, Heading, HudSlot, Kbd, Panel, Text } from "@/design-system";
 import { selectMode, selectPossessedCharacter, selectTransition } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
-import { SceneContent } from "@/world/core";
+import { SceneContent, useCalmMode } from "@/world/core";
 import { TransitionVeil } from "./components/TransitionVeil";
 import { copy } from "./copy";
 import styles from "./PossessionHud.module.css";
 import { CameraDirector } from "./world/CameraDirector";
+import { DistortionPass } from "./world/DistortionPass";
 
 export function PossessionHud() {
   const mode = useGameStore(selectMode);
   const character = useGameStore(selectPossessedCharacter);
   const transition = useGameStore(selectTransition);
   const startLeave = useGameStore((s) => s.startLeave);
+  const calm = useCalmMode();
 
   return (
     <>
       <SceneContent>
         <CameraDirector />
+        {transition !== null && !calm ? <DistortionPass /> : null}
       </SceneContent>
       <TransitionVeil />
 
