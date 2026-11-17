@@ -1,4 +1,5 @@
 import { Hud, HudProvider } from "@/design-system";
+import { SceneStage } from "@/features/ghost-view";
 import { GrimoireButton } from "@/features/grimoire";
 import { InspectFeedback, InspectHud, InspectOutline } from "@/features/inspect";
 import { ImaginedByAiLabel } from "@/features/your-story";
@@ -22,6 +23,7 @@ export function App() {
       <SceneCanvas>
         <div data-mode={mode}>{Screen ? <Screen /> : null}</div>
         {/* Mode-aware HUD and 3D pieces that live across screens. */}
+        <SceneStage />
         <InspectOutline />
         <InspectHud />
         <InspectFeedback />

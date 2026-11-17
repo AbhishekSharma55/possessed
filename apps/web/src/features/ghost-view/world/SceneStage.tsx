@@ -1,0 +1,130 @@
+// The frozen scene, drawn from the loaded scene JSON: room shell, every object, every figure,
+// lights, suspended dust and the ghost grade. Mounted once by App.tsx so it stays in place
+// across ghost view, possession, the Grimoire and the curse-lifted replay.
+//
+// Leak rule: this reads only public layout (positions, asset keys, poses) plus
+// PerceptionLayers. Objects are never unmounted; perception hides them with fog (A4).
+import type { ThreeEvent } from "@react-three/fiber";
+import { useMemo } from "react";
+import { characterFacing } from "@/engine/perception";
+import {
+  selectHoveredCharacterId,
+  selectMode,
+  selectPerception,
+  selectScene,
+} from "@/state/selectors";
+import { useGameStore } from "@/state/store";
+import {
+  Asset,
+  CharacterFigure,
+  RoomLoader,
+  SceneContent,
+  mix,
+  palette,
+  type Vec3,
+} from "@/world/core";
+import { usePossess } from "../hooks/use-possess";
+import { ghostCameraPose, objectYaw, propLights, roomBounds } from "../stage-layout";
+import { FrozenParticles } from "./FrozenParticles";
+import { GhostGrade } from "./GhostGrade";
+import { PerfProbe } from "./PerfProbe";
+import { PlaceholderCamera } from "./PlaceholderCamera";
+
+/** Characters can be hovered and possessed in these modes. */
+const INTERACTIVE_MODES = new Set(["ghost", "possessed"]);
+
+export function SceneStage() {
+  const scene = useGameStore(selectScene);
+  const mode = useGameStore(selectMode);
+  const perception = useGameStore(selectPerception);
+  const hoveredId = useGameStore(selectHoveredCharacterId);
+  const setHovered = useGameStore((s) => s.setHoveredCharacter);
+  const possess = usePossess();
+
+  const facing = useMemo(() => (scene ? characterFacing(scene) : {}), [scene]);
+  const fogColor = useMemo(() => mix("mist", "void", 0.78), []);
+  const roomTemplate = scene?.setting.roomTemplate ?? "";
+  const dustSize = useMemo<Vec3>(() => {
+    const { halfWidth, halfDepth } = roomBounds(roomTemplate);
+    return [halfWidth * 2 - 0.4, 2.6, halfDepth * 2 - 0.4];
+  }, [roomTemplate]);
+
+  if (scene === null || mode === "title" || mode === "your-story-input") return null;
+
+  const interactive = INTERACTIVE_MODES.has(mode);
+  const camera = ghostCameraPose(scene.setting.roomTemplate);
+  const lights = propLights(scene);
+
+  return (
+    <SceneContent>
+      {/* TODO(A3): CameraDirector takes over the camera (orbit, viewpoint, rail). */}
+      <PlaceholderCamera position={camera.position} lookAt={camera.lookAt} />
+      <fog attach="fog" args={[fogColor, 5, 15]} />
+
+      {/* Low, cool ambient plus warm candle light: the only real light sources. */}
+      <ambientLight intensity={0.45} color={palette.mist} />
+      <hemisphereLight args={[palette.mist, palette.void, 0.35]} />
+      {lights.map((light) => (
+        <pointLight
+          key={light.objectId}
+          position={[...light.position]}
+          intensity={4}
+          distance={6}
+          decay={2}
+          color={palette.candle}
+        />
+      ))}
+
+      <RoomLoader roomTemplate={scene.setting.roomTemplate} />
+
+      {scene.objects.map((object) => (
+        <group
+          key={object.id}
+          name={object.id}
+          position={[...object.position]}
+          rotation={[0, objectYaw(object, scene), 0]}
+        >
+          <Asset assetKey={object.assetKey} />
+        </group>
+      ))}
+
+      {scene.characters.map((character) => (
+        // The possessed figure is hidden, not unmounted: the camera is inside its head.
+        <group
+          key={character.id}
+          name={character.id}
+          visible={perception?.characterId !== character.id}
+        >
+          <CharacterFigure
+            modelKey={character.modelKey}
+            pose={character.pose}
+            position={character.position}
+            rotationY={facing[character.id] ?? 0}
+            glow={interactive && hoveredId === character.id}
+            onPointerOver={(event: ThreeEvent<PointerEvent>) => {
+              if (!interactive) return;
+              event.stopPropagation();
+              setHovered(character.id);
+              document.body.style.cursor = "pointer";
+            }}
+            onPointerOut={() => {
+              setHovered(null);
+              document.body.style.cursor = "";
+            }}
+            onClick={(event: ThreeEvent<MouseEvent>) => {
+              if (!interactive || perception?.characterId === character.id) return;
+              event.stopPropagation();
+              document.body.style.cursor = "";
+              possess(character.id);
+            }}
+          />
+        </group>
+      ))}
+
+      <FrozenParticles size={dustSize} />
+      {/* TODO(A4): ghost grade in ghost view only; the emotion grade takes over when possessed. */}
+      <GhostGrade />
+      {import.meta.env.DEV ? <PerfProbe /> : null}
+    </SceneContent>
+  );
+}
