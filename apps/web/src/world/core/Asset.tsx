@@ -3,7 +3,7 @@ import { Suspense, useMemo } from "react";
 import { Mesh, type Material } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { resolveAsset, type ResolvedAsset } from "./asset-registry";
-import { resolvePose } from "./poses";
+import { DEFAULT_POSE, resolvePose } from "./poses";
 
 /** Resolves an asset key (memoised). Unknown keys resolve to the fallback. */
 export function useAsset(key: string): ResolvedAsset {
@@ -18,7 +18,7 @@ type AssetProps = {
 };
 
 /** Renders any registered asset key: primitive placeholder or `.glb`. */
-export function Asset({ assetKey, pose = "standing", material }: AssetProps) {
+export function Asset({ assetKey, pose = DEFAULT_POSE, material }: AssetProps) {
   const { entry } = useAsset(assetKey);
   const resolvedPose = resolvePose(pose);
 

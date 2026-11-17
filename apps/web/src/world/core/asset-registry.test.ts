@@ -1,30 +1,30 @@
 // @vitest-environment node
+import { MODEL_KEYS, OBJECT_ASSET_KEYS, POSES, ROOM_TEMPLATES } from "@possessed/scene-schema";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FALLBACK_ASSET, listAssetKeys, resolveAsset } from "./asset-registry";
-import { poses, resolvePose } from "./poses";
+import { DEFAULT_POSE, poses, resolvePose } from "./poses";
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
 describe("asset registry", () => {
-  it("resolves a registered key to its entry", () => {
-    const { entry, found } = resolveAsset("apartment-living");
-    expect(found).toBe(true);
-    expect(entry).toMatchObject({ kind: "primitive", category: "room" });
-  });
-
-  it("resolves the Scene 1 mannequin keys as models", () => {
-    for (const key of ["mannequin-f-coat", "mannequin-m-phone"]) {
-      expect(resolveAsset(key).entry.category).toBe("model");
+  it.each([
+    ["room", ROOM_TEMPLATES],
+    ["model", MODEL_KEYS],
+    ["prop", OBJECT_ASSET_KEYS],
+  ] as const)("has a %s entry for every key the schema allows", (category, keys) => {
+    for (const key of keys) {
+      const { entry, found } = resolveAsset(key);
+      expect(found, key).toBe(true);
+      expect(entry.category, key).toBe(category);
     }
   });
 
   it("returns the fallback for an unknown key without throwing, and warns once", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     expect(() => resolveAsset("not-a-real-key")).not.toThrow();
-    const result = resolveAsset("not-a-real-key");
-    expect(result).toEqual({ entry: FALLBACK_ASSET, found: false });
+    expect(resolveAsset("not-a-real-key")).toEqual({ entry: FALLBACK_ASSET, found: false });
     expect(warn).toHaveBeenCalledTimes(1);
   });
 
@@ -33,29 +33,30 @@ describe("asset registry", () => {
     expect(resolveAsset("toString").found).toBe(false);
   });
 
-  it("lists every registered key once, grouped by category", () => {
-    const keys = listAssetKeys();
-    expect(keys.rooms).toEqual(["apartment-living"]);
-    expect(keys.models).toEqual(
-      expect.arrayContaining(["mannequin-f-coat", "mannequin-m-phone", "mannequin-f-phone"]),
-    );
-    expect(keys.props).toEqual(expect.arrayContaining(["phone", "gift-box", "candle"]));
-    expect(keys.poses).toEqual(Object.keys(poses));
-
-    const all = [...keys.rooms, ...keys.models, ...keys.props];
-    for (const key of all) expect(resolveAsset(key).found).toBe(true);
-    expect(new Set(all).size).toBe(all.length);
+  it("lists exactly the schema's keys", () => {
+    expect(listAssetKeys()).toEqual({
+      rooms: [...ROOM_TEMPLATES],
+      models: [...MODEL_KEYS],
+      props: [...OBJECT_ASSET_KEYS],
+      poses: [...POSES],
+    });
   });
 });
 
 describe("poses", () => {
-  it("resolves a known pose", () => {
-    expect(resolvePose("seated").seated).toBe(true);
+  it("has a pose for every key the schema allows", () => {
+    expect(Object.keys(poses).sort()).toEqual([...POSES].sort());
   });
 
-  it("falls back to standing for an unknown pose and warns once", () => {
+  it("seats the seated poses", () => {
+    expect(resolvePose("sitting-sofa").seat).toBe("sofa");
+    expect(resolvePose("head-down-desk").seat).toBe("chair");
+    expect(resolvePose("walking-coat-in-hand").seat).toBe("none");
+  });
+
+  it("falls back to standing-idle for an unknown pose and warns once", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    expect(resolvePose("cartwheel")).toBe(poses.standing);
+    expect(resolvePose("cartwheel")).toBe(poses[DEFAULT_POSE]);
     resolvePose("cartwheel");
     expect(warn).toHaveBeenCalledTimes(1);
   });

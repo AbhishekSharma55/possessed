@@ -31,7 +31,17 @@ export {
   type EmotionTintName,
   type PaletteName,
 } from "./materials";
-export { poses, resolvePose, type Pose, type PoseKey, type Vec3 } from "./poses";
+export { ROOM_BOUNDS, type RoomBounds } from "./placeholder-assets";
+export {
+  DEFAULT_POSE,
+  poses,
+  resolvePose,
+  type Accessory,
+  type Pose,
+  type PoseKey,
+  type Seat,
+  type Vec3,
+} from "./poses";
 export { RoomLoader } from "./RoomLoader";
 export { SceneCanvas, SceneContent } from "./SceneCanvas";
 export { useCalmMode, usePrefersReducedMotion } from "./use-calm-mode";

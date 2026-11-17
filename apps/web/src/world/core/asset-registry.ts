@@ -1,27 +1,56 @@
 /**
  * Asset registry: the only place that knows how an asset key becomes geometry.
- * SHARED (label `ui-kit`). Features and scene JSON use keys only, never paths
- * (AGENTS.md §6). Every key starts as a primitive placeholder; swap an entry to
- * `{ kind: "glb", url }` when the real model lands and callers do not change.
+ * SHARED (label `ui-kit`). Features and scene JSON use keys only, never paths (AGENTS.md §6).
  *
- * `listAssetKeys()` is the fixed list the Your Story AI may choose from
- * (ADR-0004): it must never invent keys outside this file.
+ * The keys come from `@possessed/scene-schema` (ROOM_TEMPLATES, MODEL_KEYS,
+ * OBJECT_ASSET_KEYS, POSES): the schema is the single source of truth, and the
+ * `satisfies Record<…>` checks below fail to compile if a schema key has no entry here.
+ * Every key starts as a primitive placeholder; swap an entry to `{ kind: "glb", url }`
+ * when a real model lands and callers do not change.
  */
+import {
+  MODEL_KEYS,
+  OBJECT_ASSET_KEYS,
+  POSES,
+  ROOM_TEMPLATES,
+  type ModelKey,
+  type ObjectAssetKey,
+  type RoomTemplate,
+} from "@possessed/scene-schema";
 import type { ReactElement } from "react";
 import type { Material } from "three";
 import { materials } from "./materials";
 import {
   buildApartmentLiving,
   buildCandle,
+  buildChair,
+  buildClassroom,
+  buildClock,
+  buildCoat,
+  buildDesk,
+  buildDoor,
   buildFallback,
-  buildGiftBox,
+  buildGenericRoom,
+  buildGift,
+  buildJackOLantern,
+  buildKitchenDoorway,
+  buildLaptop,
   buildMannequin,
+  buildNote,
   buildPhone,
-  type MannequinAccessory,
+  buildShelf,
+  buildSofa,
+  buildSpeaker,
+  buildStickyNote,
+  buildTable,
+  type MannequinVariant,
 } from "./placeholder-assets";
-import { poses, type Pose } from "./poses";
+import type { Pose } from "./poses";
 
 export type AssetCategory = "room" | "model" | "prop";
+
+/** Every key the registry knows: the schema's rooms, models and object assets. */
+export type AssetKey = RoomTemplate | ModelKey | ObjectAssetKey;
 
 export type BuildOptions = {
   pose: Pose;
@@ -42,35 +71,63 @@ export type AssetEntry =
       url: string;
     };
 
-const mannequin =
-  (scale: number, accessory: MannequinAccessory) =>
-  ({ pose, material }: BuildOptions) =>
-    buildMannequin(pose, material ?? materials.mannequin, { scale, accessory });
-
-const registry = {
-  // Rooms (`setting.roomTemplate`)
-  "apartment-living": { kind: "primitive", category: "room", build: buildApartmentLiving },
-
-  // Mannequins (`character.modelKey`), one per Scene 1 character
-  "mannequin-f-coat": { kind: "primitive", category: "model", build: mannequin(0.97, "coat") },
-  "mannequin-m-phone": { kind: "primitive", category: "model", build: mannequin(1.03, "phone") },
-  "mannequin-f-phone": { kind: "primitive", category: "model", build: mannequin(0.95, "phone") },
-  "mannequin-m-casual": { kind: "primitive", category: "model", build: mannequin(1, "none") },
-
-  // Props (`object.assetKey`)
-  phone: { kind: "primitive", category: "prop", build: buildPhone },
-  "gift-box": { kind: "primitive", category: "prop", build: buildGiftBox },
-  candle: { kind: "primitive", category: "prop", build: buildCandle },
-} as const satisfies Record<string, AssetEntry>;
-
-export type AssetKey = keyof typeof registry;
-
-/** Returned for unknown keys so a typo never crashes the scene. */
-export const FALLBACK_ASSET: AssetEntry = {
+const room = (build: () => ReactElement): AssetEntry => ({
+  kind: "primitive",
+  category: "room",
+  build,
+});
+const prop = (build: () => ReactElement): AssetEntry => ({
   kind: "primitive",
   category: "prop",
-  build: buildFallback,
-};
+  build,
+});
+const mannequin = (scale: number, variant: MannequinVariant): AssetEntry => ({
+  kind: "primitive",
+  category: "model",
+  build: ({ pose, material }) =>
+    buildMannequin(pose, material ?? materials.mannequin, { scale, variant }),
+});
+
+const rooms = {
+  "generic-room": room(buildGenericRoom),
+  "apartment-living": room(buildApartmentLiving),
+  classroom: room(buildClassroom),
+} satisfies Record<RoomTemplate, AssetEntry>;
+
+const models = {
+  "mannequin-f-coat": mannequin(0.97, "coat"),
+  "mannequin-f-casual": mannequin(0.95, "casual"),
+  "mannequin-f-student": mannequin(0.9, "student"),
+  "mannequin-m-casual": mannequin(1.02, "casual"),
+  "mannequin-m-hoodie": mannequin(1.03, "hoodie"),
+  "mannequin-m-student": mannequin(0.95, "student"),
+} satisfies Record<ModelKey, AssetEntry>;
+
+const props = {
+  door: prop(buildDoor),
+  note: prop(buildNote),
+  phone: prop(buildPhone),
+  coat: prop(buildCoat),
+  gift: prop(buildGift),
+  shelf: prop(buildShelf),
+  "sticky-note": prop(buildStickyNote),
+  clock: prop(buildClock),
+  "jack-o-lantern": prop(buildJackOLantern),
+  candle: prop(buildCandle),
+  sofa: prop(buildSofa),
+  table: prop(buildTable),
+  chair: prop(buildChair),
+  "kitchen-doorway": prop(buildKitchenDoorway),
+  speaker: prop(buildSpeaker),
+  laptop: prop(buildLaptop),
+  desk: prop(buildDesk),
+  "teacher-note": prop(buildNote),
+} satisfies Record<ObjectAssetKey, AssetEntry>;
+
+const registry: Readonly<Record<string, AssetEntry>> = { ...rooms, ...models, ...props };
+
+/** Returned for unknown keys so a typo never crashes the scene. */
+export const FALLBACK_ASSET: AssetEntry = prop(buildFallback);
 
 export type ResolvedAsset = {
   entry: AssetEntry;
@@ -81,9 +138,8 @@ const warnedKeys = new Set<string>();
 
 /** Looks up `key`. Unknown keys return the fallback and warn once. Never throws. */
 export function resolveAsset(key: string): ResolvedAsset {
-  if (Object.hasOwn(registry, key)) {
-    return { entry: registry[key as AssetKey], found: true };
-  }
+  const entry = Object.hasOwn(registry, key) ? registry[key] : undefined;
+  if (entry) return { entry, found: true };
   if (!warnedKeys.has(key)) {
     warnedKeys.add(key);
     console.warn(`[world/core] Unknown asset key "${key}". Rendering the fallback box.`);
@@ -98,16 +154,12 @@ export type AssetKeyList = {
   poses: string[];
 };
 
-/** Every registered key, grouped. The only keys a scene may use. */
+/** Every key a scene may use, grouped. The same lists the schema validates against. */
 export function listAssetKeys(): AssetKeyList {
-  const byCategory = (category: AssetCategory) =>
-    Object.entries(registry)
-      .filter(([, entry]) => entry.category === category)
-      .map(([key]) => key);
   return {
-    rooms: byCategory("room"),
-    models: byCategory("model"),
-    props: byCategory("prop"),
-    poses: Object.keys(poses),
+    rooms: [...ROOM_TEMPLATES],
+    models: [...MODEL_KEYS],
+    props: [...OBJECT_ASSET_KEYS],
+    poses: [...POSES],
   };
 }
