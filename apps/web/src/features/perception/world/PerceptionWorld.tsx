@@ -6,6 +6,7 @@ import { EmotionGrade } from "./EmotionGrade";
 import { FocusPass } from "./FocusPass";
 import { FogShells } from "./FogShells";
 import { GhostText } from "./GhostText";
+import { useFocusQuality } from "./use-focus-quality";
 
 type PerceptionWorldProps = {
   objects: readonly SceneObject[];
@@ -14,11 +15,12 @@ type PerceptionWorldProps = {
 };
 
 export function PerceptionWorld({ objects, layers, focusTarget }: PerceptionWorldProps) {
+  const focusAllowed = useFocusQuality();
   return (
     <>
       <FogShells objects={objects} blindSpots={layers.blindSpots} />
       <GhostText assumptions={layers.assumptions} objects={objects} />
-      {focusTarget ? <FocusPass target={focusTarget} /> : null}
+      {focusTarget && focusAllowed ? <FocusPass target={focusTarget} /> : null}
       <EmotionGrade emotion={layers.emotion} />
     </>
   );
