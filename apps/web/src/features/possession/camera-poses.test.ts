@@ -3,7 +3,14 @@ import { describe, expect, it } from "vitest";
 import sceneOneJson from "../../../public/scenes/scene-01-the-empty-chair.json";
 import { characterViewpoint } from "../../engine/perception";
 import { loadScene } from "../../engine/scene-loader";
-import { divePose, eyePose, leavePose, railPose, type CameraPose } from "./camera-poses";
+import {
+  divePose,
+  EYE_PULLBACK,
+  eyePose,
+  leavePose,
+  railPose,
+  type CameraPose,
+} from "./camera-poses";
 
 const sceneOne = loadScene(sceneOneJson);
 const ghost: CameraPose = { position: [4, 3.4, 6.4], lookAt: [-0.3, 0.8, -0.45] };
@@ -15,9 +22,21 @@ function expectPose(actual: CameraPose, expected: CameraPose) {
 }
 
 describe("eyePose", () => {
-  it("puts the camera at eye height above the character, aimed at lookAt", () => {
-    expect(maya.position).toEqual([1.6, 1.6, 0.9]);
+  it("puts the camera just behind the eyes, aimed at lookAt", () => {
+    const eye = [1.6, 1.6, 0.9] as const;
+    const distance = Math.hypot(...maya.position.map((v, i) => v - (eye[i] ?? 0)));
+    expect(distance).toBeCloseTo(EYE_PULLBACK, 6);
+    // Behind the eyes: further from lookAt than the eyes are.
+    const toLook = (p: readonly number[]) =>
+      Math.hypot(...p.map((v, i) => v - (maya.lookAt[i] ?? 0)));
+    expect(toLook(maya.position)).toBeGreaterThan(toLook(eye));
     expect(maya.lookAt).toEqual([-2, 1.4, -2.6]);
+  });
+
+  it("keeps Arjun's phone further away than the near plane", () => {
+    const arjun = eyePose(characterViewpoint(sceneOne, "arjun"));
+    const phone = sceneOne.objects.find((o) => o.id === "arjun_phone")?.position ?? [0, 0, 0];
+    expect(Math.hypot(...arjun.position.map((v, i) => v - (phone[i] ?? 0)))).toBeGreaterThan(0.3);
   });
 });
 

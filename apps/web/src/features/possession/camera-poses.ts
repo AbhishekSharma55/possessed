@@ -33,10 +33,18 @@ function normalize(a: Vec3): Vec3 {
   return length === 0 ? [0, 0, 1] : scale(a, 1 / length);
 }
 
+/**
+ * How far behind the eyes the camera sits. A held phone is only ~10 cm from the eyes in the
+ * scene data, closer than the camera's near plane; pulling back keeps it in view.
+ */
+export const EYE_PULLBACK = 0.25;
+
 /** The camera inside the character's head: at eye height, aimed where they looked. */
 export function eyePose(viewpoint: PerceptionLayers["viewpoint"]): CameraPose {
   const [x, y, z] = viewpoint.position;
-  return { position: [x, y + viewpoint.eyeHeight, z], lookAt: viewpoint.lookAt };
+  const eye: Vec3 = [x, y + viewpoint.eyeHeight, z];
+  const gaze = normalize(sub(viewpoint.lookAt, eye));
+  return { position: sub(eye, scale(gaze, EYE_PULLBACK)), lookAt: viewpoint.lookAt };
 }
 
 /** How far outside the head the approach stops, and how far behind the eyes the settle starts. */

@@ -34,11 +34,11 @@ export function PossessionHud() {
             </Panel>
           </HudSlot>
           <HudSlot name="bottomCenter">
-            <div className={styles.leave}>
+            <Panel padding="sm" className={styles.leave}>
               <Button onClick={startLeave} disabled={transition !== null}>
                 {copy.leaveBody} <Kbd>Esc</Kbd>
               </Button>
-            </div>
+            </Panel>
           </HudSlot>
         </>
       ) : null}
