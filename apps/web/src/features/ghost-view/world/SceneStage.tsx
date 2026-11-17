@@ -23,6 +23,7 @@ import {
   palette,
   type Vec3,
 } from "@/world/core";
+import { DevStageReadout } from "../components/DevStageReadout";
 import { usePossess } from "../hooks/use-possess";
 import { objectYaw, propLights, roomBounds } from "../stage-layout";
 import { FrozenParticles } from "./FrozenParticles";
@@ -54,73 +55,76 @@ export function SceneStage() {
   const lights = propLights(scene);
 
   return (
-    <SceneContent>
-      <fog attach="fog" args={[fogColor, 5, 15]} />
+    <>
+      <DevStageReadout />
+      <SceneContent>
+        <fog attach="fog" args={[fogColor, 5, 15]} />
 
-      {/* Low, cool ambient plus warm candle light: the only real light sources. */}
-      <ambientLight intensity={0.45} color={palette.mist} />
-      <hemisphereLight args={[palette.mist, palette.void, 0.35]} />
-      {lights.map((light) => (
-        <pointLight
-          key={light.objectId}
-          position={[...light.position]}
-          intensity={4}
-          distance={6}
-          decay={2}
-          color={palette.candle}
-        />
-      ))}
-
-      <RoomLoader roomTemplate={scene.setting.roomTemplate} />
-
-      {scene.objects.map((object) => (
-        <group
-          key={object.id}
-          name={object.id}
-          position={[...object.position]}
-          rotation={[0, objectYaw(object, scene), 0]}
-        >
-          <Asset assetKey={object.assetKey} />
-        </group>
-      ))}
-
-      {scene.characters.map((character) => (
-        // The possessed figure is hidden, not unmounted: the camera is inside its head.
-        <group
-          key={character.id}
-          name={character.id}
-          visible={perception?.characterId !== character.id}
-        >
-          <CharacterFigure
-            modelKey={character.modelKey}
-            pose={character.pose}
-            position={character.position}
-            rotationY={facing[character.id] ?? 0}
-            glow={interactive && hoveredId === character.id}
-            onPointerOver={(event: ThreeEvent<PointerEvent>) => {
-              if (!interactive) return;
-              event.stopPropagation();
-              setHovered(character.id);
-              document.body.style.cursor = "pointer";
-            }}
-            onPointerOut={() => {
-              setHovered(null);
-              document.body.style.cursor = "";
-            }}
-            onClick={(event: ThreeEvent<MouseEvent>) => {
-              if (!interactive || perception?.characterId === character.id) return;
-              event.stopPropagation();
-              document.body.style.cursor = "";
-              possess(character.id);
-            }}
+        {/* Low, cool ambient plus warm candle light: the only real light sources. */}
+        <ambientLight intensity={0.45} color={palette.mist} />
+        <hemisphereLight args={[palette.mist, palette.void, 0.35]} />
+        {lights.map((light) => (
+          <pointLight
+            key={light.objectId}
+            position={[...light.position]}
+            intensity={4}
+            distance={6}
+            decay={2}
+            color={palette.candle}
           />
-        </group>
-      ))}
+        ))}
 
-      <FrozenParticles size={dustSize} />
-      {/* Ghost view only: inside a body the emotion grade (perception) takes over. */}
-      {perception === null ? <GhostGrade /> : null}
-      {import.meta.env.DEV ? <PerfProbe /> : null}
-    </SceneContent>
+        <RoomLoader roomTemplate={scene.setting.roomTemplate} />
+
+        {scene.objects.map((object) => (
+          <group
+            key={object.id}
+            name={object.id}
+            position={[...object.position]}
+            rotation={[0, objectYaw(object, scene), 0]}
+          >
+            <Asset assetKey={object.assetKey} />
+          </group>
+        ))}
+
+        {scene.characters.map((character) => (
+          // The possessed figure is hidden, not unmounted: the camera is inside its head.
+          <group
+            key={character.id}
+            name={character.id}
+            visible={perception?.characterId !== character.id}
+          >
+            <CharacterFigure
+              modelKey={character.modelKey}
+              pose={character.pose}
+              position={character.position}
+              rotationY={facing[character.id] ?? 0}
+              glow={interactive && hoveredId === character.id}
+              onPointerOver={(event: ThreeEvent<PointerEvent>) => {
+                if (!interactive) return;
+                event.stopPropagation();
+                setHovered(character.id);
+                document.body.style.cursor = "pointer";
+              }}
+              onPointerOut={() => {
+                setHovered(null);
+                document.body.style.cursor = "";
+              }}
+              onClick={(event: ThreeEvent<MouseEvent>) => {
+                if (!interactive || perception?.characterId === character.id) return;
+                event.stopPropagation();
+                document.body.style.cursor = "";
+                possess(character.id);
+              }}
+            />
+          </group>
+        ))}
+
+        <FrozenParticles size={dustSize} />
+        {/* Ghost view only: inside a body the emotion grade (perception) takes over. */}
+        {perception === null ? <GhostGrade /> : null}
+        {import.meta.env.DEV ? <PerfProbe /> : null}
+      </SceneContent>
+    </>
   );
 }

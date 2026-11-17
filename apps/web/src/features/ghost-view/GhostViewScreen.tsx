@@ -13,7 +13,6 @@ import {
 } from "@/design-system";
 import { selectHoveredCharacter, selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
-import { DevReadout } from "./components/DevReadout";
 import { copy } from "./copy";
 import styles from "./GhostViewScreen.module.css";
 import { usePossess } from "./hooks/use-possess";
@@ -45,12 +44,6 @@ export function GhostViewScreen() {
         <IconButton label={copy.calm} icon={<CalmIcon />} variant="secondary" />
         <IconButton label={copy.help} icon={<HelpIcon />} variant="secondary" />
       </HudSlot>
-
-      {import.meta.env.DEV ? (
-        <HudSlot name="bottomLeft">
-          <DevReadout />
-        </HudSlot>
-      ) : null}
 
       <HudSlot name="bottomCenter">
         <Panel padding="sm">
