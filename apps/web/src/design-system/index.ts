@@ -5,6 +5,7 @@
 import "./tokens.css";
 import "./global.css";
 
+export { fontUrls } from "./fonts";
 export * from "./motion";
 
 export { Button, type ButtonSize, type ButtonVariant } from "./components/Button";
