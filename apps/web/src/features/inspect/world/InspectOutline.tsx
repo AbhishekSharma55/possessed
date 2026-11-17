@@ -1,18 +1,20 @@
 // A candle-glow ring around each object the possessed character can inspect. Collected ones dim.
 // Reads PerceptionLayers.inspectables only, never visibleTo (leak rule).
+// The rings are plain meshes, not a postprocessing effect, so they do not take an EffectsBudget slot.
 import { useFrame } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Mesh } from "three";
-import { EFFECT_PRIORITY, assetFor, palette, useCalmMode, useEffectSlot } from "@/world/core";
+import { palette, SceneContent, useCalmMode } from "@/world/core";
 import { selectPerception, selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { useInspect } from "../hooks/use-inspect";
 
-/** A ring a little wider than the object, so small props get small rings. */
+/** Hand-held props get a small ring; furniture and doorways a wider one. */
+const SMALL_PROPS = new Set(["phone", "note", "teacher-note", "sticky-note", "gift", "gift-box", "candle", "laptop", "clock"]);
+
 function ringRadius(assetKey: string): number {
-  const [w, , d] = assetFor(assetKey).size;
-  return Math.min(Math.max(Math.max(w, d) / 2 + 0.06, 0.1), 0.6);
+  return SMALL_PROPS.has(assetKey) ? 0.18 : 0.42;
 }
 
 type RingProps = {
@@ -67,9 +69,8 @@ export function InspectOutline() {
   const layers = useGameStore(selectPerception);
   const calm = useCalmMode();
   const inspectObject = useInspect();
-  const allowed = useEffectSlot("inspectOutline", EFFECT_PRIORITY.inspectOutline, layers !== null);
 
-  if (scene === null || layers === null || !allowed) return null;
+  if (scene === null || layers === null) return null;
 
   const byObject = new Map<string, boolean>();
   for (const item of layers.inspectables) {
@@ -78,7 +79,7 @@ export function InspectOutline() {
   }
 
   return (
-    <>
+    <SceneContent>
       {[...byObject.entries()].map(([objectId, collected]) => {
         const object = scene.objects.find((o) => o.id === objectId);
         if (object === undefined) return null;
@@ -94,6 +95,6 @@ export function InspectOutline() {
           />
         );
       })}
-    </>
+    </SceneContent>
   );
 }

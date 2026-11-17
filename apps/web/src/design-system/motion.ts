@@ -1,28 +1,51 @@
-// Motion constants for TypeScript. Same values as the --dur-* and --ease-* tokens in tokens.css.
-
-export const motion = {
+/**
+ * Motion constants for TS/3D code. Same values as the `--dur-*` and `--ease-*`
+ * tokens in tokens.css (a parity test enforces this).
+ *
+ * These are the full-motion values. Calm mode is a branch in the caller:
+ * check `useCalmMode()` and use `duration.crossfade` with a fade instead of a
+ * camera move (AGENTS.md §4.3).
+ */
+export const duration = {
   hover: 250,
   ui: 300,
-  collect: 600,
   crossfade: 600,
   shatter: 800,
   leave: 1200,
   possess: 1800,
   curseFlood: 3000,
-  /** How long a toast stays on screen. */
-  toast: 3200,
-  /** Idle time before the Grimoire offers a hint (Req 4.1 of evidence-and-curse). */
-  idleHint: 90_000,
-  /** One beat of the true-timeline replay. 7 events × 3 s stays inside the 15–25 s target. */
-  timelineStep: 3000,
 } as const;
 
-export const easing = {
-  out: "cubic-bezier(0.22, 1, 0.36, 1)",
-  inOut: "cubic-bezier(0.65, 0, 0.35, 1)",
-} as const;
+export type DurationName = keyof typeof duration;
 
-/** Exponential smoothing factor for per-frame camera easing, from a time constant in ms. */
-export function smoothing(deltaSeconds: number, timeConstantMs: number): number {
-  return 1 - Math.exp(-(deltaSeconds * 1000) / timeConstantMs);
-}
+/** Cubic-bezier control points, usable with GSAP CustomEase or a bezier helper. */
+export const ease = {
+  out: [0.22, 1, 0.36, 1],
+  inOut: [0.65, 0, 0.35, 1],
+} as const satisfies Record<string, readonly [number, number, number, number]>;
+
+export type EaseName = keyof typeof ease;
+
+/** The same easings as CSS strings, for the Web Animations API. */
+export const easeCss: Record<EaseName, string> = {
+  out: `cubic-bezier(${ease.out.join(", ")})`,
+  inOut: `cubic-bezier(${ease.inOut.join(", ")})`,
+};
+
+/** Maps each TS name to its CSS custom property. Used by the parity test. */
+export const durationTokens: Record<DurationName, string> = {
+  hover: "--dur-hover",
+  ui: "--dur-ui",
+  crossfade: "--dur-crossfade",
+  shatter: "--dur-shatter",
+  leave: "--dur-leave",
+  possess: "--dur-possess",
+  curseFlood: "--dur-curse-flood",
+};
+
+export const easeTokens: Record<EaseName, string> = {
+  out: "--ease-out",
+  inOut: "--ease-in-out",
+};
+
+export const motion = { duration, ease, easeCss } as const;

@@ -96,7 +96,7 @@ describe("Grimoire", () => {
     fireEvent.click(evidenceCard("The wall clock"));
     const transfer = dataTransfer();
     fireEvent.dragStart(evidenceCard("The wall clock"), { dataTransfer: transfer });
-    const target = assumptionCard("Neha is annoyed").closest("[role=listitem]");
+    const target = assumptionCard("Neha is annoyed").closest("li");
     expect(target).not.toBeNull();
     fireEvent.dragOver(target as Element, { dataTransfer: transfer });
     fireEvent.drop(target as Element, { dataTransfer: transfer });
@@ -110,7 +110,7 @@ describe("Grimoire", () => {
     visitAllAndCollect();
     openGrimoire();
     const transfer = dataTransfer();
-    const target = assumptionCard("Neha is annoyed").closest("[role=listitem]") as Element;
+    const target = assumptionCard("Neha is annoyed").closest("li") as Element;
     fireEvent.drop(target, { dataTransfer: transfer });
     expect(s().exposedAssumptionIds.size).toBe(0);
   });

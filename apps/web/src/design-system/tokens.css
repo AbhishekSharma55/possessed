@@ -1,14 +1,18 @@
-/* Design tokens. The ONLY place raw colours, sizes, layers and durations are written (AGENTS.md §4.1). */
+/*
+ * POSSESSED design tokens. SHARED (label `ui-kit`, both approve).
+ * Values are defined in AGENTS.md §4.1. `motion.ts` and `world/core/materials.ts`
+ * mirror these values and parity tests keep them in sync.
+ */
 :root {
   /* Colour */
-  --void: #0b0a10;
-  --void-raised: #15131d;
-  --mist: #8d8a99;
-  --bone: #e9e4d8;
-  --candle: #f2a541;
-  --ecto: #7fe0c4;
-  --curse: #9b2d4a;
-  --truth: #f7f1e1;
+  --void: #0b0a10; /* background, deep shadow */
+  --void-raised: #15131d; /* panels, cards on void */
+  --mist: #8d8a99; /* secondary text, ghost-view tint, borders */
+  --bone: #e9e4d8; /* primary text */
+  --candle: #f2a541; /* interactable glow, primary action */
+  --ecto: #7fe0c4; /* ghost, focus ring, accents */
+  --curse: #9b2d4a; /* cracks, unexposed assumptions, destructive */
+  --truth: #f7f1e1; /* curse-lifted light, exposed assumptions */
 
   /* Emotion tints (colour grade only, 10–20% strength) */
   --emotion-hurt: #4a6fa5;
@@ -19,18 +23,16 @@
   --emotion-anxious: #5f9ea0;
 
   /* Type */
-  --font-title: "Cinzel Decorative", serif;
-  --font-ui: "Inter", system-ui, sans-serif;
-  --font-ghost: "Caveat", cursive;
-  --font-evidence: "IBM Plex Mono", monospace;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
+  --font-title: "Cinzel Decorative", serif; /* title screen + scene names ONLY */
+  --font-ui: "Inter", system-ui, sans-serif; /* all readable UI text */
+  --font-ghost: "Caveat", cursive; /* assumptions / ghost text ONLY */
+  --font-evidence: "IBM Plex Mono", monospace; /* evidence cards ONLY */
+  --text-sm: 0.875rem; /* captions, hints (never body) */
+  --text-md: 1rem; /* body, minimum for readable text */
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
   --text-2xl: 2.5rem;
   --text-hero: 4rem;
-  --line-tight: 1.2;
-  --line-body: 1.55;
 
   /* Space (4 px grid) */
   --space-1: 4px;
@@ -42,33 +44,22 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* Layout widths */
-  --width-narrow: 36rem;
-  --width-content: 56rem;
-  --width-wide: 72rem;
-
   /* Shape */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
   --radius-full: 999px;
-  --border-width: 1px;
-  --focus-width: 2px;
-  --border-faint: var(--border-width) solid color-mix(in srgb, var(--mist) 30%, transparent);
+  --border-faint: 1px solid color-mix(in srgb, var(--mist) 30%, transparent);
   --glow-candle: 0 0 24px color-mix(in srgb, var(--candle) 45%, transparent);
   --glow-ecto: 0 0 24px color-mix(in srgb, var(--ecto) 45%, transparent);
-  --glow-truth: 0 0 32px color-mix(in srgb, var(--truth) 50%, transparent);
   --panel-bg: color-mix(in srgb, var(--void-raised) 88%, transparent);
   --panel-blur: blur(8px);
-  --overlay-bg: color-mix(in srgb, var(--void) 72%, transparent);
-  --overlay-bg-solid: color-mix(in srgb, var(--void) 94%, transparent);
 
   /* Layers (z-index). Use these names only. */
   --z-canvas: 0;
   --z-ghost-text-fallback: 10;
-  /* Full screens sit under the HUD so the mute and calm buttons stay visible everywhere. */
-  --z-screen: 15;
   --z-hud: 20;
+  --z-screen: 30;
   --z-overlay: 40;
   --z-toast: 50;
   --z-tutorial: 60;
@@ -76,7 +67,6 @@
   /* Motion */
   --dur-hover: 250ms;
   --dur-ui: 300ms;
-  --dur-collect: 600ms;
   --dur-crossfade: 600ms;
   --dur-shatter: 800ms;
   --dur-leave: 1200ms;
@@ -84,4 +74,32 @@
   --dur-curse-flood: 3000ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Motion distance for DOM enter/exit (slide offset). Calm mode sets it to 0,
+     so every slide becomes a pure fade. */
+  --motion-distance: 8px;
+}
+
+/*
+ * Calm mode (AGENTS.md §4.3). Long moves collapse to the crossfade and slides
+ * become fades. `useCalmMode()` sets `data-calm-mode` on <html> when either the
+ * in-app setting or `prefers-reduced-motion` is on; the media query covers the
+ * moment before JS runs.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-shatter: var(--dur-crossfade);
+    --dur-leave: var(--dur-crossfade);
+    --dur-possess: var(--dur-crossfade);
+    --dur-curse-flood: var(--dur-crossfade);
+    --motion-distance: 0px;
+  }
+}
+
+:root[data-calm-mode] {
+  --dur-shatter: var(--dur-crossfade);
+  --dur-leave: var(--dur-crossfade);
+  --dur-possess: var(--dur-crossfade);
+  --dur-curse-flood: var(--dur-crossfade);
+  --motion-distance: 0px;
 }

@@ -1,7 +1,7 @@
 // Your Story mode input (F9): disclaimer first (Req 1.1), the form, a themed loading state, the
 // support screen, and errors that keep the user's text (Req 1.3).
 import { useState } from "react";
-import { Button, Heading, Panel, ScreenShell, Stack, Text, cx } from "@/design-system";
+import { Button, Heading, Panel, ScreenShell, Text } from "@/design-system";
 import { useCalmMode } from "@/world/core";
 import { useGameStore } from "@/state/store";
 import { StoryForm } from "./components/StoryForm";
@@ -20,16 +20,19 @@ export function YourStoryInputScreen({ fetchImpl }: YourStoryInputScreenProps) {
   const setMode = useGameStore((s) => s.setMode);
   const calm = useCalmMode();
   const { state, generate, reset } = useGenerateScene(fetchImpl);
-  const [draft, setDraft] = useState<StoryDraft>({ description: "", people: Array.from({ length: PEOPLE_MIN }, () => "") });
+  const [draft, setDraft] = useState<StoryDraft>({
+    description: "",
+    people: Array.from({ length: PEOPLE_MIN }, () => ""),
+  });
 
   return (
-    <ScreenShell label={copy.screenLabel} width="narrow" align="start">
-      <Stack gap={6}>
-        <Heading level={1} display>
+    <ScreenShell label={copy.screenLabel} width="narrow">
+      <div className={styles.stack}>
+        <Heading level={1} variant="title">
           {copy.title}
         </Heading>
-        <Panel density="compact">
-          <Text tone="accent">{copy.disclaimer}</Text>
+        <Panel padding="sm">
+          <p className={styles.accent}>{copy.disclaimer}</p>
         </Panel>
 
         {state.status === "support" ? (
@@ -37,16 +40,21 @@ export function YourStoryInputScreen({ fetchImpl }: YourStoryInputScreenProps) {
         ) : (
           <>
             <Text tone="muted">{copy.intro}</Text>
-            <StoryForm draft={draft} onChange={setDraft} onSubmit={(d) => void generate(d)} disabled={state.status === "loading"} />
+            <StoryForm
+              draft={draft}
+              onChange={setDraft}
+              onSubmit={(d) => void generate(d)}
+              disabled={state.status === "loading"}
+            />
             {state.status === "loading" && (
-              <Text role="status" className={cx(styles.loading, !calm && styles.breathe)}>
+              <p role="status" className={calm ? styles.loading : `${styles.loading} ${styles.breathe}`}>
                 {copy.loading}
-              </Text>
+              </p>
             )}
             {state.status === "error" && (
-              <Text role="alert" tone="accent">
+              <p role="alert" className={styles.accent}>
                 {state.message}
-              </Text>
+              </p>
             )}
           </>
         )}
@@ -56,7 +64,7 @@ export function YourStoryInputScreen({ fetchImpl }: YourStoryInputScreenProps) {
             {copy.back}
           </Button>
         </div>
-      </Stack>
+      </div>
     </ScreenShell>
   );
 }

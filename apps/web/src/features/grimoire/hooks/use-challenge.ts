@@ -1,7 +1,6 @@
 // The Grimoire's interaction state: selection (non-drag flow), per-assumption feedback, shatter.
 // Game rules stay in the engine; this only tracks what the player has picked on screen.
 import { useCallback, useState } from "react";
-import { useToast } from "@/design-system";
 import { useGameStore } from "@/state/store";
 import { copy } from "../copy";
 
@@ -12,6 +11,8 @@ export type ChallengeUi = {
   selectedAssumptionId: string | null;
   feedback: Readonly<Record<string, Feedback>>;
   shatteringId: string | null;
+  /** The assumption exposed most recently, for a polite status line. */
+  lastExposed: string | null;
   toggleEvidence: (evidenceId: string) => void;
   selectAssumption: (assumptionId: string) => void;
   /** Challenges with the current selection plus any dragged card. */
@@ -22,7 +23,6 @@ export type ChallengeUi = {
 
 export function useChallenge(): ChallengeUi {
   const challenge = useGameStore((s) => s.challenge);
-  const toast = useToast();
   const [selectedEvidenceIds, setSelectedEvidence] = useState<ReadonlySet<string>>(new Set());
   const [selectedAssumptionId, setSelectedAssumption] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Record<string, Feedback>>({});
@@ -62,13 +62,12 @@ export function useChallenge(): ChallengeUi {
           delete next[assumptionId];
           return next;
         });
-        toast.show(copy.exposedToast);
       } else if (outcome.result === "incomplete" || outcome.result === "wrong") {
         // Gentle bounce: nothing is lost, the cards stay selected, a hint appears.
         say(outcome.hint);
       }
     },
-    [challenge, selectedEvidenceIds, toast],
+    [challenge, selectedEvidenceIds],
   );
 
   const challengeSelected = useCallback(() => {
@@ -80,6 +79,7 @@ export function useChallenge(): ChallengeUi {
     selectedAssumptionId,
     feedback,
     shatteringId,
+    lastExposed: shatteringId,
     toggleEvidence,
     selectAssumption,
     challengeWith,

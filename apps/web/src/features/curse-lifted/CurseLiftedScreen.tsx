@@ -1,6 +1,6 @@
-// Curse lifted (F6, Req 3.1): colour floods back, then the true timeline replays from a neutral
-// camera with captions, then the reflection screen. A skip button is always available.
-import { Button, HudSlot, Heading, Panel, Text, cx } from "@/design-system";
+// Curse lifted (F6, Req 3.1): colour floods back, then the true timeline replays with captions,
+// then the reflection screen. A skip button is always available.
+import { Button, Heading, HudSlot, Panel, Text } from "@/design-system";
 import { useCalmMode } from "@/world/core";
 import { selectScene, selectTimelineStep } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
@@ -18,16 +18,16 @@ export function CurseLiftedScreen() {
 
   return (
     <>
-      <div aria-hidden="true" className={cx(styles.flood, calm && styles.calm)} />
+      <div aria-hidden="true" className={calm ? `${styles.flood} ${styles.calm}` : styles.flood} />
       <HudSlot name="topLeft">
-        <Panel density="compact" role="status">
+        <Panel padding="sm" role="status">
           <Heading level={3}>{copy.liftedLabel}</Heading>
           {phase === "flood" && <Text tone="muted">{copy.lifted}</Text>}
         </Panel>
       </HudSlot>
       {phase === "rail" && event !== undefined && step !== null && (
         <HudSlot name="bottomLeft">
-          <Panel density="compact" aria-live="polite">
+          <Panel padding="sm" aria-live="polite">
             <Text size="sm" tone="muted">
               {event.t} · {copy.stepOf(step + 1, events.length)}
             </Text>

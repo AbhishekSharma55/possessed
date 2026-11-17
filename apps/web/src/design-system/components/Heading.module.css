@@ -1,0 +1,43 @@
+.heading {
+  color: var(--bone);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.level1 {
+  font-size: var(--text-2xl);
+}
+
+.level2 {
+  font-size: var(--text-xl);
+}
+
+.level3 {
+  font-size: var(--text-lg);
+}
+
+.level4 {
+  font-size: var(--text-md);
+}
+
+.default {
+  letter-spacing: -0.01em;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.title.level1 {
+  font-size: var(--text-hero);
+  line-height: 1.1;
+}
+
+@media (max-width: 480px) {
+  .title.level1 {
+    font-size: var(--text-2xl);
+  }
+}

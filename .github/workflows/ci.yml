@@ -22,15 +22,18 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # Enable when a root "lint" script exists:
-      # - name: Lint
-      #   run: pnpm -r lint
+      - name: Lint
+        run: pnpm lint
 
+      # One package at a time: typechecking all packages in parallel can run out of memory.
       - name: Typecheck
-        run: pnpm -r typecheck
+        run: pnpm -r --workspace-concurrency=1 typecheck
 
       - name: Test
-        run: pnpm -r test
+        run: pnpm -r --workspace-concurrency=1 test
+
+      - name: Build
+        run: pnpm build
 
       - name: Validate scenes
         run: |

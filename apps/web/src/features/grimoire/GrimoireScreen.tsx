@@ -1,7 +1,6 @@
-// The Grimoire (F5): evidence on the left, visible assumptions on the right. Translucent, so the
-// frozen world stays visible behind it. G opens it, Esc closes it (keys live in app/).
-import { useEffect, useRef } from "react";
-import { CloseIcon, Heading, IconButton, Overlay, Stack, Text } from "@/design-system";
+// The Grimoire (F5): evidence on the left, visible assumptions on the right, in the shared
+// Overlay (focus trap + close button). G opens it, Esc closes it (keys live in app/).
+import { Overlay, Text } from "@/design-system";
 import { useGameStore } from "@/state/store";
 import { AssumptionList } from "./components/AssumptionList";
 import { ChallengeBar } from "./components/ChallengeBar";
@@ -16,29 +15,23 @@ export function GrimoireScreen() {
   const setMode = useGameStore((s) => s.setMode);
   const ui = useChallenge();
   const hint = useIdleHint();
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    closeRef.current?.focus();
-  }, []);
 
   const close = () => {
     if (previousMode !== null) setMode(previousMode);
   };
 
   return (
-    <Overlay label={copy.title} translucent>
+    <Overlay open onClose={close} title={copy.title} closeLabel={copy.close} size="fullscreen">
       <div className={styles.layout}>
-        <Stack direction="row" gap={4} className={styles.header}>
-          <Heading level={2} display>
-            {copy.title}
-          </Heading>
-          <IconButton ref={closeRef} label={copy.close} icon={<CloseIcon />} onClick={close} />
-        </Stack>
         {hint !== null && (
-          <Text tone="accent" role="status">
-            {hint.text}
-          </Text>
+          <div role="status" className={styles.hint}>
+            <Text>{hint.text}</Text>
+          </div>
+        )}
+        {ui.lastExposed !== null && (
+          <div role="status" className={styles.hint}>
+            <Text>{copy.exposedStatus}</Text>
+          </div>
         )}
         <div className={styles.columns}>
           <EvidenceList selectedIds={ui.selectedEvidenceIds} onToggle={ui.toggleEvidence} />

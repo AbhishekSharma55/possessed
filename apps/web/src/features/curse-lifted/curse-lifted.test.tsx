@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { motion } from "@/design-system";
+import { duration } from "@/design-system";
+import { TIMELINE_STEP_MS } from "./hooks/use-timeline-rail";
 import { useGameStore } from "@/state/store";
 import { mock, renderWithProviders, startMockScene, visitAllAndCollect } from "../../test-utils";
 import { copy } from "./copy";
@@ -34,13 +35,13 @@ describe("curse-lifted sequence (Req 3.1)", () => {
     expect(s().timelineStep).toBeNull();
 
     act(() => {
-      vi.advanceTimersByTime(motion.curseFlood);
+      vi.advanceTimersByTime(duration.curseFlood);
     });
     for (let i = 0; i < mock.trueTimeline.length; i++) {
       expect(s().timelineStep).toBe(i);
       expect(screen.getByText(mock.trueTimeline[i]?.description ?? "")).toBeTruthy();
       act(() => {
-        vi.advanceTimersByTime(motion.timelineStep);
+        vi.advanceTimersByTime(TIMELINE_STEP_MS);
       });
     }
     expect(s().mode).toBe("reflection");
@@ -51,7 +52,7 @@ describe("curse-lifted sequence (Req 3.1)", () => {
     s().setCalmMode(true);
     renderWithProviders(<CurseLiftedScreen />);
     act(() => {
-      vi.advanceTimersByTime(motion.crossfade);
+      vi.advanceTimersByTime(duration.crossfade);
     });
     expect(s().timelineStep).toBe(0);
   });

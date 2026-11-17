@@ -1,5 +1,5 @@
 import { useState, type DragEvent } from "react";
-import { Card, Heading, Stack, Text, cx } from "@/design-system";
+import { Card, Heading, Text } from "@/design-system";
 import { useCalmMode } from "@/world/core";
 import { selectScene, selectVisibleAssumptions } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
@@ -51,15 +51,15 @@ export function AssumptionList({ selectedId, feedback, shatteringId, onSelect, o
         <Text tone="muted">{copy.emptyAssumptions}</Text>
       ) : (
         holders.map((holder) => (
-          <Stack gap={3} key={holder.id} role="list" aria-label={copy.heldBy(holder.name)}>
+          <ul key={holder.id} className={styles.list} aria-label={copy.heldBy(holder.name)}>
             {assumptions
               .filter((a) => a.heldBy === holder.id)
               .map((assumption) => {
                 const exposed = exposedIds.has(assumption.id);
                 const note = feedback[assumption.id];
+                const bounce = note !== undefined && !calm ? styles.bounce : undefined;
                 return (
-                  <div
-                    role="listitem"
+                  <li
                     key={assumption.id}
                     className={styles.cardWrap}
                     onDragOver={(event) => allowDrop(event, assumption.id)}
@@ -70,21 +70,20 @@ export function AssumptionList({ selectedId, feedback, shatteringId, onSelect, o
                       // Restart the bounce animation on every new hint.
                       key={note?.nonce ?? 0}
                       variant="assumption"
+                      title={assumption.text}
                       meta={copy.heldBy(holder.name)}
                       exposed={exposed}
                       selected={selectedId === assumption.id || dropTarget === assumption.id}
                       disabled={exposed}
                       onClick={() => onSelect(assumption.id)}
-                      className={cx(note !== undefined && !calm && styles.bounce)}
+                      className={bounce}
                       footer={exposed ? copy.exposed : note?.text}
-                    >
-                      {assumption.text}
-                    </Card>
+                    />
                     {shatteringId === assumption.id && <Shatter calm={calm} />}
-                  </div>
+                  </li>
                 );
               })}
-          </Stack>
+          </ul>
         ))
       )}
     </section>

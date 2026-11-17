@@ -3,6 +3,7 @@ packages:
   - "packages/*"
   - "services/*"
 
+# pnpm 12 asks before running build scripts; esbuild (Vite/Vitest) needs its postinstall.
 allowBuilds:
   esbuild: true
 

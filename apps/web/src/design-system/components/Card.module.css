@@ -1,96 +1,130 @@
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
   width: 100%;
   padding: var(--space-4);
-  border-radius: var(--radius-md);
   border: var(--border-faint);
-  background: var(--panel-bg);
+  border-radius: var(--radius-md);
+  background: var(--void-raised);
   color: var(--bone);
   text-align: left;
-  position: relative;
   transition:
-    box-shadow var(--dur-hover) var(--ease-out),
     border-color var(--dur-hover) var(--ease-out),
-    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
     opacity var(--dur-ui) var(--ease-out);
 }
 
-.interactive {
-  cursor: pointer;
-}
-
-.interactive:not(:disabled):hover {
-  box-shadow: var(--glow-ecto);
-}
-
-.meta {
-  font-size: var(--text-sm);
-  color: var(--mist);
+.title,
+.body {
+  display: block;
 }
 
 .title {
   font-weight: 600;
 }
 
-.body {
-  font-size: var(--text-md);
+.clickable:hover {
+  border-color: var(--candle);
+  box-shadow: var(--glow-candle);
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+/* picked for an action (e.g. Grimoire non-drag flow) */
+.selected,
+.selected:hover {
+  border-color: var(--ecto);
+  box-shadow: var(--glow-ecto);
+}
+
+.meta {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--mist);
 }
 
 .footer {
+  display: block;
+  font-family: var(--font-ui);
   font-size: var(--text-md);
   color: var(--ecto);
 }
 
-/* Evidence: a found document. */
+/* evidence: found-document feel */
 .evidence {
   font-family: var(--font-evidence);
-  background: color-mix(in srgb, var(--bone) 7%, var(--void-raised));
-  border-color: color-mix(in srgb, var(--bone) 25%, transparent);
+  font-size: var(--text-md);
+  background: color-mix(in srgb, var(--truth) 6%, var(--void-raised));
+  border-radius: var(--radius-sm);
 }
 
-/* Assumption: handwritten belief with a curse border. */
+.evidence .title {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: var(--text-sm);
+  color: var(--mist);
+}
+
+/* assumption: handwritten, curse border */
 .assumption {
   border-color: var(--curse);
+  font-family: var(--font-ghost);
+  font-size: var(--text-lg);
 }
 
-.assumption .body {
-  font-family: var(--font-ghost);
+.assumption .title {
+  font-weight: 700;
   font-size: var(--text-xl);
-  line-height: var(--line-tight);
+  line-height: 1.2;
 }
 
 .assumption.exposed {
   border-color: var(--truth);
-  box-shadow: var(--glow-truth);
-}
-
-.assumption.exposed .body {
   color: var(--truth);
-  text-decoration: line-through;
-  text-decoration-color: color-mix(in srgb, var(--truth) 60%, transparent);
+  opacity: 0.75;
 }
 
-/* The crack: one diagonal line across an exposed belief. */
+/* the crack: a thin jagged line across the card */
 .assumption.exposed::after {
   content: "";
   position: absolute;
-  inset: var(--space-2);
-  background: linear-gradient(
-    115deg,
-    transparent 48%,
-    color-mix(in srgb, var(--truth) 70%, transparent) 49%,
-    transparent 51%
+  inset: 0;
+  background: var(--truth);
+  clip-path: polygon(
+    0% 38%,
+    22% 52%,
+    38% 34%,
+    57% 60%,
+    76% 41%,
+    100% 55%,
+    100% 58%,
+    76% 44%,
+    57% 63%,
+    38% 37%,
+    22% 55%,
+    0% 41%
   );
   pointer-events: none;
 }
 
+/* character: hover card */
 .character {
-  border-color: color-mix(in srgb, var(--ecto) 40%, transparent);
+  border-color: color-mix(in srgb, var(--ecto) 45%, transparent);
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  box-shadow: var(--glow-ecto);
 }
 
-.selected {
-  border-color: var(--ecto);
-  box-shadow: var(--glow-ecto);
+.character .title {
+  font-size: var(--text-lg);
+}
+
+.character .body {
+  color: var(--mist);
 }

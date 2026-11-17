@@ -1,102 +1,86 @@
-// A stylised mannequin frozen mid-gesture. Glows on hover; clicking selects it.
-import { Html } from "@react-three/drei";
-import type { ThreeEvent } from "@react-three/fiber";
-import type { Vec3 } from "@possessed/scene-schema";
-import { useState } from "react";
-import { Card } from "@/design-system";
-import { isSittingPose, mannequinColour } from "./asset-registry";
-import { palette } from "./materials";
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { duration } from "@/design-system";
+import { Asset } from "./Asset";
+import { materials, palette } from "./materials";
+import type { Vec3 } from "./poses";
+import { useCalmMode } from "./use-calm-mode";
 
-export type CharacterFigureProps = {
-  name: string;
-  tagline: string;
+const GLOW_INTENSITY = 0.55;
+
+type PointerHandler = (event: ThreeEvent<PointerEvent>) => void;
+type ClickHandler = (event: ThreeEvent<MouseEvent>) => void;
+
+type CharacterFigureProps = {
+  /** `character.modelKey`, e.g. "mannequin-f-coat". */
   modelKey: string;
+  /** `character.pose`, e.g. "walking-coat-in-hand". */
   pose: string;
+  /** `character.position`, metres. */
   position: Vec3;
-  /** Faint glow showing the figure can be possessed. */
-  possessable?: boolean;
-  /** Dimmed figures are seen by someone else, not by the possessed character. */
-  dimmed?: boolean;
-  onSelect?: () => void;
+  /** Facing, radians around Y. 0 faces +Z (towards the default camera). */
+  rotationY?: number;
+  /** Ecto hover glow. Fades in `duration.hover`; snaps in calm mode. */
+  glow?: boolean;
+  onPointerOver?: PointerHandler;
+  onPointerOut?: PointerHandler;
+  onClick?: ClickHandler;
 };
 
+/**
+ * A frozen mannequin with an optional hover glow and pointer handlers.
+ * Takes plain props, not `Scene` types, and never reads belief data
+ * (AGENTS.md §6). The hover card is a feature concern (ghost-view, A2).
+ */
 export function CharacterFigure({
-  name,
-  tagline,
   modelKey,
   pose,
   position,
-  possessable = false,
-  dimmed = false,
-  onSelect,
+  rotationY = 0,
+  glow = false,
+  onPointerOver,
+  onPointerOut,
+  onClick,
 }: CharacterFigureProps) {
-  const [hovered, setHovered] = useState(false);
-  const sitting = isSittingPose(pose);
-  const bodyHeight = sitting ? 0.55 : 0.9;
-  const hipY = sitting ? 0.45 : 0.85;
-  const colour = mannequinColour(modelKey);
-  const glow = possessable ? (hovered ? 0.9 : 0.25) : 0;
+  const calm = useCalmMode();
+  // Each figure owns a clone so its glow does not light up the others.
+  const material = useMemo(() => {
+    const clone = materials.mannequin.clone();
+    clone.emissive.set(palette.ecto);
+    clone.emissiveIntensity = 0;
+    return clone;
+  }, []);
+  useEffect(() => () => material.dispose(), [material]);
 
-  const handleOver = (event: ThreeEvent<PointerEvent>) => {
-    event.stopPropagation();
-    setHovered(true);
-    if (possessable) document.body.style.cursor = "pointer";
-  };
-  const handleOut = () => {
-    setHovered(false);
-    document.body.style.cursor = "";
-  };
-  const handleClick = (event: ThreeEvent<MouseEvent>) => {
-    event.stopPropagation();
-    document.body.style.cursor = "";
-    onSelect?.();
-  };
+  const target = glow ? GLOW_INTENSITY : 0;
+  const targetRef = useRef(target);
+  targetRef.current = target;
+
+  useFrame((_, delta) => {
+    const current = material.emissiveIntensity;
+    if (current === targetRef.current) return;
+    if (calm) {
+      // Calm-mode branch: no fade, the glow simply switches.
+      material.emissiveIntensity = targetRef.current;
+      return;
+    }
+    const step = (GLOW_INTENSITY * delta * 1000) / duration.hover;
+    const next =
+      current < targetRef.current
+        ? Math.min(targetRef.current, current + step)
+        : Math.max(targetRef.current, current - step);
+    material.emissiveIntensity = next;
+  });
 
   return (
-    <group position={position} onPointerOver={handleOver} onPointerOut={handleOut} onClick={handleClick}>
-      {/* Legs / seat */}
-      <mesh position={[0, hipY / 2, 0]}>
-        <capsuleGeometry args={[0.12, Math.max(hipY - 0.24, 0.05), 6, 12]} />
-        <meshStandardMaterial
-          color={colour}
-          emissive={palette.ecto}
-          emissiveIntensity={glow}
-          transparent={dimmed}
-          opacity={dimmed ? 0.35 : 1}
-          roughness={0.6}
-        />
-      </mesh>
-      {/* Torso */}
-      <mesh position={[0, hipY + bodyHeight / 2, 0]}>
-        <capsuleGeometry args={[0.2, bodyHeight - 0.2, 8, 16]} />
-        <meshStandardMaterial
-          color={colour}
-          emissive={palette.ecto}
-          emissiveIntensity={glow}
-          transparent={dimmed}
-          opacity={dimmed ? 0.35 : 1}
-          roughness={0.6}
-        />
-      </mesh>
-      {/* Head */}
-      <mesh position={[0, hipY + bodyHeight + 0.18, 0]}>
-        <sphereGeometry args={[0.15, 20, 16]} />
-        <meshStandardMaterial
-          color={palette.bone}
-          emissive={palette.ecto}
-          emissiveIntensity={glow}
-          transparent={dimmed}
-          opacity={dimmed ? 0.35 : 1}
-          roughness={0.5}
-        />
-      </mesh>
-      {hovered && possessable && (
-        <Html position={[0, hipY + bodyHeight + 0.6, 0]} center distanceFactor={7} zIndexRange={[20, 10]}>
-          <Card variant="character" title={name}>
-            {tagline}
-          </Card>
-        </Html>
-      )}
+    <group
+      position={position}
+      rotation={[0, rotationY, 0]}
+      onPointerOver={onPointerOver}
+      onPointerOut={onPointerOut}
+      onClick={onClick}
+    >
+      <Asset assetKey={modelKey} pose={pose} material={material} />
     </group>
   );
 }

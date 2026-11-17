@@ -1,5 +1,5 @@
 import type { DragEvent } from "react";
-import { Card, Heading, Stack, Text } from "@/design-system";
+import { Card, Heading, Text } from "@/design-system";
 import { selectCollectedEvidence } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { copy } from "../copy";
@@ -27,9 +27,9 @@ export function EvidenceList({ selectedIds, onToggle }: EvidenceListProps) {
       {evidence.length === 0 ? (
         <Text tone="muted">{copy.emptyEvidence}</Text>
       ) : (
-        <Stack gap={3} role="list">
+        <ul className={styles.list}>
           {evidence.map((item) => (
-            <div role="listitem" key={item.id}>
+            <li key={item.id}>
               <Card
                 variant="evidence"
                 title={item.title}
@@ -40,9 +40,9 @@ export function EvidenceList({ selectedIds, onToggle }: EvidenceListProps) {
               >
                 {item.text}
               </Card>
-            </div>
+            </li>
           ))}
-        </Stack>
+        </ul>
       )}
     </section>
   );
