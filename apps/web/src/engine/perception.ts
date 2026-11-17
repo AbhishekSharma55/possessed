@@ -21,6 +21,28 @@ export function characterFacing(scene: Scene): Record<string, number> {
   return facing;
 }
 
+/**
+ * Where a character's eyes are and what they look at: the `viewpoint` part of their
+ * PerceptionLayers. The possession dive needs it before possession happens. It reveals
+ * only a camera placement, never what the character saw, heard or assumed.
+ */
+export function characterViewpoint(
+  scene: Scene,
+  characterId: string,
+): PerceptionLayers["viewpoint"] {
+  const character = scene.characters.find((c) => c.id === characterId);
+  if (character === undefined) {
+    throw new Error(
+      `characterViewpoint: character "${characterId}" does not exist in scene "${scene.id}"`,
+    );
+  }
+  return {
+    position: character.position,
+    eyeHeight: character.belief.eyeHeight,
+    lookAt: character.belief.lookAt,
+  };
+}
+
 export function resolvePerception(
   scene: Scene,
   characterId: string,
@@ -41,7 +63,7 @@ export function resolvePerception(
 
   return {
     characterId,
-    viewpoint: { position: character.position, eyeHeight: belief.eyeHeight, lookAt: belief.lookAt },
+    viewpoint: characterViewpoint(scene, characterId),
     focus,
     peripheral,
     blindSpots,

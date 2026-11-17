@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import mockScene from "../../public/scenes/mock-scene.json";
 import sceneOne from "../../public/scenes/scene-01-the-empty-chair.json";
 import { collectEvidence } from "./evidence";
-import { characterFacing, resolvePerception } from "./perception";
+import { characterFacing, characterViewpoint, resolvePerception } from "./perception";
 import { emptyProgress, exposeAssumption } from "./progress";
 import { loadScene } from "./scene-loader";
 
@@ -113,5 +113,19 @@ describe("characterFacing", () => {
     if (!first) throw new Error("mock scene has no characters");
     first.belief.lookAt = [first.position[0], 2, first.position[2]];
     expect(characterFacing(scene)[first.id]).toBe(0);
+  });
+});
+
+describe("characterViewpoint", () => {
+  it("matches the viewpoint in PerceptionLayers for every character", () => {
+    for (const character of emptyChair.characters) {
+      expect(characterViewpoint(emptyChair, character.id)).toEqual(
+        resolvePerception(emptyChair, character.id, emptyProgress()).viewpoint,
+      );
+    }
+  });
+
+  it("throws for an unknown character", () => {
+    expect(() => characterViewpoint(emptyChair, "nobody")).toThrow(/nobody/);
   });
 });
