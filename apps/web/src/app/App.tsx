@@ -1,4 +1,5 @@
 import { Hud, HudProvider } from "@/design-system";
+import { AudioDirector } from "@/features/audio";
 import { SceneStage } from "@/features/ghost-view";
 import { PerceptionLayer } from "@/features/perception";
 import { PossessionHud } from "@/features/possession";
@@ -31,6 +32,7 @@ export function App() {
         <PerceptionLayer />
         <HudControls />
         <OnboardingCard />
+        <AudioDirector />
         <InspectOutline />
         <InspectHud />
         <InspectFeedback />
