@@ -123,6 +123,15 @@ export function CameraDirector() {
       return;
     }
 
+    // No transition is playing, so the veil must be clear unless a calm-mode rail cut is still
+    // fading in the replay. A cut that is cut short (Skip, the replay ending mid-fade, a dev
+    // reload) would otherwise leave every later screen dimmed.
+    if (railCut.current && (state.mode !== "curse-lifted" || state.timelineStep === null)) {
+      railCut.current = null;
+    }
+    if (state.mode !== "curse-lifted") railStep.current = null;
+    if (!railCut.current) setVeilOpacity(0);
+
     // Steady states. Ghost view is handled by <OrbitControls> below.
     const layers = selectPerception(state);
     if (state.mode === "possessed" && layers) {
