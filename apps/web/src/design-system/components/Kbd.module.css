@@ -2,11 +2,11 @@
   display: inline-block;
   min-width: 1.75em;
   padding: 0 var(--space-1);
-  border: var(--border-faint);
+  border: var(--border-royal);
   border-bottom-width: 2px;
   border-radius: var(--radius-sm);
-  background: var(--void-raised);
-  color: var(--bone);
+  background: color-mix(in srgb, var(--gold) 8%, var(--void-raised));
+  color: var(--gold-bright);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 500;

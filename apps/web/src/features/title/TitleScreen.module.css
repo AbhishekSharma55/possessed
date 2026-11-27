@@ -8,6 +8,20 @@
 .header {
   display: grid;
   gap: var(--space-4);
+  justify-items: center;
+}
+
+/* A thin gold rule with a small diamond, between the title and the tagline. */
+.header > :first-child::after {
+  content: "";
+  display: block;
+  width: min(320px, 70vw);
+  height: var(--space-3);
+  margin: var(--space-4) auto 0;
+  background:
+    linear-gradient(45deg, transparent 40%, var(--gold) 40% 60%, transparent 60%) center / var(--space-3) var(--space-3) no-repeat,
+    linear-gradient(-45deg, transparent 40%, var(--gold) 40% 60%, transparent 60%) center / var(--space-3) var(--space-3) no-repeat,
+    var(--royal-rule);
 }
 
 .actions {

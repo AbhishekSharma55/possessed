@@ -21,9 +21,10 @@
 .input {
   width: 100%;
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  border: var(--border-faint);
-  background: var(--void-raised);
+  border-radius: var(--radius-sm);
+  border: var(--border-royal);
+  background: color-mix(in srgb, var(--void) 70%, transparent);
+  box-shadow: var(--royal-frame);
   color: var(--bone);
   font-size: var(--text-md);
   line-height: var(--line-body);
