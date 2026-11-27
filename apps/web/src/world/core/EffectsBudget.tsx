@@ -1,9 +1,17 @@
-import { EffectComposer } from "@react-three/postprocessing";
+import {
+  Bloom,
+  EffectComposer,
+  Noise,
+  ToneMapping,
+  Vignette,
+} from "@react-three/postprocessing";
+import { FXAAEffect, ToneMappingMode } from "postprocessing";
 import {
   createContext,
   Fragment,
   useCallback,
   useContext,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -17,6 +25,7 @@ import {
   type EffectPriority,
   type EffectSlotRequest,
 } from "./effects-budget";
+import { useCalmMode } from "./use-calm-mode";
 
 type EffectRequest = EffectSlotRequest & { element: ReactElement };
 
@@ -105,21 +114,44 @@ export function useEffectsBudgetStatus(): EffectsBudgetStatus {
 }
 
 /**
- * The single <EffectComposer> (rendered by <SceneCanvas> inside the canvas).
- * With no active effects it renders nothing, so no extra pass runs.
+ * The single <EffectComposer> (rendered by <SceneCanvas> inside the canvas): the active
+ * perception effects, then the always-on camera lens.
  */
 export function EffectsBudget() {
   const requests = useContext(RequestsContext);
   const active = useMemo(() => allocateEffectSlots(requests, MAX_ACTIVE_EFFECTS), [requests]);
-
-  if (active.length === 0) return null;
+  const calm = useCalmMode();
 
   return (
     // No MSAA: 4x cost too much on integrated GPUs at 125%+ scaling (Intel UHD 630, Nov 2026).
+    // FXAA at the end smooths edges for a fraction of that cost.
     <EffectComposer multisampling={0}>
-      {active.map((request) => (
-        <Fragment key={request.id}>{request.element}</Fragment>
-      ))}
+      <>
+        {active.map((request) => (
+          <Fragment key={request.id}>{request.element}</Fragment>
+        ))}
+        <CameraLens calm={calm} />
+      </>
     </EffectComposer>
+  );
+}
+
+/**
+ * The "filmed with a camera" finish, always on and outside the 4-slot perception budget:
+ * highlight bloom on flames, bulbs and windows, ACES filmic tone mapping, a soft lens
+ * vignette, fine film grain and FXAA. Grain is the only moving part, so calm mode drops it.
+ */
+function CameraLens({ calm }: { calm: boolean }) {
+  // FXAA, not SMAA: SMAA ships lookup images that cost ~58 KB gzipped of the JS budget.
+  const fxaa = useMemo(() => new FXAAEffect(), []);
+  useEffect(() => () => fxaa.dispose(), [fxaa]);
+  return (
+    <>
+      <Bloom mipmapBlur levels={5} luminanceThreshold={0.9} luminanceSmoothing={0.2} intensity={0.7} radius={0.7} />
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      <Vignette offset={0.32} darkness={0.5} />
+      {calm ? null : <Noise premultiply opacity={0.28} />}
+      <primitive object={fxaa} />
+    </>
   );
 }

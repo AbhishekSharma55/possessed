@@ -31,7 +31,7 @@ export {
   type EmotionTintName,
   type PaletteName,
 } from "./materials";
-export { ROOM_BOUNDS, type RoomBounds } from "./placeholder-assets";
+export { ROOM_BOUNDS, type RoomBounds } from "./room-bounds";
 export {
   DEFAULT_POSE,
   poses,
