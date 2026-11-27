@@ -13,9 +13,10 @@ export function GhostGrade() {
     () =>
       new GhostGradeEffect({
         tint: palette.mist,
-        desaturation: 0.62,
-        tintStrength: 0.18,
-        vignette: 0.55,
+        // Lighter than the first pass so the rooms' real colour and light still read.
+        desaturation: 0.35,
+        tintStrength: 0.12,
+        vignette: 0.35,
       }),
     [],
   );
