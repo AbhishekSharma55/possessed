@@ -19,7 +19,6 @@ import {
 } from "@possessed/scene-schema";
 import type { ReactElement } from "react";
 import type { Material } from "three";
-import { materials } from "./materials";
 import {
   buildApartmentLiving,
   buildCandle,
@@ -34,8 +33,8 @@ import {
   buildGift,
   buildJackOLantern,
   buildKitchenDoorway,
+  buildFigure,
   buildLaptop,
-  buildMannequin,
   buildNote,
   buildPhone,
   buildShelf,
@@ -43,8 +42,10 @@ import {
   buildSpeaker,
   buildStickyNote,
   buildTable,
-  type MannequinVariant,
+  type FigureBuild,
+  type FigureVariant,
 } from "./placeholder-assets";
+import type { OutfitName } from "./interior-materials";
 import type { Pose } from "./poses";
 
 export type AssetCategory = "room" | "model" | "prop";
@@ -81,11 +82,19 @@ const prop = (build: () => ReactElement): AssetEntry => ({
   category: "prop",
   build,
 });
-const mannequin = (scale: number, variant: MannequinVariant): AssetEntry => ({
+/**
+ * A clothed figure. `material` (an override) is ignored: figures keep their own clothing
+ * materials, and CharacterFigure adds the hover glow on top.
+ */
+const human = (
+  build: FigureBuild,
+  variant: FigureVariant,
+  outfit: OutfitName,
+  scale: number,
+): AssetEntry => ({
   kind: "primitive",
   category: "model",
-  build: ({ pose, material }) =>
-    buildMannequin(pose, material ?? materials.mannequin, { scale, variant }),
+  build: ({ pose }) => buildFigure(pose, { build, variant, outfit, scale }),
 });
 
 const rooms = {
@@ -95,12 +104,12 @@ const rooms = {
 } satisfies Record<RoomTemplate, AssetEntry>;
 
 const models = {
-  "mannequin-f-coat": mannequin(0.97, "coat"),
-  "mannequin-f-casual": mannequin(0.95, "casual"),
-  "mannequin-f-student": mannequin(0.9, "student"),
-  "mannequin-m-casual": mannequin(1.02, "casual"),
-  "mannequin-m-hoodie": mannequin(1.03, "hoodie"),
-  "mannequin-m-student": mannequin(0.95, "student"),
+  "mannequin-f-coat": human("f", "coat", "coat", 0.97),
+  "mannequin-f-casual": human("f", "casual", "casualF", 0.95),
+  "mannequin-f-student": human("f", "student", "studentF", 0.92),
+  "mannequin-m-casual": human("m", "casual", "casualM", 1.02),
+  "mannequin-m-hoodie": human("m", "hoodie", "hoodieM", 1.03),
+  "mannequin-m-student": human("m", "student", "studentM", 0.97),
 } satisfies Record<ModelKey, AssetEntry>;
 
 const props = {

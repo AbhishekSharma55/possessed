@@ -34,7 +34,7 @@
   flex: none;
   width: 44px;
   height: 24px;
-  border: var(--border-faint);
+  border: var(--border-royal);
   border-radius: var(--radius-full);
   background: var(--void-raised);
   transition:

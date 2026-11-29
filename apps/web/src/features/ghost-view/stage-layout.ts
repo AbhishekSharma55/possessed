@@ -67,12 +67,66 @@ export function objectYaw(object: SceneObject, scene: Scene): number {
 
 export type CameraPose = { position: Vec3; lookAt: Vec3 };
 
-/** A three-quarter view of the room from the open (+Z) side, high enough to see everyone. */
-export function ghostCameraPose(roomTemplate: string): CameraPose {
+/** Ceiling height the ghost camera must stay under (the lowest room is 3.1 m). */
+const CAMERA_CEILING = 2.75;
+/** Keep the lens this far from any wall. */
+const WALL_MARGIN = 0.3;
+
+export type GhostOrbit = {
+  target: Vec3;
+  minDistance: number;
+  maxDistance: number;
+  minPolarAngle: number;
+  maxPolarAngle: number;
+  /** Full turn: the ghost can look at every wall. */
+  minAzimuthAngle: number;
+  maxAzimuthAngle: number;
+};
+
+/**
+ * Orbit limits for the ghost view. The ghost circles the middle of the room, all the way
+ * round (360°), and stays INSIDE it: every reachable position is under the ceiling and clear
+ * of all four walls, so the room always fills the frame instead of floating in the void.
+ */
+export function ghostOrbit(roomTemplate: string): GhostOrbit {
   const { halfWidth, halfDepth } = roomBounds(roomTemplate);
+  const target: Vec3 = [0, 0.9, 0];
+  const minPolarAngle = 1.05;
+  const maxPolarAngle = 1.42;
+  // The horizontal radius is at most the distance, so this clears every wall at any angle.
+  const maxDistance = Math.min(
+    Math.min(halfWidth, halfDepth) - WALL_MARGIN,
+    (CAMERA_CEILING - target[1]) / Math.cos(minPolarAngle),
+  );
   return {
-    position: [halfWidth * 1.15, 3.4, halfDepth * 2.15],
-    lookAt: [-0.3, 0.8, -halfDepth * 0.15],
+    target,
+    minDistance: Math.min(1.4, maxDistance * 0.6),
+    maxDistance,
+    minPolarAngle,
+    maxPolarAngle,
+    minAzimuthAngle: Number.NEGATIVE_INFINITY,
+    maxAzimuthAngle: Number.POSITIVE_INFINITY,
+  };
+}
+
+/**
+ * The starting ghost view: near the front of the room, a little above head height, looking
+ * across it the way a film camera would. Drag to turn all the way round.
+ */
+export function ghostCameraPose(roomTemplate: string): CameraPose {
+  const orbit = ghostOrbit(roomTemplate);
+  const distance = orbit.maxDistance * 0.97;
+  const polar = 1.15;
+  const azimuth = 0.35;
+  const [tx, ty, tz] = orbit.target;
+  const horizontal = distance * Math.sin(polar);
+  return {
+    position: [
+      tx + horizontal * Math.sin(azimuth),
+      ty + distance * Math.cos(polar),
+      tz + horizontal * Math.cos(azimuth),
+    ],
+    lookAt: orbit.target,
   };
 }
 

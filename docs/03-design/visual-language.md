@@ -56,9 +56,12 @@ With `prefers-reduced-motion`, every camera move becomes a 0.6 s crossfade. See 
 
 ## 3D style
 
-- **Low-poly with painterly textures** and baked lighting, plus a small number of real-time lights (candles, phone screens).
-- Characters are **stylised mannequins** with simple faces and clear silhouettes. They are frozen mid-gesture, which reads as both eerie and clear.
-- Decision on custom models vs. licensed packs: PRD question Q1, owner Person A.
+- **Realistic, filmed look** (updated Nov 2026). Rooms are detailed interiors with PBR materials and procedural textures (oak boards, tiles, plaster, fabric, rugs), painted at runtime so they add no download size. Each room has one shadow-casting sun or moon light through real window openings, a fill light and a baked reflection environment.
+  - Scene 1 apartment: Halloween night, panelled slate walls, a library wall, French windows with velvet curtains, moonlight and a brass chandelier.
+  - Scene 2 classroom: 3:15 PM, low golden sun through steel windows, ceiling panels, whiteboard, a glass cabinet with globes, paper bats on the glass.
+- **Camera lens finish**, always on and outside the 4-effect perception budget: bloom on flames, bulbs and windows, ACES filmic tone mapping, a soft vignette, film grain (off in calm mode) and FXAA.
+- Characters are **clothed procedural figures** (knees, elbows, hands, faces, hair, outfits per model key), frozen mid-gesture. Looks never change what a perspective knows (ADR-0003).
+- Real rigged `.glb` characters can still replace any model key in `asset-registry.ts`: PRD question Q1, owner Person A.
 
 ## Sound
 

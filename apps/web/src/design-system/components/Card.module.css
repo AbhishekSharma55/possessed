@@ -4,9 +4,10 @@
   gap: var(--space-2);
   width: 100%;
   padding: var(--space-4);
-  border: var(--border-faint);
-  border-radius: var(--radius-md);
-  background: var(--void-raised);
+  border: var(--border-royal);
+  border-radius: var(--radius-sm);
+  background: var(--royal-bg);
+  box-shadow: var(--royal-frame);
   color: var(--bone);
   text-align: left;
   transition:
@@ -25,8 +26,8 @@
 }
 
 .clickable:hover {
-  border-color: var(--candle);
-  box-shadow: var(--glow-candle);
+  border-color: var(--gold);
+  box-shadow: var(--royal-frame), var(--glow-candle);
 }
 
 .card:disabled {
@@ -54,11 +55,15 @@
   color: var(--ecto);
 }
 
-/* evidence: found-document feel */
+/* evidence: found-document feel, like aged paper under brass */
 .evidence {
   font-family: var(--font-evidence);
   font-size: var(--text-md);
-  background: color-mix(in srgb, var(--truth) 6%, var(--void-raised));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--truth) 9%, var(--void-raised)),
+    color-mix(in srgb, var(--truth) 4%, var(--void-raised))
+  );
   border-radius: var(--radius-sm);
 }
 
@@ -112,17 +117,19 @@
   pointer-events: none;
 }
 
-/* character: hover card */
+/* character: hover card, a brass frame with the ghost's ecto glow */
 .character {
-  border-color: color-mix(in srgb, var(--ecto) 45%, transparent);
-  background: var(--panel-bg);
+  border-color: var(--gold-line);
+  background: var(--royal-bg);
   backdrop-filter: var(--panel-blur);
   -webkit-backdrop-filter: var(--panel-blur);
-  box-shadow: var(--glow-ecto);
+  box-shadow: var(--royal-frame), var(--glow-ecto);
 }
 
 .character .title {
   font-size: var(--text-lg);
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
 }
 
 .character .body {

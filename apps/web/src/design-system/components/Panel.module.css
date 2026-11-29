@@ -1,7 +1,10 @@
+/* Royal panel: deep plum-black glass, a brass hairline and an inner double frame. */
 .panel {
-  border: var(--border-faint);
-  border-radius: var(--radius-lg);
-  background: var(--panel-bg);
+  position: relative;
+  border: var(--border-royal);
+  border-radius: var(--radius-sm);
+  background: var(--royal-bg);
+  box-shadow: var(--royal-frame), var(--royal-shadow);
   backdrop-filter: var(--panel-blur);
   -webkit-backdrop-filter: var(--panel-blur);
   color: var(--bone);
@@ -15,6 +18,15 @@
   padding: var(--space-4);
 }
 
+/* Large panels get gold corner brackets just inside the frame. */
 .lg {
   padding: var(--space-8);
+}
+
+.lg::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-2);
+  background: var(--royal-corners);
+  pointer-events: none;
 }

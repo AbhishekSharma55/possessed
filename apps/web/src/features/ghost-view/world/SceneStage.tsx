@@ -58,17 +58,18 @@ export function SceneStage() {
     <>
       <DevStageReadout />
       <SceneContent>
-        <fog attach="fog" args={[fogColor, 5, 15]} />
+        {/* Distant haze only: the room itself stays clear and readable. */}
+        <fog attach="fog" args={[fogColor, 9, 24]} />
 
-        {/* Low, cool ambient plus warm candle light: the only real light sources. */}
-        <ambientLight intensity={0.45} color={palette.mist} />
-        <hemisphereLight args={[palette.mist, palette.void, 0.35]} />
+        {/* The room brings its own sun or moon, fill and reflections (world/core rooms).
+            Here: a faint ambient floor plus warm light from the scene's candles and lanterns. */}
+        <ambientLight intensity={0.08} color={palette.mist} />
         {lights.map((light) => (
           <pointLight
             key={light.objectId}
             position={[...light.position]}
-            intensity={4}
-            distance={6}
+            intensity={2.2}
+            distance={4}
             decay={2}
             color={palette.candle}
           />

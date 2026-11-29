@@ -25,10 +25,22 @@
   letter-spacing: -0.01em;
 }
 
+/* Page and dialog headings in brass; smaller headings stay bone for readability. */
+.default.level1,
+.default.level2 {
+  color: var(--gold-bright);
+  letter-spacing: 0.01em;
+}
+
+/* Title and scene names: engraved gold lettering. */
 .title {
   font-family: var(--font-title);
   font-weight: 700;
   letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--void) 80%, transparent),
+    0 0 18px color-mix(in srgb, var(--candle) 30%, transparent);
 }
 
 .title.level1 {

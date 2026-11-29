@@ -8,12 +8,30 @@
   animation: shell-in var(--dur-crossfade) var(--ease-out) both;
 }
 
+/* Full screens: a candle-lit hall. A warm glow from above fades into deep plum-black. */
 .solid {
-  background: var(--void);
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      color-mix(in srgb, var(--candle) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 50% 120%,
+      color-mix(in srgb, var(--curse) 18%, transparent),
+      transparent 60%
+    ),
+    var(--void);
 }
 
 .translucent {
-  background: color-mix(in srgb, var(--void) 80%, transparent);
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      color-mix(in srgb, var(--candle) 10%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--void) 80%, transparent);
   backdrop-filter: var(--panel-blur);
   -webkit-backdrop-filter: var(--panel-blur);
 }

@@ -1,6 +1,7 @@
 // Camera placement for each moment of the experience, as pure functions. The CameraDirector
 // samples these every frame. Inputs are PerceptionLayers viewpoints and public scene layout.
 import type { PerceptionLayers, Scene } from "@possessed/scene-schema";
+import { roomBounds } from "@/features/ghost-view";
 import type { Vec3 } from "@/world/core";
 import {
   easeInOut,
@@ -114,5 +115,11 @@ export function railPose(scene: Scene, step: number): CameraPose | null {
   const object = scene.objects.find((o) => o.id === objectId);
   if (object === undefined) return null;
   const [x, y, z] = object.position;
-  return { position: [x * 0.6, 2.4, z + 3.4], lookAt: [x, Math.max(y, 0.8), z] };
+  // In front of and above the object, but always inside the room (never out in the void).
+  const { halfWidth, halfDepth } = roomBounds(scene.setting.roomTemplate);
+  const inside = (value: number, half: number) => Math.max(-half + 0.4, Math.min(half - 0.4, value));
+  return {
+    position: [inside(x * 0.6, halfWidth), 2.3, inside(z + 3.4, halfDepth)],
+    lookAt: [x, Math.max(y, 0.8), z],
+  };
 }

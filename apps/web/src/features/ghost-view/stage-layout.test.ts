@@ -5,6 +5,7 @@ import sceneTwoJson from "../../../public/scenes/scene-02-the-group-project.json
 import { loadScene } from "../../engine/scene-loader";
 import {
   ghostCameraPose,
+  ghostOrbit,
   MAX_PROP_LIGHTS,
   objectYaw,
   propLights,
@@ -56,11 +57,40 @@ describe("room bounds and camera", () => {
     expect(roomBounds("castle")).toEqual({ halfWidth: 3.5, halfDepth: 3 });
   });
 
-  it("puts the ghost camera outside the open side of the room, looking in", () => {
-    const pose = ghostCameraPose("apartment-living");
-    expect(pose.position[2]).toBeGreaterThan(roomBounds("apartment-living").halfDepth);
-    expect(pose.position[1]).toBeGreaterThan(pose.lookAt[1]);
-  });
+  it.each(["apartment-living", "classroom", "generic-room"])(
+    "starts the ghost camera inside the %s, under the ceiling, looking down into it",
+    (template) => {
+      const pose = ghostCameraPose(template);
+      const { halfWidth, halfDepth } = roomBounds(template);
+      expect(Math.abs(pose.position[0])).toBeLessThan(halfWidth);
+      expect(Math.abs(pose.position[2])).toBeLessThan(halfDepth);
+      expect(pose.position[1]).toBeLessThan(3.1);
+      expect(pose.position[1]).toBeGreaterThan(pose.lookAt[1]);
+    },
+  );
+
+  it.each(["apartment-living", "classroom", "generic-room"])(
+    "keeps every reachable orbit position inside the %s",
+    (template) => {
+      const orbit = ghostOrbit(template);
+      const { halfWidth, halfDepth } = roomBounds(template);
+      expect(orbit.minAzimuthAngle).toBe(Number.NEGATIVE_INFINITY);
+      expect(orbit.maxAzimuthAngle).toBe(Number.POSITIVE_INFINITY);
+      for (const polar of [orbit.minPolarAngle, orbit.maxPolarAngle]) {
+        // A full turn: every direction, including facing the front wall.
+        for (let step = 0; step < 16; step += 1) {
+          const azimuth = (step / 16) * Math.PI * 2;
+          const d = orbit.maxDistance;
+          const x = orbit.target[0] + d * Math.sin(polar) * Math.sin(azimuth);
+          const y = orbit.target[1] + d * Math.cos(polar);
+          const z = orbit.target[2] + d * Math.sin(polar) * Math.cos(azimuth);
+          expect(Math.abs(x)).toBeLessThan(halfWidth);
+          expect(Math.abs(z)).toBeLessThan(halfDepth);
+          expect(y).toBeLessThan(3.1);
+        }
+      }
+    },
+  );
 });
 
 describe("propLights", () => {

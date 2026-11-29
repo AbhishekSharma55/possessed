@@ -11,7 +11,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Vector3 } from "three";
 import { characterViewpoint } from "@/engine/perception";
-import { ghostCameraPose } from "@/features/ghost-view";
+import { ghostCameraPose, ghostOrbit } from "@/features/ghost-view";
 import { selectMode, selectPerception, selectScene, selectTransition } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { useCalmMode } from "@/world/core";
@@ -50,6 +50,7 @@ export function CameraDirector() {
     () => (scene ? ghostCameraPose(scene.setting.roomTemplate) : null),
     [scene],
   );
+  const orbit = useMemo(() => (scene ? ghostOrbit(scene.setting.roomTemplate) : null), [scene]);
   const run = useRef<Run | null>(null);
   // Curse-lifted replay: the last framed step, and the calm-mode cut in progress.
   const railStep = useRef<number | null>(null);
@@ -172,7 +173,7 @@ export function CameraDirector() {
   });
 
   // Orbit only in settled ghost view. Unmounted otherwise, so it can never fight the director.
-  if (mode !== "ghost" || transition !== null || perception !== null || !ghost) return null;
+  if (mode !== "ghost" || transition !== null || perception !== null || !ghost || !orbit) return null;
   lookTarget.set(...ghost.lookAt);
   return (
     <OrbitControls
@@ -183,12 +184,13 @@ export function CameraDirector() {
       dampingFactor={0.08}
       rotateSpeed={0.5}
       zoomSpeed={0.6}
-      minDistance={4}
-      maxDistance={10}
-      minPolarAngle={0.55}
-      maxPolarAngle={1.35}
-      minAzimuthAngle={-1}
-      maxAzimuthAngle={1}
+      // Limits keep the camera inside the room (ghost-view's ghostOrbit).
+      minDistance={orbit.minDistance}
+      maxDistance={orbit.maxDistance}
+      minPolarAngle={orbit.minPolarAngle}
+      maxPolarAngle={orbit.maxPolarAngle}
+      minAzimuthAngle={orbit.minAzimuthAngle}
+      maxAzimuthAngle={orbit.maxAzimuthAngle}
       onChange={(event) => {
         // Keep the director's idea of "what the camera looks at" in sync with the orbit.
         const controls = event?.target as { target?: Vector3 } | undefined;
