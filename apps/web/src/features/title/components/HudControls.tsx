@@ -9,6 +9,7 @@ import {
   MuteIcon,
   Overlay,
   Text,
+  Toggle,
   UnmuteIcon,
 } from "@/design-system";
 import { selectMode, selectSettings } from "@/state/selectors";
@@ -21,6 +22,7 @@ export function HudControls() {
   const settings = useGameStore(selectSettings);
   const setMuted = useGameStore((s) => s.setMuted);
   const setCalmMode = useGameStore((s) => s.setCalmMode);
+  const setHighContrast = useGameStore((s) => s.setHighContrast);
   // UI-only state: whether the help panel is open.
   const [helpOpen, setHelpOpen] = useState(false);
 
@@ -54,6 +56,12 @@ export function HudControls() {
       <Overlay open={helpOpen} onClose={() => setHelpOpen(false)} title={copy.helpTitle}>
         <div className={styles.help}>
           <Text>{copy.helpIntro}</Text>
+          <Toggle
+            label={copy.contrastLabel}
+            description={copy.contrastDescription}
+            checked={settings.highContrast}
+            onChange={setHighContrast}
+          />
           <dl className={styles.keys}>
             {copy.helpKeys.map((item) => (
               <div key={item.key} className={styles.row}>

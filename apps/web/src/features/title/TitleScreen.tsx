@@ -11,6 +11,7 @@ export function TitleScreen() {
   const loadSceneFromUrl = useGameStore((s) => s.loadSceneFromUrl);
   const setMode = useGameStore((s) => s.setMode);
   const setCalmMode = useGameStore((s) => s.setCalmMode);
+  const setHighContrast = useGameStore((s) => s.setHighContrast);
   const settings = useGameStore(selectSettings);
   const loadError = useGameStore((s) => s.loadError);
   const [first, ...others] = STORY_SCENES;
@@ -41,12 +42,20 @@ export function TitleScreen() {
           </Button>
         </div>
 
-        <Toggle
-          label={copy.calmLabel}
-          description={copy.calmDescription}
-          checked={settings.calmMode}
-          onChange={setCalmMode}
-        />
+        <div className={styles.settings}>
+          <Toggle
+            label={copy.calmLabel}
+            description={copy.calmDescription}
+            checked={settings.calmMode}
+            onChange={setCalmMode}
+          />
+          <Toggle
+            label={copy.contrastLabel}
+            description={copy.contrastDescription}
+            checked={settings.highContrast}
+            onChange={setHighContrast}
+          />
+        </div>
 
         {loadError ? (
           <Text tone="muted" size="sm">

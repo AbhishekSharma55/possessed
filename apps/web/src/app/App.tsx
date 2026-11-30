@@ -13,12 +13,14 @@ import { useGameStore } from "@/state/store";
 import { screens } from "./screens";
 import { useDevSceneParam } from "./use-dev-scene-param";
 import { useGlobalKeys } from "./use-global-keys";
+import { useHighContrast } from "./use-high-contrast";
 
 export function App() {
   const mode = useGameStore(selectMode);
   const Screen = screens[mode];
   // Mirrors calm mode to <html data-calm-mode> for the CSS rules, app-wide.
   useCalmMode();
+  useHighContrast();
   useGlobalKeys();
   useDevSceneParam();
 

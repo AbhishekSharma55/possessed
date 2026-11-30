@@ -110,6 +110,20 @@
 }
 
 /*
+ * High contrast (F11, P1). `<html data-high-contrast>` is set from settings.highContrast.
+ * Secondary text moves towards bone, surfaces become opaque and lines become solid.
+ */
+:root[data-high-contrast] {
+  --mist: color-mix(in srgb, var(--bone) 78%, var(--void-raised));
+  --panel-bg: var(--void-raised);
+  --panel-blur: none;
+  --royal-bg: var(--void);
+  --gold-line: var(--gold-bright);
+  --gold-faint: color-mix(in srgb, var(--gold) 45%, transparent);
+  --border-faint: 1px solid var(--bone);
+}
+
+/*
  * Calm mode (AGENTS.md §4.3). Long moves collapse to the crossfade and slides
  * become fades. `useCalmMode()` sets `data-calm-mode` on <html> when either the
  * in-app setting or `prefers-reduced-motion` is on; the media query covers the
