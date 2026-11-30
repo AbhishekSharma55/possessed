@@ -2,7 +2,7 @@
 node_modules/
 .pnpm-store/
 
-# Build output
+# Build output (.vercel/output is assembled by services/scene-ai/scripts/build-vercel.mjs)
 dist/
 build/
 .vercel/
@@ -12,6 +12,10 @@ build/
 .env
 .env.*
 !.env.example
+
+# Playwright output
+test-results/
+playwright-report/
 
 # Logs
 *.log

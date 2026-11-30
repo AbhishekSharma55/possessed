@@ -19,6 +19,7 @@ import {
   type Color,
 } from "three";
 import type { V3 } from "./kit";
+import { useQualityTier } from "./quality";
 
 export type LightPanel = {
   shape: "rect" | "circle";
@@ -41,8 +42,11 @@ type RoomEnvironmentProps = {
 export function RoomEnvironment({ panels, ambient, intensity }: RoomEnvironmentProps) {
   const gl = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);
+  // Minimal quality skips image-based light: every lit pixel saves the environment lookups.
+  const tier = useQualityTier();
 
   useLayoutEffect(() => {
+    if (tier === 0) return;
     const bake = new Scene();
     const disposables: Array<{ dispose: () => void }> = [];
     const room = new Mesh(
@@ -79,7 +83,7 @@ export function RoomEnvironment({ panels, ambient, intensity }: RoomEnvironmentP
       target.dispose();
       for (const item of disposables) item.dispose();
     };
-  }, [gl, scene, panels, ambient, intensity]);
+  }, [gl, scene, panels, ambient, intensity, tier]);
 
   return null;
 }

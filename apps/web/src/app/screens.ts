@@ -15,7 +15,9 @@ export type { Mode };
 export const screens: Record<Mode, ComponentType | undefined> = {
   title: TitleScreen,
   ghost: GhostViewScreen,
-  possessed: undefined, // TODO(A3): possession screen
+  // No full screen while possessed: the view is the 3D scene itself, with its HUD drawn by
+  // PossessionHud, PerceptionLayer and InspectHud (mounted once in App.tsx).
+  possessed: undefined,
   grimoire: GrimoireScreen,
   "curse-lifted": CurseLiftedScreen,
   reflection: ReflectionScreen,

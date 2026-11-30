@@ -2,6 +2,8 @@
 export { handleGenerateScene } from "./handler";
 export type { Deps, RequestContext } from "./handler";
 export { createClaudeClient, unconfiguredClaudeClient } from "./claude";
+export { createOpenRouterClient } from "./openrouter";
+export { createModelClient } from "./model-client";
 export { createRateLimiter } from "./rate-limit";
-export { readConfig } from "./config";
+export { readConfig, type Config, type Provider } from "./config";
 export type { ApiResponseBody, ClaudeClient, RateLimiter } from "./types";

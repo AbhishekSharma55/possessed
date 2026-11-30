@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import mockScene from "../../public/scenes/mock-scene.json";
 import sceneOne from "../../public/scenes/scene-01-the-empty-chair.json";
 import { collectEvidence } from "./evidence";
-import { characterFacing, characterViewpoint, resolvePerception } from "./perception";
+import {
+  characterFacing,
+  characterViewpoint,
+  overheardProgress,
+  resolvePerception,
+} from "./perception";
 import { emptyProgress, exposeAssumption } from "./progress";
 import { loadScene } from "./scene-loader";
 
@@ -127,5 +132,43 @@ describe("characterViewpoint", () => {
 
   it("throws for an unknown character", () => {
     expect(() => characterViewpoint(emptyChair, "nobody")).toThrow(/nobody/);
+  });
+});
+
+describe("overheardProgress (issue #20)", () => {
+  const line = () => emptyChair.overheardLines?.[0];
+
+  it("shows nothing before anyone is possessed, and scenes without lines give an empty list", () => {
+    const [progress] = overheardProgress(emptyChair, new Set());
+    expect(progress?.words.every((w) => w === null)).toBe(true);
+    expect(progress?.complete).toBe(false);
+    expect(overheardProgress(mock, new Set(["neha"]))).toEqual([]);
+  });
+
+  it("fills in exactly the words each possessed character heard", () => {
+    const [maya] = overheardProgress(emptyChair, new Set(["maya"]));
+    expect(maya?.words).toEqual([null, null, "it's", "better", "if", "she", "doesn't", "come", "next", "time."]);
+    const [kabir] = overheardProgress(emptyChair, new Set(["kabir"]));
+    expect(kabir?.words.filter((w) => w !== null)).toEqual(["Aunty…"]);
+    // Riya heard none of it (she laughed at the same moment).
+    expect(overheardProgress(emptyChair, new Set(["riya"]))[0]?.heardIndexes).toEqual([]);
+  });
+
+  it("does not depend on the order of possession", () => {
+    const a = overheardProgress(emptyChair, new Set(["kabir", "maya"]));
+    const b = overheardProgress(emptyChair, new Set(["maya", "kabir"]));
+    expect(a).toEqual(b);
+  });
+
+  it("completes the sentence once every word is heard", () => {
+    const [done] = overheardProgress(emptyChair, new Set(["arjun"]));
+    expect(done?.complete).toBe(true);
+    expect(done?.words.join(" ")).toBe(line()?.words.join(" "));
+    expect(done?.words.join(" ")).toBe("Honestly, Aunty… it's better if she doesn't come next time.");
+  });
+
+  it("leak rule: never shows a word heard only by someone not yet possessed", () => {
+    const [progress] = overheardProgress(emptyChair, new Set(["maya", "riya"]));
+    expect(progress?.words.slice(0, 2)).toEqual([null, null]);
   });
 });

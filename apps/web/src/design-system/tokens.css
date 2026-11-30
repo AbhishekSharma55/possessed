@@ -52,8 +52,11 @@
   --border-faint: 1px solid color-mix(in srgb, var(--mist) 30%, transparent);
   --glow-candle: 0 0 24px color-mix(in srgb, var(--candle) 45%, transparent);
   --glow-ecto: 0 0 24px color-mix(in srgb, var(--ecto) 45%, transparent);
-  --panel-bg: color-mix(in srgb, var(--void-raised) 88%, transparent);
-  --panel-blur: blur(8px);
+  --panel-bg: color-mix(in srgb, var(--void-raised) 94%, transparent);
+  /* No backdrop blur. Panels sit over a WebGL canvas that redraws every frame, so a blur
+     behind them is recomputed every frame too; profiling showed it cost more than the whole
+     3D scene on integrated GPUs. Panels are near-opaque instead, which keeps text readable. */
+  --panel-blur: none;
 
   /* Royal finish (matches the palace interiors): brass-gold hairlines on deep plum-black.
      Every value is a mix of the palette above; no new hex colours. */
@@ -64,8 +67,8 @@
   --border-royal: 1px solid var(--gold-line);
   --royal-bg: linear-gradient(
     180deg,
-    color-mix(in srgb, color-mix(in srgb, var(--void-raised) 88%, var(--curse)) 90%, transparent) 0%,
-    color-mix(in srgb, var(--void) 94%, transparent) 100%
+    color-mix(in srgb, color-mix(in srgb, var(--void-raised) 88%, var(--curse)) 95%, transparent) 0%,
+    color-mix(in srgb, var(--void) 97%, transparent) 100%
   );
   /* An inner hairline 4 px inside the border: the classic double frame. */
   --royal-frame: inset 0 0 0 3px transparent, inset 0 0 0 4px var(--gold-faint);
@@ -107,6 +110,20 @@
   /* Motion distance for DOM enter/exit (slide offset). Calm mode sets it to 0,
      so every slide becomes a pure fade. */
   --motion-distance: 8px;
+}
+
+/*
+ * High contrast (F11, P1). `<html data-high-contrast>` is set from settings.highContrast.
+ * Secondary text moves towards bone, surfaces become opaque and lines become solid.
+ */
+:root[data-high-contrast] {
+  --mist: color-mix(in srgb, var(--bone) 78%, var(--void-raised));
+  --panel-bg: var(--void-raised);
+  --panel-blur: none;
+  --royal-bg: var(--void);
+  --gold-line: var(--gold-bright);
+  --gold-faint: color-mix(in srgb, var(--gold) 45%, transparent);
+  --border-faint: 1px solid var(--bone);
 }
 
 /*

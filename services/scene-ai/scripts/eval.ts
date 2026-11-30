@@ -1,11 +1,12 @@
-// Runs the 20-prompt test set against the real Claude API. Run: pnpm --filter @possessed/scene-ai eval
-// Skips (exit 0) when ANTHROPIC_API_KEY is not set. Writes services/scene-ai/eval-results.md.
+// Runs the 20-prompt test set against the real model API (OpenRouter by default, ADR-0005).
+// Run: pnpm --filter @possessed/scene-ai eval
+// Skips (exit 0) when no API key is set. Writes services/scene-ai/eval-results.md.
 // Prompts and names are never printed; only ids, outcomes and timings are.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { createClaudeClient } from "../src/claude";
 import { readConfig } from "../src/config";
+import { createModelClient } from "../src/model-client";
 import { handleGenerateScene } from "../src/handler";
 import { createRateLimiter } from "../src/rate-limit";
 
@@ -25,7 +26,7 @@ const config = readConfig(process.env);
 if (config.apiKey === undefined) {
   print(
     [
-      "ANTHROPIC_API_KEY is not set, so the evaluation was skipped.",
+      "No API key is set (OPENROUTER_API_KEY or ANTHROPIC_API_KEY), so the evaluation was skipped.",
       "To run it: copy services/scene-ai/.env.example to services/scene-ai/.env, add your key,",
       "then run: pnpm --filter @possessed/scene-ai eval",
     ].join("\n"),
@@ -56,7 +57,7 @@ type Row = {
 };
 
 const now = () => Date.now();
-const claude = createClaudeClient({ apiKey: config.apiKey, model: config.model });
+const claude = createModelClient(config);
 const rows: Row[] = [];
 
 for (const prompt of prompts) {
@@ -96,7 +97,7 @@ const validRate = sceneRows.length === 0 ? 0 : (firstTry + afterRepair) / sceneR
 const lines = [
   "# Your Story evaluation results",
   "",
-  `Model: \`${config.model}\` · Run: ${new Date().toISOString()}`,
+  `Provider: ${config.provider} · Model: \`${config.model}\` · Run: ${new Date().toISOString()}`,
   "",
   "| Measure | Result | Target |",
   "|---|---|---|",

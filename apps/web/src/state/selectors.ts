@@ -2,7 +2,7 @@
 import type { Assumption, Evidence, PerceptionLayers } from "@possessed/scene-schema";
 import { exposureReport, isCurseLifted, type ExposureReportEntry } from "../engine/curse";
 import { visibleAssumptions } from "../engine/exposure";
-import { resolvePerception } from "../engine/perception";
+import { overheardProgress, resolvePerception, type OverheardProgress } from "../engine/perception";
 import type { Progress } from "../engine/progress";
 import type { GameState } from "./store";
 
@@ -79,3 +79,15 @@ export const selectExposureReport: (state: GameState) => ExposureReportEntry[] =
   (s) => [s.scene, s.exposedAssumptionIds],
   (s) => (s.scene === null ? [] : exposureReport(s.scene, toProgress(s))),
 );
+
+const NO_OVERHEARD: OverheardProgress[] = [];
+
+/** Overheard sentences, filled in with the words of every character possessed so far. */
+export const selectOverheard: (state: GameState) => OverheardProgress[] = memoizeOnInputs(
+  (s) => [s.scene, s.visitedCharacterIds],
+  (s) => (s.scene === null ? NO_OVERHEARD : overheardProgress(s.scene, s.visitedCharacterIds)),
+);
+
+export const selectGazeTargetObjectId = (state: GameState) => state.gazeTargetObjectId;
+export const selectNoticedObjectIds = (state: GameState) => state.noticedObjectIds;
+export const selectApproachedCharacterId = (state: GameState) => state.approachedCharacterId;

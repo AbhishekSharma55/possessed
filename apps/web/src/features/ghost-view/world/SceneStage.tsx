@@ -5,9 +5,10 @@
 // Leak rule: this reads only public layout (positions, asset keys, poses) plus
 // PerceptionLayers. Objects are never unmounted; perception hides them with fog (A4).
 import type { ThreeEvent } from "@react-three/fiber";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { characterFacing } from "@/engine/perception";
 import {
+  selectApproachedCharacterId,
   selectHoveredCharacterId,
   selectMode,
   selectPerception,
@@ -21,9 +22,13 @@ import {
   SceneContent,
   mix,
   palette,
+  refreshShadows,
+  useQualityTier,
+  type QualityTier,
   type Vec3,
 } from "@/world/core";
 import { DevStageReadout } from "../components/DevStageReadout";
+import { isDragging } from "../controls";
 import { usePossess } from "../hooks/use-possess";
 import { objectYaw, propLights, roomBounds } from "../stage-layout";
 import { FrozenParticles } from "./FrozenParticles";
@@ -32,14 +37,22 @@ import { PerfProbe } from "./PerfProbe";
 
 /** Characters can be hovered and possessed in these modes. */
 const INTERACTIVE_MODES = new Set(["ghost", "possessed"]);
+/** Candle and lantern lights kept at each quality tier (2 full, 1 reduced, 0 minimal). */
+const PROP_LIGHTS_BY_TIER: Record<QualityTier, number> = { 2: 2, 1: 1, 0: 0 };
 
 export function SceneStage() {
   const scene = useGameStore(selectScene);
   const mode = useGameStore(selectMode);
   const perception = useGameStore(selectPerception);
   const hoveredId = useGameStore(selectHoveredCharacterId);
+  const approachedId = useGameStore(selectApproachedCharacterId);
   const setHovered = useGameStore((s) => s.setHoveredCharacter);
   const possess = usePossess();
+
+  const quality = useQualityTier();
+  const possessedId = perception?.characterId ?? null;
+  // The possessed figure is hidden: redraw the static shadow map without it (and with it again).
+  useEffect(() => refreshShadows(), [possessedId]);
 
   const facing = useMemo(() => (scene ? characterFacing(scene) : {}), [scene]);
   const fogColor = useMemo(() => mix("mist", "void", 0.78), []);
@@ -52,7 +65,8 @@ export function SceneStage() {
   if (scene === null || mode === "title" || mode === "your-story-input") return null;
 
   const interactive = INTERACTIVE_MODES.has(mode);
-  const lights = propLights(scene);
+  // Point lights are paid for on every lit pixel: fewer of them as quality steps down.
+  const lights = propLights(scene).slice(0, PROP_LIGHTS_BY_TIER[quality]);
 
   return (
     <>
@@ -100,7 +114,7 @@ export function SceneStage() {
               pose={character.pose}
               position={character.position}
               rotationY={facing[character.id] ?? 0}
-              glow={interactive && hoveredId === character.id}
+              glow={interactive && (hoveredId === character.id || approachedId === character.id)}
               onPointerOver={(event: ThreeEvent<PointerEvent>) => {
                 if (!interactive) return;
                 event.stopPropagation();
@@ -113,6 +127,9 @@ export function SceneStage() {
               }}
               onClick={(event: ThreeEvent<MouseEvent>) => {
                 if (!interactive || perception?.characterId === character.id) return;
+                // A drag turns the view, and a click while possessed inspects the clue in
+                // view (CameraDirector); neither should also possess someone.
+                if (isDragging() || useGameStore.getState().gazeTargetObjectId !== null) return;
                 event.stopPropagation();
                 document.body.style.cursor = "";
                 possess(character.id);

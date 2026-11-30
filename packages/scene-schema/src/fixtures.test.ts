@@ -10,6 +10,9 @@ import generatedKeyCount from "./__fixtures__/invalid/generated-key-count.json";
 import generatedTextLength from "./__fixtures__/invalid/generated-text-length.json";
 import generatedUnknownAsset from "./__fixtures__/invalid/generated-unknown-asset.json";
 import noMultiPerspectiveKey from "./__fixtures__/invalid/no-multi-perspective-key.json";
+import overheardBadListener from "./__fixtures__/invalid/overheard-bad-listener.json";
+import overheardIncomplete from "./__fixtures__/invalid/overheard-incomplete.json";
+import overheardIndexRange from "./__fixtures__/invalid/overheard-index-range.json";
 import refMissing from "./__fixtures__/invalid/ref-missing.json";
 import schemaVersion from "./__fixtures__/invalid/schema-version.json";
 import structure from "./__fixtures__/invalid/structure.json";
@@ -29,6 +32,9 @@ const FIXTURES: Record<RuleId, unknown> = {
   "generated-key-count": generatedKeyCount,
   "generated-text-length": generatedTextLength,
   "generated-unknown-asset": generatedUnknownAsset,
+  "overheard-bad-listener": overheardBadListener,
+  "overheard-index-range": overheardIndexRange,
+  "overheard-incomplete": overheardIncomplete,
 };
 
 /** Rules that unavoidably fire together with the fixture's own rule. */
@@ -40,7 +46,7 @@ const RULE_IDS = Object.keys(FIXTURES) as RuleId[];
 
 describe("invalid fixtures", () => {
   it("has one fixture for every rule ID", () => {
-    expect(RULE_IDS).toHaveLength(12);
+    expect(RULE_IDS).toHaveLength(15);
   });
 
   it.each(RULE_IDS)("%s fixture is rejected", (ruleId) => {

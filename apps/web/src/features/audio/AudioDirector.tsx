@@ -1,8 +1,9 @@
 // Audio (F12), mounted once by App.tsx. Follows the store: drone in the frozen scene, a whoosh
-// on every possession transition, the possessed character's heartbeat, a swell when the curse
-// lifts, and mute everywhere (M or the HUD button). Renders nothing.
+// on every possession transition, the possessed character's heartbeat, a glass chime when an
+// assumption shatters, a swell when the curse lifts, and mute everywhere (M or the HUD button).
+// Renders nothing.
 // No sound carries information the player needs, so the game stays fully playable muted.
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { selectMode, selectPerception, selectSettings, selectTransition } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { audioEngine, HEARTBEAT_BPM } from "./audio-engine";
@@ -14,6 +15,7 @@ export function AudioDirector() {
   const transition = useGameStore(selectTransition);
   const perception = useGameStore(selectPerception);
   const { muted } = useGameStore(selectSettings);
+  const exposed = useGameStore((s) => s.exposedAssumptionIds);
   const emotion = perception?.emotion ?? null;
 
   // Browsers allow audio only after a user gesture.
@@ -38,6 +40,14 @@ export function AudioDirector() {
   useEffect(() => {
     if (transitionKind) audioEngine.whoosh(transitionKind);
   }, [transitionKind]);
+
+  // A glass chime each time an assumption is exposed (it shatters in the Grimoire).
+  const exposedCount = exposed.size;
+  const lastExposed = useRef(exposedCount);
+  useEffect(() => {
+    if (exposedCount > lastExposed.current) audioEngine.chime();
+    lastExposed.current = exposedCount;
+  }, [exposedCount]);
 
   useEffect(() => {
     if (mode === "possessed" && emotion && transitionKind === null) {

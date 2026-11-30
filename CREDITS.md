@@ -13,7 +13,7 @@ Third-party assets and libraries used by POSSESSED, with their licenses. Add eve
 
 ## 3D models, textures and sounds
 
-None yet. Characters and props are drawn from simple shapes in code. When models or sounds are added (for example CC0 packs), list each one here with its source URL and license.
+None from third parties. Rooms, furniture and clothed figures are built from geometry in code. Textures (wood, tiles, plaster, fabric, rugs, window views) are painted on a canvas at runtime. Every sound is synthesised with the Web Audio API. If models or sounds are added later (for example CC0 packs), list each one here with its source URL and license.
 
 ## Main libraries
 

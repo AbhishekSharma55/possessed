@@ -12,9 +12,9 @@
 | Schema | **Zod** | Runtime validation of AI output with TypeScript types derived from one source | JSON Schema + Ajv |
 | Audio | **Howler.js** + Web Audio low-pass filter | Simple playback with filtering for the "muffled" effect | Tone.js |
 | Animation | **GSAP** or drei/three easing (decide in week 1) | Precise control of the possession timeline | Framer Motion (DOM only) |
-| AI | **Claude API** (`claude-sonnet-5-5`) with structured JSON output | Strong instruction following and reliable structured output. Fast enough for interactive use. | Other LLM providers |
+| AI | **OpenRouter** (`deepseek/deepseek-v4.1-flash-1017`) with JSON mode; **Claude API** (`claude-sonnet-5-5`) as a fallback | Low cost per scene, JSON mode and a reasoning-effort switch; the key we have. See ADR-0005. | Claude only (no key) |
 | Server | **One serverless function** (provider decided with hosting) | Small, zero ops | — |
-| Hosting | **Not decided yet** | Must serve a static site + one serverless function | Vercel, Netlify, Cloudflare Pages |
+| Hosting | **Vercel** (Build Output API v3: static site + one bundled Node function) | Serves the static build and `/api/generate-scene` from one origin, so no CORS; free tier is enough | Netlify, Cloudflare Pages |
 | Monorepo | **pnpm workspaces** | Shares `scene-schema` between web and service | Turborepo (overkill) |
 | Testing | **Vitest** (engine, schema), **Playwright** (one smoke test) | Fast unit tests for logic. One end-to-end test that the scene loads. | Jest |
 | Lint / format | ESLint + Prettier | Consistent code across two people | — |

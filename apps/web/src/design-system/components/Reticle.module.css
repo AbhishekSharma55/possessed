@@ -1,0 +1,51 @@
+.reticle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-hud);
+  width: var(--space-4);
+  height: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--bone) 45%, transparent);
+  border-radius: var(--radius-full);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out),
+    width var(--dur-hover) var(--ease-out),
+    height var(--dur-hover) var(--ease-out);
+}
+
+.reticle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bone) 70%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.active {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-color: var(--candle);
+  box-shadow: var(--glow-candle);
+}
+
+.active::after {
+  background: var(--candle);
+}
+
+/* Calm mode: the change is instant, nothing grows. */
+:global(:root[data-calm-mode]) .reticle {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reticle {
+    transition: none;
+  }
+}

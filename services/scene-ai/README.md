@@ -2,17 +2,17 @@
 
 The serverless endpoint that powers **Your Story mode**. It turns a user's description of a real misunderstanding into a validated scene.
 
-> **Status:** Built and tested with a fake Claude client. The real Claude calls and the evaluation have not been run yet (they need an API key).
+> **Status:** Built and tested with fake model clients. The evaluation against the real API has not been run yet (it needs a key in `.env`).
 
 - **Endpoint:** `POST /api/generate-scene`
-- **Model:** Claude API (`claude-sonnet-5-5`), overridable with `SCENE_AI_MODEL`
+- **Model:** OpenRouter `deepseek/deepseek-v4.1-flash-1017` by default (`OPENROUTER_MODEL`), or the Claude API (`claude-sonnet-5-5`) when only `ANTHROPIC_API_KEY` is set. See [ADR-0005](../../docs/decisions/ADR-0005-openrouter-for-your-story.md).
 - **Spec:** [.kiro/specs/your-story-mode](../../.kiro/specs/your-story-mode/requirements.md)
 - **Decision record:** [ADR-0004](../../docs/decisions/ADR-0004-ai-output-schema-validated.md)
 
 ## How it works
 
 ```
-request → validate (Zod) → rate limit → keyword screen → Claude safety screen → generate → validateScene → (one repair) → response
+request → validate (Zod) → rate limit → keyword screen → model safety screen → generate → validateScene → (one repair) → response
 ```
 
 `handleGenerateScene(body, { ip }, deps)` in `src/handler.ts` is hosting-agnostic: it takes a parsed body and returns a standard `Response`. Hosting is not decided yet, so the deployed function will be a thin wrapper around it, like `src/dev-server.ts`.
@@ -46,13 +46,18 @@ Copy `.env.example` to `.env` (git-ignored) and add your key. Without a key the 
 
 | Name | Where | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Local `.env` or hosting env vars, **never committed** | Claude API access |
+| `OPENROUTER_API_KEY` | Local `.env` or hosting env vars, **never committed** | OpenRouter access. When set, OpenRouter is used |
+| `OPENROUTER_MODEL` | Local `.env` or hosting env vars | Default `deepseek/deepseek-v4.1-flash-1017` |
+| `ANTHROPIC_API_KEY` | Local `.env` or hosting env vars, **never committed** | Optional fallback: Claude API, used only without an OpenRouter key |
+| `SCENE_AI_MODEL` | Local `.env` or hosting env vars | Claude model. Default `claude-sonnet-5-5` |
 | `RATE_LIMIT_PER_HOUR` | Local `.env` or hosting env vars | Requests per IP per hour. Default `10` |
-| `SCENE_AI_MODEL` | Local `.env` or hosting env vars | Default `claude-sonnet-5-5` |
 
-## Claude API rules for this model
+## Model API rules
 
-`src/claude.ts` follows the API rules for `claude-sonnet-5-5` (listed in its header comment): no sampling parameters, no `budget_tokens` or `thinking: disabled`, no assistant prefill, `stop_reason` checked before reading content, server-side refusal fallback enabled, and typed SDK errors. `src/claude.test.ts` covers each rule with fake SDK responses.
+- `src/openrouter.ts` (default): OpenAI-compatible chat completions with plain `fetch`. System prompt first, no assistant prefill, JSON mode, `reasoning.effort` `none` for the safety screen and `low` for generation. `finish_reason` is checked before reading content (`length` is truncated, `content_filter` or a refusal is a refusal), and 408/429/5xx or network failures are "busy". `src/openrouter.test.ts` covers each rule with a fake HTTP call.
+- `src/claude.ts` (fallback): the API rules for `claude-sonnet-5-5` listed in its header comment, covered by `src/claude.test.ts`.
+
+Both implement the same `ClaudeClient` seam (`src/types.ts`), chosen by `src/model-client.ts`.
 
 ## Privacy
 
@@ -63,7 +68,7 @@ User text is used for the request only. It is never stored, and the log line con
 | Path | Purpose |
 |---|---|
 | `src/handler.ts` | The endpoint logic |
-| `src/claude.ts`, `src/errors.ts` | Real Claude client and its error classes |
+| `src/openrouter.ts`, `src/claude.ts`, `src/model-client.ts`, `src/errors.ts` | Model clients (OpenRouter default, Claude fallback), the provider choice and the error classes |
 | `src/generate.ts` | Call, parse, validate, single repair |
 | `src/safety/` | Keyword pre-filter, Claude classifier, support resources |
 | `src/prompts/` | `system.md`, `repair.md`, `few-shot-empty-chair.json`, `build-prompt.ts` |

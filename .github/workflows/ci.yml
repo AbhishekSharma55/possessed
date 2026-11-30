@@ -35,6 +35,13 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Install Playwright Chromium
+        run: pnpm --filter @possessed/web exec playwright install --with-deps chromium
+
+      # Title → Scene 1 → possess Maya, against the production build (tech.md).
+      - name: Smoke test
+        run: pnpm --filter @possessed/web e2e
+
       - name: Validate scenes
         run: |
           shopt -s nullglob

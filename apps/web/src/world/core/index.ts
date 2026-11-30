@@ -42,6 +42,13 @@ export {
   type Seat,
   type Vec3,
 } from "./poses";
+export {
+  getQualityTier,
+  refreshShadows,
+  setQualityTier,
+  useQualityTier,
+  type QualityTier,
+} from "./quality";
 export { RoomLoader } from "./RoomLoader";
 export { SceneCanvas, SceneContent } from "./SceneCanvas";
 export { useCalmMode, usePrefersReducedMotion } from "./use-calm-mode";

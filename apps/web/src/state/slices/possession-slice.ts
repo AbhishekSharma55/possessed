@@ -26,7 +26,21 @@ export type PossessionSlice = {
   /** Return to ghost view immediately. */
   leaveBody: () => void;
   setHoveredCharacter: (characterId: string | null) => void;
+  /**
+   * The inspectable object under the centre of the possessed character's gaze, or null.
+   * Set by the CameraDirector from PerceptionLayers.inspectables only (leak rule).
+   */
+  gazeTargetObjectId: string | null;
+  /** Objects whose clue the player has already looked at in this scene ("You noticed"). */
+  noticedObjectIds: ReadonlySet<string>;
+  setGazeTarget: (objectId: string | null) => void;
+  /** In ghost view: the character the ghost has drifted close to and faces, or null. */
+  approachedCharacterId: string | null;
+  setApproachedCharacter: (characterId: string | null) => void;
 };
+
+/** Fresh gaze and approach state, for a new scene or a new body. */
+export const NO_GAZE = { gazeTargetObjectId: null, approachedCharacterId: null } as const;
 
 export const createPossessionSlice: StateCreator<GameState, [], [], PossessionSlice> = (
   set,
@@ -35,6 +49,22 @@ export const createPossessionSlice: StateCreator<GameState, [], [], PossessionSl
   possessedId: null,
   hoveredCharacterId: null,
   transition: null,
+  gazeTargetObjectId: null,
+  noticedObjectIds: new Set<string>(),
+  approachedCharacterId: null,
+  setGazeTarget: (objectId) => {
+    const { gazeTargetObjectId, noticedObjectIds } = get();
+    if (gazeTargetObjectId === objectId) return;
+    if (objectId === null || noticedObjectIds.has(objectId)) {
+      set({ gazeTargetObjectId: objectId });
+      return;
+    }
+    set({ gazeTargetObjectId: objectId, noticedObjectIds: new Set([...noticedObjectIds, objectId]) });
+  },
+  setApproachedCharacter: (characterId) => {
+    if (get().approachedCharacterId === characterId) return;
+    set({ approachedCharacterId: characterId });
+  },
   startPossession: (characterId) => {
     const { scene, mode, transition, possessedId } = get();
     if (transition !== null || characterId === possessedId) return;
@@ -58,7 +88,7 @@ export const createPossessionSlice: StateCreator<GameState, [], [], PossessionSl
     if (mode !== "ghost" && mode !== "possessed") {
       return;
     }
-    set({ possessedId: characterId, hoveredCharacterId: null });
+    set({ possessedId: characterId, hoveredCharacterId: null, ...NO_GAZE });
     get().markVisited(characterId);
     get().markPossessed();
     if (mode === "ghost") {
@@ -69,7 +99,7 @@ export const createPossessionSlice: StateCreator<GameState, [], [], PossessionSl
     if (get().mode !== "possessed") {
       return;
     }
-    set({ possessedId: null });
+    set({ possessedId: null, ...NO_GAZE });
     get().setMode("ghost");
   },
   setHoveredCharacter: (characterId) => {

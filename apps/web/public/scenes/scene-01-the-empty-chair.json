@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "the-empty-chair",
   "title": "The Empty Chair",
   "source": "story",
@@ -142,7 +142,7 @@
     },
     {
       "id": "E2",
-      "objectId": "sofa",
+      "objectId": "kitchen_doorway",
       "visibleTo": ["kabir"],
       "title": "The view of the doorway",
       "text": "From the sofa: Arjun stands in the kitchen doorway with his back to the room. He cannot see Maya behind him.",
@@ -256,7 +256,7 @@
     },
     {
       "t": "11:45 PM",
-      "description": "On the phone, Arjun says: \"Honestly, it's better if she doesn't come next time.\" He means the aunt.",
+      "description": "On the phone, Arjun says: \"Honestly, Aunty… it's better if she doesn't come next time.\" He means the aunt.",
       "cameraHint": "kitchen_doorway"
     },
     {
@@ -278,5 +278,17 @@
   "reflection": {
     "intro": "Four friends, one birthday and one unfinished sentence. Each of them held a different piece of the same night.",
     "closing": "Nobody did anything wrong. A missing piece is easy to fill with a fear. Asking is kinder than guessing."
-  }
+  },
+  "overheardLines": [
+    {
+      "id": "arjun_call",
+      "sourceObjectId": "arjun_phone",
+      "words": ["Honestly,", "Aunty…", "it's", "better", "if", "she", "doesn't", "come", "next", "time."],
+      "heardBy": {
+        "maya": [2, 3, 4, 5, 6, 7, 8, 9],
+        "arjun": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        "kabir": [1]
+      }
+    }
+  ]
 }

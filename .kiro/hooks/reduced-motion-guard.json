@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Reduced-motion guard",
+      "trigger": "PostFileSave",
+      "description": "After saving feature or world code, check every animation has a calm-mode branch (AGENTS.md §4.3).",
+      "matcher": "apps[\\\\/]web[\\\\/]src[\\\\/](features|world)[\\\\/].*\\.(tsx|ts|css)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A feature or world file was just saved. Run the reduced-motion check from AGENTS.md §4.3 on it: (1) every animation (useFrame motion, GSAP/tween, CSS animation or transition, camera move, particle or fog drift, easing) has a calm-mode branch that checks useCalmMode() in TS, or `:root[data-calm-mode]` / `prefers-reduced-motion` in CSS; (2) calm mode replaces camera moves with a --dur-crossfade fade and stops particle/fog animation; (3) nothing flashes more than 3 times per second; (4) durations and easings come from motion.ts or tokens, never raw values. Report each finding with file, line and a concrete fix, or say \"Calm mode OK in <file>\". Do not edit any file."
+      }
+    }
+  ]
+}

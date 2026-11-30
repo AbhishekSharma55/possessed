@@ -68,6 +68,9 @@ export const refMissing: SemanticRule = (scene) => {
   scene.curse.requiredAssumptionIds.forEach((assumptionId, i) =>
     check(assumptionIds, "assumption", assumptionId, `curse.requiredAssumptionIds[${i}]`),
   );
+  (scene.overheardLines ?? []).forEach((line, i) =>
+    check(objectIds, "object", line.sourceObjectId, `overheardLines[${i}].sourceObjectId`),
+  );
   return errors;
 };
 
@@ -239,6 +242,9 @@ function textFields(scene: Scene): { path: string; value: string }[] {
   scene.trueTimeline.forEach((t, i) => {
     fields.push({ path: `trueTimeline[${i}].description`, value: t.description });
   });
+  (scene.overheardLines ?? []).forEach((line, i) => {
+    fields.push({ path: `overheardLines[${i}].words`, value: line.words.join(" ") });
+  });
   return fields;
 };
 
@@ -277,6 +283,49 @@ export const generatedUnknownAsset: SemanticRule = (scene) => {
   return errors;
 };
 
+/**
+ * Rules 8a–8c (overheard lines): every listener is a character (`overheard-bad-listener`),
+ * every heard index points at a word (`overheard-index-range`), and together the listeners
+ * heard every word, so the sentence can always be completed (`overheard-incomplete`).
+ * The source object is checked by `ref-missing`.
+ */
+export const overheardLines: SemanticRule = (scene) => {
+  const errors: ValidationError[] = [];
+  const characterIds = new Set(scene.characters.map((c) => c.id));
+  (scene.overheardLines ?? []).forEach((line, i) => {
+    const covered = new Set<number>();
+    for (const [characterId, indexes] of Object.entries(line.heardBy)) {
+      if (!characterIds.has(characterId)) {
+        errors.push({
+          rule: "overheard-bad-listener",
+          path: `overheardLines[${i}].heardBy.${characterId}`,
+          message: `character "${characterId}" does not exist`,
+        });
+      }
+      indexes.forEach((index, j) => {
+        if (index < 0 || index >= line.words.length) {
+          errors.push({
+            rule: "overheard-index-range",
+            path: `overheardLines[${i}].heardBy.${characterId}[${j}]`,
+            message: `word index ${index} is outside 0–${line.words.length - 1}`,
+          });
+        } else {
+          covered.add(index);
+        }
+      });
+    }
+    const missing = line.words.map((_, index) => index).filter((index) => !covered.has(index));
+    if (missing.length > 0) {
+      errors.push({
+        rule: "overheard-incomplete",
+        path: `overheardLines[${i}].heardBy`,
+        message: `nobody heard word(s) ${missing.join(", ")}, so the line can never be completed`,
+      });
+    }
+  });
+  return errors;
+};
+
 export const semanticRules: SemanticRule[] = [
   duplicateIds,
   refMissing,
@@ -288,4 +337,5 @@ export const semanticRules: SemanticRule[] = [
   generatedKeyCount,
   generatedTextLength,
   generatedUnknownAsset,
+  overheardLines,
 ];

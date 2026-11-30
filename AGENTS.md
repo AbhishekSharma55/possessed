@@ -15,7 +15,7 @@ POSSESSED is a browser-based Halloween perspective-taking experience. The player
 - Data model / scene schema: [docs/04-architecture/data-model.md](docs/04-architecture/data-model.md)
 - Who owns what: [docs/05-team/work-split.md](docs/05-team/work-split.md)
 
-Stack: TypeScript (strict) · pnpm workspaces · Vite · React 18 · React Three Fiber + drei · pmndrs postprocessing · Zustand · Zod · Howler.js · GSAP · Vitest · Playwright · static site + one serverless function (hosting not decided yet) · Claude API (`claude-sonnet-5-5`).
+Stack: TypeScript (strict) · pnpm workspaces · Vite · React 18 · React Three Fiber + drei · pmndrs postprocessing · Zustand · Zod · Howler.js · GSAP · Vitest · Playwright · static site + one serverless function (hosting not decided yet) · OpenRouter (`deepseek/deepseek-v4.1-flash-1017`, ADR-0005), Claude API (`claude-sonnet-5-5`) as a fallback.
 
 **Do not add any other library** (no Tailwind, no MUI/Chakra/shadcn, no styled-components, no Framer Motion, no Redux, no axios) without an ADR in `docs/decisions/`.
 
@@ -303,9 +303,9 @@ title → your-story-input → ghost | title (back)
 ## 9. Server rules (`services/scene-ai`)
 
 - One endpoint: `POST /api/generate-scene`. Validate the request body with Zod.
-- Safety screen runs **before** the Claude call. Sensitive topics return the support response, not a scene.
+- Safety screen runs **before** the generation call. Sensitive topics return the support response, not a scene.
 - Every AI response goes through `validateScene()`; one repair retry, then a friendly error.
-- `ANTHROPIC_API_KEY` only from env. Never log user input in full.
+- `OPENROUTER_API_KEY` (or the fallback `ANTHROPIC_API_KEY`) only from env. Never log user input in full.
 
 ---
 

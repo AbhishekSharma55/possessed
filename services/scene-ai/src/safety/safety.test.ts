@@ -13,6 +13,7 @@ describe("keyword pre-filter", () => {
     "my dad abuses me when he is angry",
     "my partner hits me when we argue",
     "I want to hurt myself",
+    "I keep thinking about hurting myself after the fight",
     "I'm going to kill him for this",
     "I want to hurt my roommate",
   ])("flags: %s", (text) => {

@@ -1,0 +1,45 @@
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  max-width: 380px;
+  margin: var(--space-1) 0;
+  color: var(--bone);
+  font-family: var(--font-ghost);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.sentence[data-complete] {
+  color: var(--truth);
+}
+
+.word {
+  animation: word-in var(--dur-crossfade) var(--ease-out) both;
+}
+
+/* A gap where an unheard word sits: a faint underline, about one word wide. */
+.gap {
+  display: inline-block;
+  width: 2.5em;
+  border-bottom: 1px solid color-mix(in srgb, var(--mist) 60%, transparent);
+  transform: translateY(-0.2em);
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Calm mode: words simply appear. */
+:global(:root[data-calm-mode]) .word {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+}

@@ -19,6 +19,7 @@ import { Kit, KitMeshes, seeded, type KitMesh, type V3 } from "./kit";
 import { emotionTints, mix, paletteColor } from "./materials";
 import { addBooks, addPlant, addSchoolChair, addSchoolDesk } from "./props";
 import { ROOM_BOUNDS, type RoomBounds } from "./room-bounds";
+import { useQualityTier } from "./quality";
 import { RoomEnvironment, type LightPanel } from "./RoomEnvironment";
 
 const HALF_PI = Math.PI / 2;
@@ -326,13 +327,16 @@ type SunProps = { position: V3; color: Color; intensity: number; extent: number 
 
 /** The one shadow-casting light per room. Soft PCF edges, tight frustum. */
 function Sun({ position, color, intensity, extent }: SunProps) {
+  // Minimal quality drops the shadow pass entirely. The map is static (redrawn only when the
+  // scene changes), so 1024² keeps soft edges at a fraction of the memory and fill cost.
+  const tier = useQualityTier();
   return (
     <directionalLight
       position={[...position]}
       color={color}
       intensity={intensity}
-      castShadow
-      shadow-mapSize={[2048, 2048]}
+      castShadow={tier > 0}
+      shadow-mapSize={[1024, 1024]}
       shadow-bias={-0.0004}
       shadow-normalBias={0.025}
       shadow-radius={4}
@@ -537,13 +541,16 @@ function addFloorLamp(kit: Kit, x: number, z: number) {
 }
 
 function ApartmentLights({ chandelier, fireplace }: { chandelier: V3; fireplace?: V3 }) {
+  const tier = useQualityTier();
   return (
     <>
-      <hemisphereLight args={[light.nightSky, light.warmGround, 0.45]} />
+      {/* Minimal quality has no environment light, so the sky fill makes up for it. */}
+      <hemisphereLight args={[light.nightSky, light.warmGround, tier === 0 ? 0.9 : 0.45]} />
       <Sun position={[-8, 6.5, 0.4]} color={light.moon} intensity={1.6} extent={6} />
       <pointLight position={[...chandelier]} color={light.warm} intensity={9} distance={8} decay={2} />
-      <pointLight position={[-2, 1.7, -2.5]} color={light.warm} intensity={3} distance={4.5} decay={2} />
-      {fireplace ? (
+      {/* Every point light is paid for on every lit pixel, so the room keeps very few. The
+          kitchen glow comes from its emissive doorway and the baked environment instead. */}
+      {fireplace && tier === 2 ? (
         <pointLight position={[...fireplace]} color={light.warm} intensity={2.5} distance={3.5} decay={2} />
       ) : null}
       <RoomEnvironment panels={NIGHT_PANELS} ambient={NIGHT_AMBIENT} intensity={0.35} />
@@ -787,9 +794,10 @@ function addNoticeBoard(kit: Kit, u: number, y: number, w: number, h: number) {
 }
 
 function ClassroomLights() {
+  const tier = useQualityTier();
   return (
     <>
-      <hemisphereLight args={[light.daySky, light.warmGround, 0.5]} />
+      <hemisphereLight args={[light.daySky, light.warmGround, tier === 0 ? 1.1 : 0.5]} />
       <Sun position={[-9, 4.6, -3.2]} color={light.sun} intensity={3.4} extent={7} />
       <RoomEnvironment panels={DAY_PANELS} ambient={DAY_AMBIENT} intensity={0.75} />
     </>

@@ -92,3 +92,40 @@ export function resolvePerception(
       })),
   };
 }
+
+/** One overheard sentence as the player has pieced it together so far. */
+export type OverheardProgress = {
+  lineId: string;
+  /** Each word, or null while nobody the player has possessed heard it. */
+  words: (string | null)[];
+  /** Word indexes filled in, so the HUD can fade in new ones. */
+  heardIndexes: number[];
+  complete: boolean;
+};
+
+/**
+ * The scene's overheard lines with only the words heard by characters the player has
+ * possessed. Order of possession does not matter. Leak rule: a word appears only after
+ * possessing someone who heard it.
+ */
+export function overheardProgress(
+  scene: Scene,
+  visitedCharacterIds: ReadonlySet<string>,
+): OverheardProgress[] {
+  return (scene.overheardLines ?? []).map((line) => {
+    const heard = new Set<number>();
+    for (const [characterId, indexes] of Object.entries(line.heardBy)) {
+      if (!visitedCharacterIds.has(characterId)) continue;
+      for (const index of indexes) {
+        if (index >= 0 && index < line.words.length) heard.add(index);
+      }
+    }
+    const words = line.words.map((word, index) => (heard.has(index) ? word : null));
+    return {
+      lineId: line.id,
+      words,
+      heardIndexes: [...heard].sort((a, b) => a - b),
+      complete: words.every((word) => word !== null),
+    };
+  });
+}

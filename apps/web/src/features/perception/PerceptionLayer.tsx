@@ -9,9 +9,10 @@ import { HudSlot, Panel, Text } from "@/design-system";
 import { selectMode, selectPerception, selectScene, selectTransition } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
 import { SceneContent, type Vec3 } from "@/world/core";
+import { lazy, Suspense } from "react";
+import { OverheardStrip } from "./components/OverheardStrip";
 import { copy } from "./copy";
 import styles from "./PerceptionLayer.module.css";
-import { lazy, Suspense } from "react";
 
 // Code-split: depth of field and troika text load on the first possession, not at start-up.
 const PerceptionWorld = lazy(() =>
@@ -31,7 +32,9 @@ export function PerceptionLayer() {
   const layers = useGameStore(selectPerception);
   const transition = useGameStore(selectTransition);
 
-  if (scene === null || layers === null) return null;
+  if (scene === null) return null;
+  // The overheard strip is shared by ghost view and every body.
+  if (layers === null) return <OverheardStrip />;
 
   const focusObject = scene.objects.find((o) => o.id === layers.focus[0]);
   const focusTarget: Vec3 | null = focusObject ? focusObject.position : null;
@@ -47,6 +50,8 @@ export function PerceptionLayer() {
           <PerceptionWorld objects={scene.objects} layers={layers} focusTarget={focusTarget} />
         </Suspense>
       </SceneContent>
+
+      <OverheardStrip />
 
       {showHud ? (
         <>

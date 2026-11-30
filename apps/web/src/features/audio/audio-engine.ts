@@ -1,4 +1,5 @@
-// Procedural sound (agreed scope: drone, possession whoosh, heartbeat, curse-lifted swell).
+// Procedural sound (agreed scope: drone, possession whoosh, heartbeat, shatter chime,
+// curse-lifted swell).
 // Everything is synthesised with the Web Audio API: no sound files, nothing to license.
 // Browsers start audio only after a user gesture, so nothing plays until `unlock()`.
 // In environments without Web Audio (tests, old browsers) every method is a quiet no-op.
@@ -93,6 +94,45 @@ class AudioEngine {
   stopHeartbeat(): void {
     if (this.heartbeatTimer !== null) window.clearInterval(this.heartbeatTimer);
     this.heartbeatTimer = null;
+  }
+
+  /**
+   * An assumption shatters: a soft glass chime, a few high partials with a long, gentle
+   * decay through a little reverb-like delay. Quiet and never sharp (no jump scares).
+   */
+  chime(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.master) return;
+    const now = ctx.currentTime;
+    const bus = ctx.createGain();
+    bus.gain.value = 0.09;
+    const echo = ctx.createDelay(1);
+    echo.delayTime.value = 0.23;
+    const feedback = ctx.createGain();
+    feedback.gain.value = 0.35;
+    bus.connect(this.master);
+    bus.connect(echo);
+    echo.connect(feedback).connect(echo);
+    echo.connect(this.master);
+    [1568, 2093, 2637, 3136].forEach((frequency, i) => {
+      const at = now + i * 0.06;
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = frequency;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, at);
+      gain.gain.linearRampToValueAtTime(1 / (i + 1.5), at + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + 1.6);
+      osc.connect(gain).connect(bus);
+      osc.start(at);
+      osc.stop(at + 1.7);
+    });
+    // Let the echo die away, then free the nodes.
+    window.setTimeout(() => {
+      bus.disconnect();
+      echo.disconnect();
+      feedback.disconnect();
+    }, 3500);
   }
 
   /** Curse lifted: a slow, warm chord swell. */

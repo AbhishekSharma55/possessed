@@ -11,6 +11,7 @@ An ADR records one important, hard-to-reverse decision: the context, the decisio
 | [0002](ADR-0002-schema-first-contract.md) | The scene schema is the contract between workstreams | Accepted |
 | [0003](ADR-0003-perspectives-by-information-not-identity.md) | Perspectives differ by information, not identity | Accepted |
 | [0004](ADR-0004-ai-output-schema-validated.md) | AI-generated scenes are schema-validated and safety-screened | Accepted |
+| [0005](ADR-0005-openrouter-for-your-story.md) | Your Story mode uses OpenRouter (DeepSeek V4.1 Flash) by default | Accepted |
 
 ## Template
 

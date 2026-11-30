@@ -6,6 +6,7 @@ import type {
   CharacterSchema,
   EmotionSchema,
   EvidenceSchema,
+  OverheardLineSchema,
   SceneObjectSchema,
   SceneSchema,
   TimelineEventSchema,
@@ -20,13 +21,14 @@ export {
   CharacterSchema,
   EmotionSchema,
   EvidenceSchema,
+  OverheardLineSchema,
   SceneObjectSchema,
   SceneSchema,
   TimelineEventSchema,
   Vec3Schema,
 } from "./schemas";
 
-export { SCHEMA_VERSION, formatErrors, validateScene } from "./validate";
+export { SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSIONS, formatErrors, validateScene } from "./validate";
 export type { RuleId, ValidationError, ValidationResult } from "./validate";
 export type { PerceptionLayers } from "./perception";
 export {
@@ -53,5 +55,6 @@ export type SceneObject = z.infer<typeof SceneObjectSchema>;
 export type Evidence = z.infer<typeof EvidenceSchema>;
 export type Assumption = z.infer<typeof AssumptionSchema>;
 export type TimelineEvent = z.infer<typeof TimelineEventSchema>;
+export type OverheardLine = z.infer<typeof OverheardLineSchema>;
 export type Emotion = z.infer<typeof EmotionSchema>;
 export type Vec3 = z.infer<typeof Vec3Schema>;
