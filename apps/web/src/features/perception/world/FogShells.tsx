@@ -16,25 +16,32 @@ import { mix, useCalmMode } from "@/world/core";
 import type { SceneObject } from "@possessed/scene-schema";
 import { mistPuffs } from "../fog-layout";
 
-/** A soft radial puff, drawn once. */
+/**
+ * A soft puff with a Gaussian falloff (no visible rim), drawn once. The alpha stays low even
+ * at the centre, so overlapping puffs build up into haze instead of solid blobs.
+ */
 function createPuffTexture(): CanvasTexture | null {
+  const size = 128;
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = size;
+  canvas.height = size;
   const context = canvas.getContext("2d");
   if (!context) return null;
-  const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gradient.addColorStop(0, "rgba(255,255,255,1)");
-  gradient.addColorStop(0.5, "rgba(255,255,255,0.8)");
-  gradient.addColorStop(1, "rgba(255,255,255,0)");
+  const half = size / 2;
+  const gradient = context.createRadialGradient(half, half, 0, half, half, half);
+  for (let i = 0; i <= 10; i += 1) {
+    const t = i / 10;
+    gradient.addColorStop(t, `rgba(255,255,255,${Math.exp(-t * t * 4.5) * (1 - t)})`);
+  }
   context.fillStyle = gradient;
-  context.fillRect(0, 0, 64, 64);
+  context.fillRect(0, 0, size, size);
   return new CanvasTexture(canvas);
 }
 
 const DRIFT = 0.03;
 const DRIFT_SPEED = 0.2;
-const MAX_OPACITY = 0.95;
+/** Enough to veil what they missed, never a solid wall: the room still reads around it. */
+const MAX_OPACITY = 0.7;
 
 type FogShellsProps = {
   objects: readonly SceneObject[];
@@ -50,7 +57,8 @@ export function FogShells({ objects, blindSpots }: FogShellsProps) {
   const material = useMemo(() => {
     const texture = createPuffTexture();
     return new MeshBasicMaterial({
-      color: mix("mist", "void", 0.35),
+      // Pale, slightly cool haze: reads as mist in a lit room, not as dirty grey smoke.
+      color: mix("mist", "bone", 0.55),
       map: texture,
       transparent: true,
       opacity: 0,

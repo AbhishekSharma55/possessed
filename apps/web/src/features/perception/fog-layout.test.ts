@@ -39,8 +39,8 @@ describe("mistPuffs", () => {
     expect(mistPuffs(sceneOne.objects, [])).toEqual([]);
   });
 
-  it("scales the puff count with object size, within 4..12", () => {
-    expect(puffCount(0.1, 0.1)).toBe(4);
-    expect(puffCount(1, 2.2)).toBe(12);
+  it("scales the puff count with object size, within 3..7", () => {
+    expect(puffCount(0.1, 0.1)).toBe(3);
+    expect(puffCount(1, 2.2)).toBe(7);
   });
 });

@@ -57,9 +57,12 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
-/** More puffs for bigger objects, between 3 and 10. */
+/**
+ * More puffs for bigger objects, between 3 and 7. Each puff is a large transparent sprite that
+ * is shaded on every pixel it covers, so fewer, softer puffs cost far less on integrated GPUs.
+ */
 export function puffCount(radius: number, height: number): number {
-  return Math.max(4, Math.min(12, Math.round((radius * 2 + height) * 4)));
+  return Math.max(3, Math.min(7, Math.round((radius * 2 + height) * 2.5)));
 }
 
 export function mistPuffs(
