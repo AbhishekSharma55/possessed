@@ -26,7 +26,8 @@ The haunted theme is not decoration. **Possession is the core mechanic**, and it
 | Calm mode, high contrast, keyboard and screen-reader path | 🟢 Done |
 | Your Story mode (AI service + screens) | 🟢 Done (eval with a real API key pending) |
 | Playwright smoke test in CI | 🟢 Done |
-| Hosting, integrated-GPU fps run, demo video, submission | ⚪ To do |
+| Vercel deployment config (static site + `/api/generate-scene`) | 🟢 Done, not yet deployed |
+| Live URL, integrated-GPU fps run, Your Story eval, demo video, submission | ⚪ To do (needs accounts and a key) |
 
 ## How to play
 
@@ -48,6 +49,16 @@ pnpm --filter @possessed/web e2e          # smoke test on the production build
 ```
 
 Your Story mode needs `OPENROUTER_API_KEY` in `services/scene-ai/.env` (see `.env.example`). Never commit that file.
+
+## Deploy (Vercel)
+
+The repository is set up for Vercel with no extra configuration beyond the key:
+
+1. Import the GitHub repository at [vercel.com/new](https://vercel.com/new). Keep the root directory as the repository root; `vercel.json` sets the install and build commands.
+2. In **Project → Settings → Environment Variables**, add `OPENROUTER_API_KEY` (and optionally `OPENROUTER_MODEL`, `RATE_LIMIT_PER_HOUR`).
+3. Deploy. The build writes `.vercel/output` (Build Output API v3): the game as static files plus one Node function at `/api/generate-scene`, bundled into a single file by `services/scene-ai/scripts/build-vercel.mjs`.
+
+To check the deployment output locally: `pnpm --filter @possessed/web build && pnpm --filter @possessed/scene-ai build:vercel`.
 
 See [docs/05-team/roadmap.md](docs/05-team/roadmap.md) for the detailed plan.
 
@@ -123,7 +134,7 @@ Both build on the same **shared areas** (design system, 3D core, store, [scene s
 | State | Zustand |
 | Schema & validation | Zod (shared package) |
 | AI scene generation | OpenRouter (DeepSeek V4.1 Flash) via a serverless function, Claude API as fallback |
-| Hosting | Not decided yet |
+| Hosting | Vercel (static site + one Node function), see Deploy above |
 
 The reasoning is in [docs/04-architecture/tech-stack.md](docs/04-architecture/tech-stack.md) and [docs/decisions](docs/decisions/).
 

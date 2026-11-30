@@ -26,12 +26,16 @@ A running log of how Kiro is used during the build. It becomes the "How we used 
 | 2026-11-11 | B | Specs + Steering | Phase 7: final audit with requirement-to-test tables and AGENTS.md section 11 check; added one missing test (completion flag when the curse lifts outside the Grimoire) | 453 tests passing (141 schema, 133 web, 179 scene-ai), typecheck green, 0 fix rounds | — |
 | 2026-11-12 | B | — (Claude Code, not Kiro) | Built Person A's base (Vite app, design system, 3D core, first playable possession/perception/title) and Person B's UI (inspect, Grimoire, curse lifted + reflection, Your Story screens) with Claude Code. **Not Kiro usage; do not count it in the write-up.** | 525 tests passing; Scene 1 played end to end in headless Chrome with no console errors | — |
 | 2026-11-12 | B | — (not Kiro) | Removed the first versions of Person A's features (title, ghost view, possession, perception, audio) so Person A can build them their own way. Kept the shared base plus `resolvePerception` and the possession/settings actions, which Person B's code depends on. | 525 tests passing | — |
-| | | | | | |
+| 2026-11-28 | Owner | Vibe coding + Steering | Realistic rooms, clothed figures, camera lens finish, then camera inside the room with 360° look-around and the royal UI, iterated from screenshots against `visual-language.md` and AGENTS.md tokens | PR #19 merged; 344 web tests passing; bundle 354 KB gzipped | — |
+| 2026-11-30 | Owner | Specs + Hooks | Issue #20 (look around, overheard sentence, ghost drift): added Req 5–7 to `possession-experience/requirements.md`, then built and ticked tasks 17–19. The **Schema/doc sync hook** fired on the `overheardLines` schema change and listed the `data-model.md` gaps, fixed in the same commit. The **Evidence leak check hook** ran on every scene and world file and confirmed gaze candidates only come from `PerceptionLayers.inspectables` | PR #21; 384 web, 156 schema, 179 scene-ai tests passing; Playwright smoke test added | — |
+| 2026-11-30 | Owner | Hooks | Created the **Reduced-motion guard** hook; it then checked every new animation (gaze ease-back, ghost drift easing, overheard word fade, reticle) for a calm-mode branch | Hook active; all new animations have calm-mode branches | — |
+| 2026-11-30 | Owner | Vibe coding | Low fps on an integrated GPU: profiled in the page by switching parts of the frame off one at a time; the HUD backdrop blur cost more than the 3D scene. Removed it, made shadows static, added adaptive quality tiers | Measured 2× frame rate on a software GPU; 387 web tests passing | — |
+| 2026-11-30 | Owner | Specs + Steering | Switched Your Story mode to OpenRouter (DeepSeek V4.1 Flash) behind the existing client seam; ADR-0005; AGENTS.md and `tech.md` updated so steering matches the code; Vercel deployment config with a bundled function, tested locally | 207 scene-ai tests passing | — |
 
 ## Feature checklist for the write-up
 
-- [ ] Specs: at least one feature fully driven from requirements to design to tasks (logic tasks of evidence-and-curse and your-story-mode are done; tick when the UI tasks are done)
-- [ ] Steering: an example where steering kept visual output consistent
-- [ ] Hooks: the schema validation and leak-check hooks catching a real mistake (all three hooks exist; none has caught a real mistake yet, log the first catch with a screenshot)
+- [x] Specs: at least one feature fully driven from requirements to design to tasks (issue #20: Req 5–7, tasks 17–19)
+- [x] Steering: an example where steering kept visual output consistent (royal UI built only from palette mixes and tokens)
+- [x] Hooks: the schema/doc sync hook caught `data-model.md` drift when `overheardLines` was added (add a screenshot if you can)
 - [ ] Vibe coding: shader or transition iteration, with before/after GIFs
 - [ ] MCP: only if used genuinely
