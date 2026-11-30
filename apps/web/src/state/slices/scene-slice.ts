@@ -75,7 +75,16 @@ export const createSceneSlice: StateCreator<GameState, [], [], SceneSlice> = (se
 
   setScene: (scene) => {
     get().resetProgress();
-    set({ scene, sceneId: scene.id, loadError: null, possessedId: null, timelineStep: null });
+    set({
+      scene,
+      sceneId: scene.id,
+      loadError: null,
+      possessedId: null,
+      timelineStep: null,
+      gazeTargetObjectId: null,
+      noticedObjectIds: new Set<string>(),
+      approachedCharacterId: null,
+    });
   },
 
   setTimelineStep: (step) => {
