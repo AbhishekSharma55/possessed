@@ -102,9 +102,18 @@ function WorldCanvas() {
       // the frozen scene changes (see QualityGovernor), not every frame.
       shadows="percentage"
       dpr={Math.min(TIER_DPR[2], typeof window === "undefined" ? 1 : window.devicePixelRatio || 1)}
-      onCreated={({ gl }) => {
+      onCreated={({ gl, scene, camera }) => {
         gl.shadowMap.autoUpdate = false;
         refreshShadows();
+        // Dev only: a handle for profiling from the browser console (never in production).
+        if (import.meta.env.DEV) {
+          (window as unknown as { __possessed?: unknown }).__possessed = {
+            gl,
+            scene,
+            camera,
+            setQualityTier,
+          };
+        }
       }}
       // 60° vertical: a wide interior lens, so a room seen from inside fits the frame.
       camera={{ position: [0, 1.6, 6], fov: 60, near: 0.05, far: 100 }}

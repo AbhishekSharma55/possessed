@@ -122,6 +122,12 @@ export function EffectsBudget() {
   const requests = useContext(RequestsContext);
   const active = useMemo(() => allocateEffectSlots(requests, MAX_ACTIVE_EFFECTS), [requests]);
   const calm = useCalmMode();
+  const tier = useQualityTier();
+
+  // Minimal quality: no composer at all. Each full-screen pass costs as much as the scene
+  // itself on a weak GPU. The renderer still tone-maps (ACES) straight to the screen; fog,
+  // ghost text and the HUD carry the perception, only the colour grades and focus are lost.
+  if (tier === 0) return null;
 
   return (
     // No MSAA: 4x cost too much on integrated GPUs at 125%+ scaling (Intel UHD 630, Nov 2026).
@@ -151,23 +157,19 @@ function CameraLens({ calm }: { calm: boolean }) {
   const tier = useQualityTier();
   return (
     <>
-      {tier === 0 ? (
-        <></>
-      ) : (
-        <Bloom
-          mipmapBlur
-          levels={tier === 2 ? 4 : 3}
-          resolutionScale={0.5}
-          luminanceThreshold={0.9}
-          luminanceSmoothing={0.2}
-          intensity={0.7}
-          radius={0.7}
-        />
-      )}
+      <Bloom
+        mipmapBlur
+        levels={tier === 2 ? 4 : 3}
+        resolutionScale={0.5}
+        luminanceThreshold={0.9}
+        luminanceSmoothing={0.2}
+        intensity={0.7}
+        radius={0.7}
+      />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <Vignette offset={0.32} darkness={0.5} />
       {calm || tier < 2 ? <></> : <Noise premultiply opacity={0.28} />}
-      {tier === 0 ? <></> : <primitive object={fxaa} />}
+      <primitive object={fxaa} />
     </>
   );
 }

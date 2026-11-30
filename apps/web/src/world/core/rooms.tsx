@@ -544,7 +544,8 @@ function ApartmentLights({ chandelier, fireplace }: { chandelier: V3; fireplace?
   const tier = useQualityTier();
   return (
     <>
-      <hemisphereLight args={[light.nightSky, light.warmGround, 0.45]} />
+      {/* Minimal quality has no environment light, so the sky fill makes up for it. */}
+      <hemisphereLight args={[light.nightSky, light.warmGround, tier === 0 ? 0.9 : 0.45]} />
       <Sun position={[-8, 6.5, 0.4]} color={light.moon} intensity={1.6} extent={6} />
       <pointLight position={[...chandelier]} color={light.warm} intensity={9} distance={8} decay={2} />
       {/* Every point light is paid for on every lit pixel, so the room keeps very few. The
@@ -793,9 +794,10 @@ function addNoticeBoard(kit: Kit, u: number, y: number, w: number, h: number) {
 }
 
 function ClassroomLights() {
+  const tier = useQualityTier();
   return (
     <>
-      <hemisphereLight args={[light.daySky, light.warmGround, 0.5]} />
+      <hemisphereLight args={[light.daySky, light.warmGround, tier === 0 ? 1.1 : 0.5]} />
       <Sun position={[-9, 4.6, -3.2]} color={light.sun} intensity={3.4} extent={7} />
       <RoomEnvironment panels={DAY_PANELS} ambient={DAY_AMBIENT} intensity={0.75} />
     </>
