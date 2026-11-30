@@ -20,10 +20,11 @@ type ServiceBody =
   | { type: "support"; message: string; resources: SupportResource[] }
   | { type: "error"; message: string };
 
-const DEFAULT_URL = "http://localhost:8787";
+/** The local scene-ai dev server. Production builds call their own origin (/api/generate-scene). */
+const DEV_URL = "http://localhost:8787";
 
 export function serviceUrl(): string {
-  const base = import.meta.env.VITE_SCENE_AI_URL ?? DEFAULT_URL;
+  const base = import.meta.env.VITE_SCENE_AI_URL ?? (import.meta.env.DEV ? DEV_URL : "");
   return `${base.replace(/\/$/, "")}/api/generate-scene`;
 }
 
