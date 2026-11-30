@@ -5,7 +5,7 @@
 // Leak rule: this reads only public layout (positions, asset keys, poses) plus
 // PerceptionLayers. Objects are never unmounted; perception hides them with fog (A4).
 import type { ThreeEvent } from "@react-three/fiber";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { characterFacing } from "@/engine/perception";
 import {
   selectApproachedCharacterId,
@@ -22,6 +22,9 @@ import {
   SceneContent,
   mix,
   palette,
+  refreshShadows,
+  useQualityTier,
+  type QualityTier,
   type Vec3,
 } from "@/world/core";
 import { DevStageReadout } from "../components/DevStageReadout";
@@ -34,6 +37,8 @@ import { PerfProbe } from "./PerfProbe";
 
 /** Characters can be hovered and possessed in these modes. */
 const INTERACTIVE_MODES = new Set(["ghost", "possessed"]);
+/** Candle and lantern lights kept at each quality tier (2 full, 1 reduced, 0 minimal). */
+const PROP_LIGHTS_BY_TIER: Record<QualityTier, number> = { 2: 2, 1: 1, 0: 0 };
 
 export function SceneStage() {
   const scene = useGameStore(selectScene);
@@ -43,6 +48,11 @@ export function SceneStage() {
   const approachedId = useGameStore(selectApproachedCharacterId);
   const setHovered = useGameStore((s) => s.setHoveredCharacter);
   const possess = usePossess();
+
+  const quality = useQualityTier();
+  const possessedId = perception?.characterId ?? null;
+  // The possessed figure is hidden: redraw the static shadow map without it (and with it again).
+  useEffect(() => refreshShadows(), [possessedId]);
 
   const facing = useMemo(() => (scene ? characterFacing(scene) : {}), [scene]);
   const fogColor = useMemo(() => mix("mist", "void", 0.78), []);
@@ -55,7 +65,8 @@ export function SceneStage() {
   if (scene === null || mode === "title" || mode === "your-story-input") return null;
 
   const interactive = INTERACTIVE_MODES.has(mode);
-  const lights = propLights(scene);
+  // Point lights are paid for on every lit pixel: fewer of them as quality steps down.
+  const lights = propLights(scene).slice(0, PROP_LIGHTS_BY_TIER[quality]);
 
   return (
     <>

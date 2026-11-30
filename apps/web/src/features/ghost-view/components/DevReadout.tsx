@@ -1,6 +1,6 @@
 // Dev-only diagnostics for the S3/S4 placeholder. Not rendered in production.
 import { Panel, Text } from "@/design-system";
-import { useEffectsBudgetStatus } from "@/world/core";
+import { useEffectsBudgetStatus, useQualityTier } from "@/world/core";
 import { copy } from "../copy";
 import { usePerfSample } from "../hooks/use-perf-sample";
 import styles from "./DevReadout.module.css";
@@ -12,6 +12,7 @@ const MIN_FPS = 50;
 export function DevReadout() {
   const { registered, active } = useEffectsBudgetStatus();
   const perf = usePerfSample();
+  const quality = useQualityTier();
   const waiting = registered.filter((id) => !active.includes(id));
 
   return (
@@ -26,6 +27,10 @@ export function DevReadout() {
           <dd data-over-budget={perf ? perf.drawCalls > DRAW_CALL_BUDGET : undefined}>
             {perf ? `${perf.drawCalls} / ${DRAW_CALL_BUDGET}` : "…"}
           </dd>
+        </Text>
+        <Text as="div" size="sm" tone="muted">
+          <dt>{copy.devQuality}</dt>
+          <dd>{copy.devQualityTier[quality]}</dd>
         </Text>
         <Text as="div" size="sm" tone="muted">
           <dt>{copy.devActiveEffects}</dt>

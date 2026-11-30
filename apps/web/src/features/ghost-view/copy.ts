@@ -10,6 +10,8 @@ export const copy = {
   devReadoutLabel: "Developer readout",
   devFps: "FPS",
   devDrawCalls: "Draw calls",
+  devQuality: "Quality",
+  devQualityTier: { 2: "full", 1: "reduced", 0: "minimal" },
   devActiveEffects: "Active effects",
   devWaitingEffects: "Waiting",
   devNone: "none",
