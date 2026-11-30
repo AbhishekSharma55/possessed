@@ -1,8 +1,8 @@
 // Local dev server for POST /api/generate-scene (node:http, port 8787). Run: pnpm --filter @possessed/scene-ai dev
 // Hosting is not decided yet; the real deployment wraps handleGenerateScene the same way.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { createClaudeClient, unconfiguredClaudeClient } from "./claude";
 import { readConfig } from "./config";
+import { createModelClient, keyVariable } from "./model-client";
 import { handleGenerateScene } from "./handler";
 import { createRateLimiter } from "./rate-limit";
 
@@ -19,10 +19,7 @@ try {
 const config = readConfig(process.env);
 const now = () => Date.now();
 const deps = {
-  claude:
-    config.apiKey === undefined
-      ? unconfiguredClaudeClient
-      : createClaudeClient({ apiKey: config.apiKey, model: config.model }),
+  claude: createModelClient(config),
   now,
   rateLimiter: createRateLimiter({ limit: config.rateLimitPerHour, now }),
 };
@@ -86,7 +83,10 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  const keyStatus = config.apiKey === undefined ? "NOT set (requests will return an error)" : "set";
-  process.stdout.write(`scene-ai dev server on http://localhost:${PORT}/api/generate-scene (ANTHROPIC_API_KEY ${keyStatus})
+  const keyStatus =
+    config.apiKey === undefined
+      ? `${keyVariable(config)} NOT set (requests will return an error)`
+      : `${config.provider}, model ${config.model}`;
+  process.stdout.write(`scene-ai dev server on http://localhost:${PORT}/api/generate-scene (${keyStatus})
 `);
 });

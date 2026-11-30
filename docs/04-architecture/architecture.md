@@ -105,5 +105,5 @@ sequenceDiagram
 
 ## Secrets
 
-- `ANTHROPIC_API_KEY` is stored only in a local `.env` or the hosting provider's environment variables, never in the repository. `.env` is git-ignored and `.env.example` documents the variable names.
+- `OPENROUTER_API_KEY` (and the optional fallback `ANTHROPIC_API_KEY`) is stored only in a local `.env` or the hosting provider's environment variables, never in the repository. `.env` is git-ignored and `.env.example` documents the variable names.
 - The scene AI endpoint is rate-limited per IP (for example, 10 requests per hour) to protect the API budget.

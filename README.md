@@ -47,7 +47,7 @@ pnpm -r --workspace-concurrency=1 test    # all unit tests
 pnpm --filter @possessed/web e2e          # smoke test on the production build
 ```
 
-Your Story mode needs `ANTHROPIC_API_KEY` in `services/scene-ai/.env` (see `.env.example`). Never commit that file.
+Your Story mode needs `OPENROUTER_API_KEY` in `services/scene-ai/.env` (see `.env.example`). Never commit that file.
 
 See [docs/05-team/roadmap.md](docs/05-team/roadmap.md) for the detailed plan.
 
@@ -122,7 +122,7 @@ Both build on the same **shared areas** (design system, 3D core, store, [scene s
 | 3D | React Three Fiber, drei, postprocessing |
 | State | Zustand |
 | Schema & validation | Zod (shared package) |
-| AI scene generation | Claude API via a serverless function |
+| AI scene generation | OpenRouter (DeepSeek V4.1 Flash) via a serverless function, Claude API as fallback |
 | Hosting | Not decided yet |
 
 The reasoning is in [docs/04-architecture/tech-stack.md](docs/04-architecture/tech-stack.md) and [docs/decisions](docs/decisions/).
