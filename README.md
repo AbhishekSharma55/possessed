@@ -14,27 +14,37 @@ The haunted theme is not decoration. **Possession is the core mechanic**, and it
 
 ## Project status
 
-**Phase: Build.** The scene schema, game logic, both Story mode scenes, the Your Story AI service and Person B's features are built and tested. Person A's features (title, ghost view, possession transition, perception rendering, audio, 3D models) are in progress.
+**Phase: Feature complete, polishing for submission.** Every feature is built and tested.
 
-| Area | Owner | Status |
-|---|---|---|
-| Scene schema, validator, mock scene | Shared | 🟢 Done |
-| Design system, 3D core, app shell | Shared | 🟢 First version |
-| Evidence, Grimoire, curse lifted, reflection | B | 🟢 Done |
-| Your Story mode (AI service + screens) | B | 🟢 Done (eval with a real API key pending) |
-| Scene 1 and Scene 2 content | A + B | 🟢 Written, belief states need A's review |
-| Title, ghost view, possession, perception, audio, models | A | 🟡 In progress |
-| Demo video, submission | Both | ⚪ Week 4 |
+| Area | Status |
+|---|---|
+| Scene schema 1.1.0, validator, mock scene | 🟢 Done |
+| Design system ("royal" finish), realistic rooms, figures, camera lens | 🟢 Done |
+| Title, ghost drift, possession, look-around, perception, overheard sentence | 🟢 Done |
+| Evidence, Grimoire, curse lifted, reflection | 🟢 Done |
+| Audio (drone, whoosh, heartbeat, shatter chime, swell) | 🟢 Done (per-sound hearing mix cut) |
+| Calm mode, high contrast, keyboard and screen-reader path | 🟢 Done |
+| Your Story mode (AI service + screens) | 🟢 Done (eval with a real API key pending) |
+| Playwright smoke test in CI | 🟢 Done |
+| Hosting, integrated-GPU fps run, demo video, submission | ⚪ To do |
+
+## How to play
+
+- **Ghost view:** drift with **WASD** or the **arrow keys** and **drag** to turn. Move close to a person and press **Enter**, or click them, to possess them.
+- **Inside someone:** **drag** or use the **arrow keys** to look around. A clue glows only when you look at it: click or press **Enter** to inspect it. The **Overheard** strip fills in the words this person heard.
+- **G** opens the Grimoire, where you use evidence to expose assumptions. **Esc** leaves a body or closes a panel. **M** mutes.
+- Every action also has a button, so the game works with only Tab and Enter.
 
 ## Run locally
 
-Requires Node 22+ and pnpm.
+Requires Node 24+ and pnpm.
 
 ```
 pnpm install
 pnpm --filter @possessed/web dev          # the game, http://localhost:5173
 pnpm --filter @possessed/scene-ai dev     # optional: Your Story mode on :8787
-pnpm -r --workspace-concurrency=1 test    # all tests
+pnpm -r --workspace-concurrency=1 test    # all unit tests
+pnpm --filter @possessed/web e2e          # smoke test on the production build
 ```
 
 Your Story mode needs `ANTHROPIC_API_KEY` in `services/scene-ai/.env` (see `.env.example`). Never commit that file.
@@ -63,11 +73,11 @@ If you are new to this repository, read these in order:
 ├── .kiro/                      Kiro configuration (required by the hackathon)
 │   ├── steering/               Persistent project context for Kiro
 │   ├── specs/                  Feature specs: requirements → design → tasks
-│   └── hooks/                  Planned agent hooks (documented, not yet active)
+│   └── hooks/                  Agent hooks: leak check, scene validation, schema-doc sync, reduced motion
 ├── apps/
-│   └── web/                    Frontend application (to be built)
+│   └── web/                    The game (React + React Three Fiber)
 ├── services/
-│   └── scene-ai/               AI scene-generation service (to be built)
+│   └── scene-ai/               AI scene-generation service for Your Story mode
 ├── packages/
 │   └── scene-schema/           Shared scene contract used by every feature
 ├── docs/
@@ -104,7 +114,7 @@ Both build on the same **shared areas** (design system, 3D core, store, [scene s
 
 ---
 
-## Planned tech stack
+## Tech stack
 
 | Layer | Choice |
 |---|---|

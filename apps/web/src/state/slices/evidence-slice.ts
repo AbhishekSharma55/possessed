@@ -16,7 +16,7 @@ export type EvidenceSlice = {
   visitedCharacterIds: Set<string>;
   /** Clock reading of the last visit, collect or expose. The UI idle timer compares against it. */
   lastProgressAt: number;
-  /** TODO(A): call markVisited(characterId) from requestPossession. */
+  /** Called by `requestPossession` (possession slice) each time a body is entered. */
   markVisited: (characterId: string) => void;
   inspect: (evidenceId: string) => InspectOutcome;
   challenge: (assumptionId: string, evidenceIds: readonly string[]) => ChallengeResult;

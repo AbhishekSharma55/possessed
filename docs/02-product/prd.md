@@ -106,10 +106,10 @@ While possessing a character, the world reflects their belief state:
 | Your Story mode valid-scene rate | ≥ 90% on our 20-prompt test set |
 | Demo video length | ≤ 2:55 |
 
-## 7. Open questions
+## 7. Open questions (all decided)
 
-| # | Question | Owner | Decide by |
-|---|---|---|---|
-| Q1 | Low-poly custom models, or licensed asset packs? | A | Nov 9 |
-| Q2 | Does Your Story mode reuse Scene 1's room, or a separate generic room set? | A + B | Nov 12 |
-| Q3 | How many assumptions does a generated scene contain (fixed 3, or 2–4)? | B | Nov 14 |
+| # | Question | Decision |
+|---|---|---|
+| Q1 | Low-poly custom models, or licensed asset packs? | Neither: procedural, realistic rooms and clothed figures built in code (PR #19). No downloads, nothing to license. A rigged `.glb` can still replace any model key later. |
+| Q2 | Does Your Story mode reuse Scene 1's room, or a separate generic room set? | A separate `generic-room`, a calmer version of the apartment. |
+| Q3 | How many assumptions does a generated scene contain (fixed 3, or 2–4)? | 2–4 key assumptions (rule `generated-key-count`). |
