@@ -104,6 +104,21 @@ export const TimelineEventSchema = z
   })
   .strict();
 
+/**
+ * One sentence spoken in the scene, split into words. Each character heard only some of the
+ * words (by index). The player pieces the sentence together by possessing the listeners.
+ */
+export const OverheardLineSchema = z
+  .object({
+    id: id(),
+    /** Where the sentence was spoken, e.g. the phone it was said into. */
+    sourceObjectId: id(),
+    words: z.array(text()).min(1),
+    /** characterId → indexes into `words` that this character heard. */
+    heardBy: z.record(id(), z.array(z.number().int())),
+  })
+  .strict();
+
 export const SceneSchema = z
   .object({
     schemaVersion: z.string(),
@@ -136,5 +151,7 @@ export const SceneSchema = z
         closing: text(),
       })
       .strict(),
+    /** Optional (schema 1.1.0): sentences the player assembles across characters. */
+    overheardLines: z.array(OverheardLineSchema).optional(),
   })
   .strict();

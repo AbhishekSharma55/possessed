@@ -3,7 +3,14 @@ import type { Scene } from "./index";
 import { semanticRules } from "./rules";
 import { SceneSchema } from "./schemas";
 
-export const SCHEMA_VERSION = "1.0.0";
+/** The version new scenes are written in. */
+export const SCHEMA_VERSION = "1.1.0";
+
+/**
+ * Versions the validator accepts. 1.1.0 only added the optional `overheardLines`, so every
+ * 1.0.0 scene is still a valid 1.1.0 scene.
+ */
+export const SUPPORTED_SCHEMA_VERSIONS: readonly string[] = ["1.0.0", SCHEMA_VERSION];
 
 export type RuleId =
   | "structure"
@@ -17,7 +24,10 @@ export type RuleId =
   | "generated-character-count"
   | "generated-key-count"
   | "generated-text-length"
-  | "generated-unknown-asset";
+  | "generated-unknown-asset"
+  | "overheard-bad-listener"
+  | "overheard-index-range"
+  | "overheard-incomplete";
 
 export type ValidationError = { rule: RuleId; path: string; message: string };
 
@@ -44,14 +54,17 @@ function hasSchemaVersion(input: unknown): input is { schemaVersion: unknown } {
 
 export function validateScene(input: unknown): ValidationResult {
   // Stage 0: version check, before any structural work.
-  if (hasSchemaVersion(input) && input.schemaVersion !== SCHEMA_VERSION) {
+  if (
+    hasSchemaVersion(input) &&
+    !SUPPORTED_SCHEMA_VERSIONS.includes(String(input.schemaVersion))
+  ) {
     return {
       ok: false,
       errors: [
         {
           rule: "schema-version",
           path: "schemaVersion",
-          message: `expected ${SCHEMA_VERSION}, got ${String(input.schemaVersion)}`,
+          message: `expected ${SUPPORTED_SCHEMA_VERSIONS.join(" or ")}, got ${String(input.schemaVersion)}`,
         },
       ],
     };

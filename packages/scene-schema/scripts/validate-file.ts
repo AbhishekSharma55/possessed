@@ -13,7 +13,7 @@ declare const process: {
 
 const FIX_HINTS: Record<RuleId, string> = {
   structure: "Fix the field named in the path so it matches the schema in data-model.md.",
-  "schema-version": 'Set "schemaVersion" to "1.0.0".',
+  "schema-version": 'Set "schemaVersion" to "1.1.0".',
   "duplicate-id": "Give each item in the collection its own unique id.",
   "ref-missing": "Point the reference at an existing id, or add the missing item.",
   "evidence-not-visible": "Add at least one character id to the evidence's visibleTo list.",
@@ -25,6 +25,9 @@ const FIX_HINTS: Record<RuleId, string> = {
   "generated-key-count": 'Use 2 to 4 assumptions with importance "key" in generated scenes.',
   "generated-text-length": "Shorten the text to under 200 characters.",
   "generated-unknown-asset": "Use a key from asset-registry.ts (room, model, pose, object or icon).",
+  "overheard-bad-listener": "Use a character id as each key of heardBy.",
+  "overheard-index-range": "Use word indexes between 0 and words.length - 1.",
+  "overheard-incomplete": "Make sure every word index is heard by at least one character.",
 };
 
 // pnpm runs scripts inside the package folder; INIT_CWD is where the user invoked pnpm.

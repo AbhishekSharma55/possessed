@@ -6,6 +6,7 @@ import {
   curseNonKey,
   evidenceNotVisible,
   noMultiPerspectiveKey,
+  overheardLines,
   refMissing,
   semanticRules,
 } from "./rules";
@@ -184,5 +185,44 @@ describe("semanticRules together", () => {
     const scene = makeScene();
     scene.curse.requiredAssumptionIds = ["A1", "A2"];
     expect(firedRules(scene)).toEqual(["curse-non-key"]);
+  });
+});
+
+describe("overheard lines (rules 8a–8c)", () => {
+  const withLine = (heardBy: Record<string, number[]>, sourceObjectId = "phone"): Scene =>
+    makeScene({
+      overheardLines: [{ id: "call", sourceObjectId, words: ["Not", "you,", "her."], heardBy }],
+    });
+
+  it("passes scenes with and without overheard lines", () => {
+    expect(firedRules(makeScene())).toEqual([]);
+    expect(firedRules(withLine({ riya: [2], arjun: [0, 1, 2] }))).toEqual([]);
+  });
+
+  it("flags a listener that is not a character", () => {
+    const errors = overheardLines(withLine({ riya: [0, 1, 2], ghost: [1] }));
+    expect(errors).toEqual([
+      expect.objectContaining({ rule: "overheard-bad-listener", path: "overheardLines[0].heardBy.ghost" }),
+    ]);
+  });
+
+  it("flags a word index outside the sentence", () => {
+    const errors = overheardLines(withLine({ riya: [0, 1, 2, 3] }));
+    expect(errors).toEqual([
+      expect.objectContaining({ rule: "overheard-index-range", path: "overheardLines[0].heardBy.riya[3]" }),
+    ]);
+  });
+
+  it("flags a line nobody heard in full, so it could never be completed", () => {
+    const errors = overheardLines(withLine({ riya: [0], arjun: [2] }));
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatchObject({ rule: "overheard-incomplete", path: "overheardLines[0].heardBy" });
+    expect(errors[0]!.message).toContain("1");
+  });
+
+  it("checks the source object exists (ref-missing)", () => {
+    expect(refMissing(withLine({ riya: [0, 1, 2] }, "ghost_obj"))).toEqual([
+      expect.objectContaining({ rule: "ref-missing", path: "overheardLines[0].sourceObjectId" }),
+    ]);
   });
 });

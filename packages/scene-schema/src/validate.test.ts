@@ -16,10 +16,15 @@ describe("validateScene", () => {
     expect(result).toEqual({
       ok: false,
       errors: [
-        { rule: "schema-version", path: "schemaVersion", message: "expected 1.0.0, got 0.9.0" },
+        { rule: "schema-version", path: "schemaVersion", message: "expected 1.0.0 or 1.1.0, got 0.9.0" },
       ],
     });
-    expect(SCHEMA_VERSION).toBe("1.0.0");
+    expect(SCHEMA_VERSION).toBe("1.1.0");
+  });
+
+  it("accepts 1.0.0 and 1.1.0 scenes (1.1.0 only added an optional field)", () => {
+    expect(validateScene({ ...makeScene(), schemaVersion: "1.0.0" }).ok).toBe(true);
+    expect(validateScene({ ...makeScene(), schemaVersion: "1.1.0" }).ok).toBe(true);
   });
 
   it("reports a missing version as a structure error", () => {
