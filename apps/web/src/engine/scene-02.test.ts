@@ -4,6 +4,7 @@ import scene02 from "../../public/scenes/scene-02-the-group-project.json";
 import { isCurseLifted } from "./curse";
 import { canInspect } from "./evidence";
 import { challenge, nextHint, visibleAssumptions } from "./exposure";
+import { overheardProgress } from "./perception";
 import { emptyProgress, markVisited } from "./progress";
 import { loadScene } from "./scene-loader";
 import { exposeWithExactEvidence, playThrough, visitAndCollectAll } from "./test-helpers";
@@ -140,5 +141,17 @@ describe("Scene 2: playthrough", () => {
       progress = exposeWithExactEvidence(scene, progress, id);
     }
     expect(nextHint(scene, progress)).toBeNull();
+  });
+});
+
+describe("Scene 2 overheard line (issue #20)", () => {
+  it("needs Dev and one listener in the room to piece the teacher's praise together", () => {
+    const words = (visited: string[]) => overheardProgress(scene, new Set(visited))[0];
+    expect(words(["dev"])?.complete).toBe(false);
+    expect(words(["zoya"])?.complete).toBe(false);
+    expect(words(["dev", "sam"])?.complete).toBe(true);
+    expect(words(["zoya", "dev"])?.words.join(" ")).toBe(
+      "Well presented, Dev. Four minutes, right on time. Top grade for the group.",
+    );
   });
 });

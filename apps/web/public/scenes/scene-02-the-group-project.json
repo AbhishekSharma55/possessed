@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "the-group-project",
   "title": "The Group Project",
   "source": "story",
@@ -190,7 +190,7 @@
     },
     {
       "t": "3:05 PM",
-      "description": "The group presents. Time runs out before Dev can thank anyone, and the teacher praises Dev.",
+      "description": "The group presents. Time runs out before Dev can thank anyone, and the teacher says: \"Well presented, Dev. Four minutes, right on time. Top grade for the group.\"",
       "cameraHint": "teacher_desk"
     },
     {
@@ -212,5 +212,17 @@
   "reflection": {
     "intro": "Three people, one good grade and three different stories about who did the work.",
     "closing": "Nobody tried to hurt anyone. A name that goes missing is easy to read as a choice. Asking is kinder than guessing."
-  }
+  },
+  "overheardLines": [
+    {
+      "id": "teacher_praise",
+      "sourceObjectId": "teacher_desk",
+      "words": ["Well", "presented,", "Dev.", "Four", "minutes,", "right", "on", "time.", "Top", "grade", "for", "the", "group."],
+      "heardBy": {
+        "dev": [0, 1, 2, 3, 4, 5, 6, 7],
+        "zoya": [0, 1, 2, 8, 9, 10, 11, 12],
+        "sam": [0, 1, 2, 8, 9, 10, 11, 12]
+      }
+    }
+  ]
 }
