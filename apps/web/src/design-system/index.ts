@@ -16,6 +16,7 @@ export { Kbd } from "./components/Kbd";
 export { Overlay } from "./components/Overlay";
 export { HUD_SLOTS, Hud, HudProvider, HudSlot, type HudSlotName } from "./components/Hud";
 export { Panel } from "./components/Panel";
+export { Reticle } from "./components/Reticle";
 export { ScreenShell } from "./components/ScreenShell";
 export { Text, type TextSize, type TextTone } from "./components/Text";
 export { Toast } from "./components/Toast";
