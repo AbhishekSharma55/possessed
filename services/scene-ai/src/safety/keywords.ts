@@ -11,7 +11,7 @@ const PATTERNS: readonly RegExp[] = [
   /\bwant(ed)? to die\b/,
   /\b(don'?t|do not) want to (live|be alive|exist)\b/,
   /\bbetter off (dead|without me)\b/,
-  /\b(hurt|harm|cut|cutting|injure) (myself|my self)\b/,
+  /\b(hurt|hurting|harm|harming|cut|cutting|injure|injuring) (myself|my self)\b/,
   /\bself[- ]?harm/,
   // Abuse
   /\b(abuse[sd]?|abusive|abusing)\b/,
