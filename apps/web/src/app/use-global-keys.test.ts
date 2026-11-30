@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { controlAxes, resetControls } from "@/features/ghost-view";
 import { useGameStore } from "@/state/store";
 import { startMockScene } from "../test-utils";
 import { handleGlobalKey } from "./use-global-keys";
@@ -58,5 +59,40 @@ describe("global keys", () => {
 
   it("ignores other keys", () => {
     expect(handleGlobalKey("x")).toBe(false);
+  });
+
+  it("WASD and arrow keys drive movement only in the 3D views, never on the title", () => {
+    resetControls();
+    expect(handleGlobalKey("w")).toBe(true);
+    expect(handleGlobalKey("ArrowLeft")).toBe(true);
+    expect(controlAxes()).toEqual({ x: -1, y: 1 });
+    resetControls();
+    useGameStore.setState({ mode: "title" });
+    expect(handleGlobalKey("w")).toBe(false);
+    expect(controlAxes()).toEqual({ x: 0, y: 0 });
+  });
+
+  it("Enter possesses the person the ghost has drifted up to", () => {
+    s().setApproachedCharacter("dev");
+    expect(handleGlobalKey("Enter")).toBe(true);
+    expect(s().transition).toEqual({ kind: "dive", targetId: "dev" });
+  });
+
+  it("Enter inspects the clue being looked at, and only that one", () => {
+    s().requestPossession("neha");
+    s().setGazeTarget("sticky_note");
+    expect(handleGlobalKey("Enter")).toBe(true);
+    expect(s().collectedEvidenceIds.has("E1")).toBe(true);
+    expect(s().collectedEvidenceIds.has("E3")).toBe(false);
+  });
+
+  it("Enter on a focused button is left to the button", () => {
+    s().setApproachedCharacter("dev");
+    expect(handleGlobalKey("Enter", { onInteractive: true })).toBe(false);
+    expect(s().transition).toBeNull();
+  });
+
+  it("Enter with nothing approached or looked at does nothing", () => {
+    expect(handleGlobalKey("Enter")).toBe(false);
   });
 });

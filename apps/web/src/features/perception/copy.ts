@@ -17,4 +17,8 @@ export const copy = {
   clear: "clear",
   muffled: "muffled",
   sound: (label: string, clarity: string) => `${label}, ${clarity}`,
+  overheardLabel: "Overheard",
+  overheardHint: "Who heard the rest? Possess them to fill the gaps.",
+  overheardPartial: (heard: number, total: number) => `Overheard sentence: ${heard} of ${total} words pieced together.`,
+  overheardComplete: (sentence: string) => `You pieced the sentence together: ${sentence}`,
 } as const;

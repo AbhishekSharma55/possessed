@@ -13,17 +13,20 @@ export function combineOutcomes(outcomes: readonly InspectOutcome[]): InspectObj
   return "not-visible";
 }
 
+/**
+ * Inspects `objectId` as the possessed character, outside React (the Enter key, a click on
+ * the canvas). Only evidence in PerceptionLayers.inspectables is ever touched (leak rule).
+ */
+export function inspectObject(objectId: string): InspectObjectResult {
+  const state = useGameStore.getState();
+  const layers = selectPerception(state);
+  if (layers === null) return "not-visible";
+  const outcomes = layers.inspectables
+    .filter((item) => item.objectId === objectId)
+    .map((item) => state.inspect(item.evidenceId));
+  return combineOutcomes(outcomes);
+}
+
 export function useInspect(): (objectId: string) => InspectObjectResult {
-  const inspect = useGameStore((s) => s.inspect);
-  return useCallback(
-    (objectId: string) => {
-      const layers = selectPerception(useGameStore.getState());
-      if (layers === null) return "not-visible";
-      const outcomes = layers.inspectables
-        .filter((item) => item.objectId === objectId)
-        .map((item) => inspect(item.evidenceId));
-      return combineOutcomes(outcomes);
-    },
-    [inspect],
-  );
+  return useCallback((objectId: string) => inspectObject(objectId), []);
 }

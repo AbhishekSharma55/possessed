@@ -8,6 +8,7 @@ import type { ThreeEvent } from "@react-three/fiber";
 import { useMemo } from "react";
 import { characterFacing } from "@/engine/perception";
 import {
+  selectApproachedCharacterId,
   selectHoveredCharacterId,
   selectMode,
   selectPerception,
@@ -24,6 +25,7 @@ import {
   type Vec3,
 } from "@/world/core";
 import { DevStageReadout } from "../components/DevStageReadout";
+import { isDragging } from "../controls";
 import { usePossess } from "../hooks/use-possess";
 import { objectYaw, propLights, roomBounds } from "../stage-layout";
 import { FrozenParticles } from "./FrozenParticles";
@@ -38,6 +40,7 @@ export function SceneStage() {
   const mode = useGameStore(selectMode);
   const perception = useGameStore(selectPerception);
   const hoveredId = useGameStore(selectHoveredCharacterId);
+  const approachedId = useGameStore(selectApproachedCharacterId);
   const setHovered = useGameStore((s) => s.setHoveredCharacter);
   const possess = usePossess();
 
@@ -100,7 +103,7 @@ export function SceneStage() {
               pose={character.pose}
               position={character.position}
               rotationY={facing[character.id] ?? 0}
-              glow={interactive && hoveredId === character.id}
+              glow={interactive && (hoveredId === character.id || approachedId === character.id)}
               onPointerOver={(event: ThreeEvent<PointerEvent>) => {
                 if (!interactive) return;
                 event.stopPropagation();
@@ -113,6 +116,9 @@ export function SceneStage() {
               }}
               onClick={(event: ThreeEvent<MouseEvent>) => {
                 if (!interactive || perception?.characterId === character.id) return;
+                // A drag turns the view, and a click while possessed inspects the clue in
+                // view (CameraDirector); neither should also possess someone.
+                if (isDragging() || useGameStore.getState().gazeTargetObjectId !== null) return;
                 event.stopPropagation();
                 document.body.style.cursor = "";
                 possess(character.id);

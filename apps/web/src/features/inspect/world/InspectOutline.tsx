@@ -1,4 +1,6 @@
-// A candle-glow ring around each object the possessed character can inspect. Collected ones dim.
+// A candle-glow ring around the clue at the centre of the possessed character's gaze.
+// Clicking the canvas (CameraDirector) or pressing Enter inspects it; the ring itself only
+// glows. No new draw calls: at most one ring is ever mounted.
 // Reads PerceptionLayers.inspectables only, never visibleTo (leak rule).
 // The rings are plain meshes, not a postprocessing effect, so they do not take an EffectsBudget slot.
 import { useFrame } from "@react-three/fiber";
@@ -6,9 +8,8 @@ import type { ThreeEvent } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Mesh } from "three";
 import { palette, SceneContent, useCalmMode } from "@/world/core";
-import { selectPerception, selectScene } from "@/state/selectors";
+import { selectGazeTargetObjectId, selectPerception, selectScene } from "@/state/selectors";
 import { useGameStore } from "@/state/store";
-import { useInspect } from "../hooks/use-inspect";
 
 /** Hand-held props get a small ring; furniture and doorways a wider one. */
 const SMALL_PROPS = new Set(["phone", "note", "teacher-note", "sticky-note", "gift", "gift-box", "candle", "laptop", "clock"]);
@@ -23,10 +24,9 @@ type RingProps = {
   radius: number;
   collected: boolean;
   calm: boolean;
-  onInspect: () => void;
 };
 
-function Ring({ position, radius, collected, calm, onInspect }: RingProps) {
+function Ring({ position, radius, collected, calm }: RingProps) {
   const mesh = useRef<Mesh>(null);
   useFrame(({ clock }) => {
     if (mesh.current === null || calm || collected) return;
@@ -35,10 +35,9 @@ function Ring({ position, radius, collected, calm, onInspect }: RingProps) {
     mesh.current.scale.set(s, s, s);
   });
 
-  const handleClick = (event: ThreeEvent<MouseEvent>) => {
-    event.stopPropagation();
-    if (!collected) onInspect();
-  };
+  // The canvas click (CameraDirector) inspects the gazed clue; stop the event here so a
+  // character behind the ring is not possessed by the same click.
+  const handleClick = (event: ThreeEvent<MouseEvent>) => event.stopPropagation();
 
   return (
     <mesh
@@ -67,8 +66,8 @@ function Ring({ position, radius, collected, calm, onInspect }: RingProps) {
 export function InspectOutline() {
   const scene = useGameStore(selectScene);
   const layers = useGameStore(selectPerception);
+  const gazeTarget = useGameStore(selectGazeTargetObjectId);
   const calm = useCalmMode();
-  const inspectObject = useInspect();
 
   if (scene === null || layers === null) return null;
 
@@ -78,9 +77,11 @@ export function InspectOutline() {
     byObject.set(item.objectId, (byObject.get(item.objectId) ?? true) && item.collected);
   }
 
+  // Issue #20: clues are found by looking. Only the one at the centre of the view glows;
+  // every other clue stays dark until the player turns towards it.
   return (
     <SceneContent>
-      {[...byObject.entries()].map(([objectId, collected]) => {
+      {[...byObject.entries()].filter(([objectId]) => objectId === gazeTarget).map(([objectId, collected]) => {
         const object = scene.objects.find((o) => o.id === objectId);
         if (object === undefined) return null;
         const [x, y, z] = object.position;
@@ -91,7 +92,6 @@ export function InspectOutline() {
             radius={ringRadius(object.assetKey)}
             collected={collected}
             calm={calm}
-            onInspect={() => inspectObject(objectId)}
           />
         );
       })}

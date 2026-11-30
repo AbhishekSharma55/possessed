@@ -2,4 +2,4 @@
 export { InspectHud } from "./InspectHud";
 export { InspectFeedback } from "./InspectFeedback";
 export { InspectOutline } from "./world/InspectOutline";
-export { useInspect, combineOutcomes } from "./hooks/use-inspect";
+export { useInspect, combineOutcomes, inspectObject } from "./hooks/use-inspect";
